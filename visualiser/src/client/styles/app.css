@@ -1444,6 +1444,89 @@ a.text-button {
   text-align: start;
 }
 
+.check h3 {
+  margin: 28px 0 6px;
+  font: 600 1.05rem/1.35 Literata, "Noto Naskh Arabic", Georgia, serif;
+}
+
+.check .count {
+  color: var(--ink-muted);
+  font: 500 0.8125rem/1 "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.check summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 4px;
+  cursor: pointer;
+}
+
+.check-group {
+  border-block-end: 1px solid var(--rule);
+}
+
+.check-group > summary {
+  font-weight: 500;
+}
+
+.check-pairs,
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-pairs > li {
+  padding-inline-start: 12px;
+}
+
+.check-rare {
+  font-weight: 600;
+}
+
+.check-list {
+  padding-inline-start: 12px;
+  padding-block-end: 8px;
+}
+
+.check-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.check-row:hover {
+  background: var(--raised);
+}
+
+.check-main {
+  overflow-wrap: anywhere;
+}
+
+.check-meta {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.check-static {
+  padding: 6px 4px;
+  overflow-wrap: anywhere;
+}
+
 .data-date {
   margin: 40px 0 8px;
   color: var(--ink-muted);

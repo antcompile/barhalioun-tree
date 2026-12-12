@@ -12,6 +12,7 @@ import { ActionMenu } from './ActionMenu';
 import { Breadcrumb } from './Breadcrumb';
 import { Browse } from './Browse';
 import { AboutPage } from './About';
+import { CheckPage } from './CheckPage';
 import { Timeline } from './Timeline';
 import { ControlCluster } from './ControlCluster';
 import { DisplayMenu } from './DisplayMenu';
@@ -142,7 +143,7 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
     const target = s.selection ?? family?.rootIds[0];
     if (target) tree.renderer?.focusEntry(target);
   };
-  const page = state.view === 'browse' || state.view === 'about';
+  const page = state.view === 'browse' || state.view === 'about' || state.view === 'check';
   const inTree = !!family && !page;
 
   const topbar = (
@@ -194,7 +195,7 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
       <div class="app app-page" ref={app}>
         {topbar}
         <main class="page-scroll">
-          {state.view === 'about' ? <AboutPage store={store} state={state} /> : <Browse store={store} state={state} />}
+          {state.view === 'about' ? <AboutPage store={store} state={state} /> : state.view === 'check' ? <CheckPage store={store} state={state} /> : <Browse store={store} state={state} />}
         </main>
       </div>
     );

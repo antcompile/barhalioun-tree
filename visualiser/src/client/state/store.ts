@@ -7,7 +7,7 @@ import { bornAround, scopePeople } from './timeline';
 
 export type PanelState = 'closed' | 'peek' | 'half' | 'full';
 export type Highlight = 'both' | 'ancestors' | 'descendants';
-export type View = 'tree' | 'list' | 'browse' | 'about';
+export type View = 'tree' | 'list' | 'browse' | 'about' | 'check';
 export type BrowseTab = 'family' | 'generation' | 'country' | 'decade' | 'branches' | 'stats';
 export type LoadError = 'unreachable' | 'quota' | 'empty';
 export const VILLAGE = '__village__';

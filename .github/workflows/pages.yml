@@ -81,6 +81,7 @@ jobs:
           node -e "const m=require('./test/fixtures/real/model.json');process.stdout.write(JSON.stringify({sourceStamp:m.sourceStamp}))" > ../site/stamp.json
           if [ "$FRESH" = "true" ]; then
             npx tsx scripts/about-qr.ts test/fixtures/real/Barhalioun_Families.xlsx ../site/model.json ../site
+            npx tsx scripts/add-checks.ts test/fixtures/real/model.full.json ../site/model.json
           else
             cp test/fixtures/real/about-qr.* ../site/ 2>/dev/null || true
           fi

@@ -14,7 +14,7 @@ export interface UrlState {
 
 const TABS: BrowseTab[] = ['family', 'generation', 'country', 'decade', 'branches', 'stats'];
 
-const VIEWS: View[] = ['tree', 'list', 'browse', 'about'];
+const VIEWS: View[] = ['tree', 'list', 'browse', 'about', 'check'];
 
 export function encodeFilters(f: Filters): string {
   const parts: string[] = [];

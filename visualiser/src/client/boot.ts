@@ -110,7 +110,7 @@ export async function startApp(opts: { adapter?: DataAdapter; mount?: HTMLElemen
   if (index && isFamilyId(index, familyId)) actions.openFamily(store, familyId);
   store.set({ pendingFamily: null });
   if (frag.p && store.get().index?.byId.has(frag.p)) actions.reveal(store, frag.p);
-  if (frag.v === 'list' || frag.v === 'browse' || frag.v === 'about') store.set({ view: frag.v });
+  if (frag.v === 'list' || frag.v === 'browse' || frag.v === 'about' || frag.v === 'check') store.set({ view: frag.v });
   ready = true;
   bridge.onChange((next) => applyUrl(store, fromFragment(next)));
   pollStamp(store, adapter);

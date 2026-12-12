@@ -110,6 +110,16 @@ export function DisplayMenu({ store, state, inTree, tree, onReload }: { store: S
                 {t.about}
               </button>
             )}
+            <button
+              type="button"
+              class="text-button"
+              onClick={() => {
+                setOpen(false);
+                store.set({ view: 'check' });
+              }}
+            >
+              {t.checkData}
+            </button>
           </div>
           {inTree && (
             <div class="display-toggles">

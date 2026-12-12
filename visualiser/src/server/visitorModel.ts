@@ -1,4 +1,4 @@
-import type { FieldSet, Model, Person, Union, Family, Branch } from '../shared/model';
+import type { FieldSet, Model, Person, Union, Family, Branch, Issue } from '../shared/model';
 
 type Group = 'names' | 'details' | 'owner';
 
@@ -87,6 +87,21 @@ function pickAllowed<T extends object>(src: T, table: Record<string, Group>, gro
     if (v !== undefined) out[k] = deepCopy(v);
   }
   return out as T;
+}
+
+const SHEET_ADDRESS = /docs\.google\.com|spreadsheets\/d\/|https?:\/\//i;
+
+const PRIVATE_DETAIL = new Set(['colour', 'chosenGid']);
+
+export function publicIssue(i: Issue): Issue {
+  const out: Issue = { code: i.code, severity: i.severity, gid: i.gid, a1: i.a1, message: i.message };
+  if (i.personId) out.personId = i.personId;
+  if (i.detail) {
+    const detail: Record<string, string> = {};
+    for (const [k, val] of Object.entries(i.detail)) if (!PRIVATE_DETAIL.has(k) && !SHEET_ADDRESS.test(String(val))) detail[k] = String(val);
+    if (Object.keys(detail).length) out.detail = detail;
+  }
+  return out;
 }
 
 export function toVisitorModel(full: Model, fieldSet: FieldSet): Model {
