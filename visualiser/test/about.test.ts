@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readAbout } from '../src/shared/parse/about';
 import { toVisitorModel } from '../src/server/visitorModel';
+import { sheetImages } from '../src/xlsx/extractXlsx';
+import { DOMParser } from '@xmldom/xmldom';
 import type { GridSnapshot, SheetGrid } from '../src/shared/grid';
 import type { Model } from '../src/shared/model';
 import { describe as describeSite, headTags, iconTags, normaliseSiteUrl, robotsTxt, sitemapXml } from '../seo.mjs';
@@ -32,17 +34,15 @@ describe('About from the Read_ME tab', () => {
     [{ r1: 2, c1: 1, r2: 4, c2: 1 }],
   );
 
-  it('keeps the thanks block and the project note only', () => {
+  it('keeps the thanks block only', () => {
     const a = readAbout(readme)!;
-    expect(a.thanks).toEqual(['To Quorvan, for the census.', 'To the parish.', 'To the readers.\n•\tAnd the helpers.']);
-    expect(a.note).toEqual(['A Note on This Project:\nWork in progress.']);
-    expect(JSON.stringify(a)).not.toMatch(/Stands For|gmail|Parish/);
+    expect(a).toEqual({ thanks: ['To Quorvan, for the census.', 'To the parish.', 'To the readers.\n•\tAnd the helpers.'] });
+    expect(JSON.stringify(a)).not.toMatch(/Stands For|gmail|Parish|Note on This Project/);
   });
 
   it('ends a section without a merge at the next heading', () => {
     const a = readAbout(sheet([[2, 1, 'Thanks'], [2, 2, 'One.'], [3, 2, 'Two.'], [4, 1, 'B'], [4, 2, 'Legend.']]))!;
     expect(a.thanks).toEqual(['One.', 'Two.']);
-    expect(a.note).toEqual([]);
   });
 
   it('is absent when the tab is missing or has neither section', () => {
@@ -51,9 +51,9 @@ describe('About from the Read_ME tab', () => {
   });
 
   it('reaches visitors in both field sets', () => {
-    const full = { schemaVersion: 2, fieldSet: 'all', sourceStamp: 's', generatedAt: 'g', families: [], people: [], unions: [], branches: [], about: { thanks: ['x'], note: [] } } as Model;
-    expect(toVisitorModel(full, 'all').about).toEqual({ thanks: ['x'], note: [] });
-    expect(toVisitorModel(full, 'names').about).toEqual({ thanks: ['x'], note: [] });
+    const full = { schemaVersion: 2, fieldSet: 'all', sourceStamp: 's', generatedAt: 'g', families: [], people: [], unions: [], branches: [], about: { thanks: ['x'], qr: { src: 'about-qr.jpg' } } } as Model;
+    expect(toVisitorModel(full, 'all').about).toEqual({ thanks: ['x'], qr: { src: 'about-qr.jpg' } });
+    expect(toVisitorModel(full, 'names').about).toEqual({ thanks: ['x'], qr: { src: 'about-qr.jpg' } });
   });
 });
 
@@ -63,8 +63,16 @@ describe.skipIf(!existsSync(SNAP))('About on the real workbook', () => {
     const snap = JSON.parse(readFileSync(SNAP, 'utf8')) as GridSnapshot;
     const a = readAbout(snap.sheets.find((s) => s.gid === 347076964))!;
     expect(a.thanks.length).toBe(5);
-    expect(a.note.length).toBe(1);
-    expect(JSON.stringify(a)).not.toMatch(/Stands For|gmail|wallet/i);
+    expect(JSON.stringify(a)).not.toMatch(/Stands For|gmail|wallet|Note on This Project/i);
+  });
+
+  it('finds the one image of the Read_ME tab', () => {
+    const xlsx = resolve(__dirname, 'fixtures/real/Barhalioun_Families.xlsx');
+    if (!existsSync(xlsx)) return;
+    const parser = new DOMParser();
+    const imgs = sheetImages(new Uint8Array(readFileSync(xlsx)), 'Read_ME', (s) => parser.parseFromString(s, 'text/xml') as unknown as Document);
+    expect(imgs.map((i) => i.ext)).toEqual(['jpg']);
+    expect(imgs[0].data.length).toBeGreaterThan(1000);
   });
 });
 

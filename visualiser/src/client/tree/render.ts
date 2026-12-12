@@ -2,6 +2,7 @@ import { select, type Selection } from 'd3-selection';
 import type { ZoomTransform } from 'd3-zoom';
 import { rootsFor, VILLAGE, type State, type TreeFilters } from '../state/store';
 import { passesTree, treeFilterCount } from '../search/filter';
+import { inWindow } from '../state/timeline';
 import { Overview } from './overview';
 import { familyTitle } from '../state/people';
 import type { ModelIndex } from '../state/modelIndex';
@@ -111,6 +112,7 @@ export class TreeRenderer {
     matches: string[] | null;
     lang: string;
     treeFilters: TreeFilters | null;
+    timeYear: number | null;
   } = {
     index: null,
     familyId: null,
@@ -126,6 +128,7 @@ export class TreeRenderer {
     matches: null,
     lang: '',
     treeFilters: null,
+    timeYear: null,
   };
 
   constructor(host: HTMLElement, cb: RendererCallbacks) {
@@ -322,12 +325,14 @@ export class TreeRenderer {
       s.lang !== this.last.lang ||
       s.nameMode !== this.last.nameMode ||
       s.matches !== this.last.matches;
-    if (s.treeFilters !== this.last.treeFilters || index !== this.last.index) {
+    if (s.treeFilters !== this.last.treeFilters || s.timeYear !== this.last.timeYear || index !== this.last.index) {
       this.last.treeFilters = s.treeFilters;
+      this.last.timeYear = s.timeYear;
       this.filterOut = null;
-      if (treeFilterCount(s.treeFilters)) {
+      const year = s.timeYear;
+      if (treeFilterCount(s.treeFilters) || year !== null) {
         this.filterOut = new Set();
-        for (const p of index.model.people) if (!passesTree(p, s.treeFilters)) this.filterOut.add(p.id);
+        for (const p of index.model.people) if (!passesTree(p, s.treeFilters) || (year !== null && !inWindow(p, year))) this.filterOut.add(p.id);
       }
       this.filterVersion++;
       this.farPaths = null;

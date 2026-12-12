@@ -3,6 +3,7 @@ import type { Lang } from '../../shared/i18n';
 import { setLang } from '../i18n';
 import type { NameMode } from '../tree/metrics';
 import { ModelIndex, indexModel } from './modelIndex';
+import { bornAround, scopePeople } from './timeline';
 
 export type PanelState = 'closed' | 'peek' | 'half' | 'full';
 export type Highlight = 'both' | 'ancestors' | 'descendants';
@@ -56,6 +57,7 @@ export interface State {
   stale: boolean;
   browseTab: BrowseTab;
   treeFilters: TreeFilters;
+  timeYear: number | null;
   filtersOpen: boolean;
   overview: boolean;
   pendingFamily: string | null;
@@ -118,6 +120,7 @@ export function initialState(lang: Lang = 'en'): State {
     stale: false,
     browseTab: 'family',
     treeFilters: {},
+    timeYear: null,
     filtersOpen: false,
     overview: true,
     pendingFamily: null,
@@ -192,6 +195,7 @@ export const actions = {
       camera: { kind: village ? 'fit' : 'initial', nonce: nextNonce() },
       anchorId: null,
       path: null,
+      timeYear: null,
     });
   },
   select(store: Store, id: string | null) {
@@ -237,6 +241,25 @@ export const actions = {
       for (const p of index.model.people) if ((village || p.familyId === familyId) && p.childIds.length) expanded.add(p.id);
     }
     store.set({ expanded, anchorId: null, menu: null, camera: { kind: 'fit', nonce: nextNonce() } });
+  },
+  timeJump(store: Store, year: number | null) {
+    const { index, familyId } = store.get();
+    if (!index || !familyId) return;
+    if (year === null) {
+      store.set({ timeYear: null });
+      return;
+    }
+    const village = familyId === VILLAGE;
+    const { ids, target } = bornAround(scopePeople(index, familyId, village), year);
+    const expanded = defaultExpanded(index, familyId);
+    for (const id of ids) for (const a of index.ancestors(id)) if (a !== id) expanded.add(a);
+    store.set({
+      timeYear: year,
+      expanded,
+      anchorId: null,
+      menu: null,
+      ...(target ? { camera: { kind: 'centre' as const, id: target, nonce: nextNonce() } } : {}),
+    });
   },
   lineageOnly(store: Store, id: string) {
     const { index } = store.get();

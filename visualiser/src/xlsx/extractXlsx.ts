@@ -418,3 +418,29 @@ export function extractXlsx(bytes: Uint8Array, opts: ExtractXlsxOptions): GridSn
     namedRanges,
   };
 }
+
+export interface SheetImage {
+  ext: string;
+  data: Uint8Array;
+}
+
+export function sheetImages(bytes: Uint8Array, sheetTitle: string, parseXml: (xml: string) => Document): SheetImage[] {
+  const files = unzipSync(bytes) as Files;
+  const wbPath = 'xl/workbook.xml';
+  const wb = parseXml(strFromU8(files[wbPath]));
+  const wbRels = readRels(files, wbPath, parseXml);
+  const el = els(wb, NS_MAIN, 'sheet').find((s) => sheetTitleKey(s.getAttribute('name') ?? '') === sheetTitleKey(sheetTitle));
+  const sheetPath = el ? wbRels.get(relId(el) ?? '')?.target : undefined;
+  if (!sheetPath) return [];
+  const out: SheetImage[] = [];
+  for (const rel of readRels(files, sheetPath, parseXml).values()) {
+    if (!rel.type.endsWith('/drawing') || rel.external) continue;
+    for (const img of readRels(files, rel.target, parseXml).values()) {
+      if (!img.type.endsWith('/image') || img.external) continue;
+      const data = files[img.target];
+      const ext = (img.target.split('.').pop() ?? '').toLowerCase();
+      if (data && ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) out.push({ ext: ext === 'jpeg' ? 'jpg' : ext, data });
+    }
+  }
+  return out;
+}

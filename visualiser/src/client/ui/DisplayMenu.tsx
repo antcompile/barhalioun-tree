@@ -69,6 +69,24 @@ export function DisplayMenu({ store, state, inTree, tree, onReload }: { store: S
               ))}
             </div>
           </fieldset>
+          {inTree && (
+            <fieldset class="segmented">
+              <legend>{t.treeDirection}</legend>
+              <div class="segments">
+                {(['h', 'v'] as const).map((o) => (
+                  <button
+                    type="button"
+                    aria-pressed={state.orientation === o}
+                    onClick={() => {
+                      if (state.orientation !== o) store.set({ orientation: o, camera: { kind: 'initial', nonce: Date.now() } });
+                    }}
+                  >
+                    {o === 'h' ? t.directionH : t.directionV}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
           <div class="display-toggles">
             <button
               type="button"
@@ -95,14 +113,6 @@ export function DisplayMenu({ store, state, inTree, tree, onReload }: { store: S
           </div>
           {inTree && (
             <div class="display-toggles">
-              <button
-                type="button"
-                class="text-button"
-                aria-pressed={state.orientation === 'v'}
-                onClick={() => store.set({ orientation: state.orientation === 'h' ? 'v' : 'h', camera: { kind: 'initial', nonce: Date.now() } })}
-              >
-                {t.orientation}
-              </button>
               <button type="button" class="text-button" aria-pressed={state.showCurves} onClick={() => store.set({ showCurves: !state.showCurves })}>
                 {state.showCurves ? t.hideMarriageCurves : t.showMarriageCurves}
               </button>

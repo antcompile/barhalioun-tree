@@ -16,7 +16,7 @@ export interface Model {
 }
 export interface About {
   thanks: string[];
-  note: string[];
+  qr?: { src: string; link?: string };
 }
 export interface Family {
   id: string;

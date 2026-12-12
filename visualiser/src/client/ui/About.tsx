@@ -3,6 +3,7 @@ import type { State, Store } from '../state/store';
 
 export function AboutPage({ store, state }: { store: Store; state: State }) {
   const about = state.model?.about;
+  const qr = about?.qr;
   return (
     <div class="browse about">
       <div class="browse-head">
@@ -11,21 +12,29 @@ export function AboutPage({ store, state }: { store: Store; state: State }) {
           {t.backToTree}
         </button>
       </div>
-      {t.aboutLanguageNote && <p class="note">{t.aboutLanguageNote}</p>}
-      {about?.note.length ? (
-        <section lang="en" dir="ltr">
-          <h3 lang={state.lang} dir="auto">{t.aboutNote}</h3>
-          {about.note.map((p) => (
-            <p class="about-text">{p}</p>
+      {about?.thanks.length ? (
+        <section>
+          <h3>{t.aboutThanks}</h3>
+          {t.aboutLanguageNote && <p class="note">{t.aboutLanguageNote}</p>}
+          {about.thanks.map((p) => (
+            <p class="about-text" lang="en" dir="ltr">
+              {p}
+            </p>
           ))}
         </section>
       ) : null}
-      {about?.thanks.length ? (
-        <section lang="en" dir="ltr">
-          <h3 lang={state.lang} dir="auto">{t.aboutThanks}</h3>
-          {about.thanks.map((p) => (
-            <p class="about-text">{p}</p>
-          ))}
+      {qr ? (
+        <section class="about-support">
+          <h3>{t.aboutSupport}</h3>
+          <p>{t.aboutSupportText}</p>
+          <img class="about-qr" src={qr.src} alt={t.aboutQrAlt} width={240} height={240} />
+          {qr.link && (
+            <p>
+              <a class="text-button" href={qr.link} target="_blank" rel="noopener noreferrer">
+                {t.aboutSupportLink}
+              </a>
+            </p>
+          )}
         </section>
       ) : null}
     </div>

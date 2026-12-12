@@ -12,6 +12,7 @@ import { ActionMenu } from './ActionMenu';
 import { Breadcrumb } from './Breadcrumb';
 import { Browse } from './Browse';
 import { AboutPage } from './About';
+import { Timeline } from './Timeline';
 import { ControlCluster } from './ControlCluster';
 import { DisplayMenu } from './DisplayMenu';
 import { FamilyPicker } from './FamilyPicker';
@@ -211,9 +212,10 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
   }
 
   return (
-    <div class="app" data-panel={state.panel} ref={app}>
+    <div class="app" data-panel={state.panel} data-timeline={state.view === 'tree' ? '' : undefined} ref={app}>
       {topbar}
       <Breadcrumb store={store} state={state} />
+      {state.view === 'tree' && <Timeline store={store} state={state} />}
       <div class="stage">
         {state.view === 'tree' ? <TreeView store={store} state={state} handle={tree} /> : <OutlineList store={store} state={state} />}
         <MatchBar store={store} state={state} />

@@ -3,7 +3,6 @@ import type { About } from '../model';
 import { sanitise } from '../text/sanitise';
 
 const THANKS = /^thanks?\b|appreciation/i;
-const GENERAL = /^general\b/i;
 
 function sectionTexts(sheet: SheetGrid, header: RegExp): string[] {
   const text = (r: number, c: number) => sanitise(sheet.cells.find((x) => x.r === r && x.c === c)?.v ?? '').trim();
@@ -29,7 +28,5 @@ function sectionTexts(sheet: SheetGrid, header: RegExp): string[] {
 export function readAbout(sheet: SheetGrid | undefined): About | undefined {
   if (!sheet) return undefined;
   const thanks = sectionTexts(sheet, THANKS);
-  const note = sectionTexts(sheet, GENERAL);
-  if (!thanks.length && !note.length) return undefined;
-  return { thanks, note };
+  return thanks.length ? { thanks } : undefined;
 }

@@ -166,6 +166,99 @@ button {
   overflow: hidden;
 }
 
+.app[data-timeline] {
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-block-end: 1px solid var(--line);
+  background: var(--surface-low);
+}
+
+.timeline-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-block-end: 22px;
+  padding-inline: 10px;
+}
+
+.timeline-track input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  accent-color: var(--thread);
+  opacity: 0.55;
+}
+
+.timeline.active .timeline-track input[type="range"] {
+  opacity: 1;
+}
+
+.timeline-ticks {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 0;
+  height: 22px;
+}
+
+.timeline-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: 500 0.75rem/1.2 "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+[dir="rtl"] .timeline-tick {
+  transform: translateX(50%);
+}
+
+.timeline-status {
+  flex: 0 0 auto;
+  max-width: 34%;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.timeline.active .timeline-status {
+  color: var(--ink);
+}
+
+.icon .solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (max-width: 559px) {
+  .timeline {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .timeline-track {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .timeline-status {
+    flex: 1;
+    max-width: none;
+  }
+}
+
 .canvas {
   direction: ltr;
   display: block;
@@ -1349,6 +1442,21 @@ a.text-button {
   line-height: 1.6;
   white-space: pre-line;
   text-align: start;
+}
+
+.about-qr {
+  display: block;
+  width: min(240px, 70vw);
+  height: auto;
+  margin: 8px 0 12px;
+  background: var(--raised);
+  border-radius: 8px;
+}
+
+.about-support a.text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .tabs,

@@ -94,6 +94,12 @@ if (args.has('--serve')) {
       res.end(readFileSync(modelPath));
       return;
     }
+    const qr = /^\/(about-qr\.(?:jpg|png|gif|webp))$/.exec(url.pathname);
+    if (qr && existsSync(join(dirname(modelPath), qr[1]))) {
+      res.writeHead(200, { 'content-type': `image/${qr[1].endsWith('jpg') ? 'jpeg' : qr[1].split('.').pop()}`, 'cache-control': 'no-store' });
+      res.end(readFileSync(join(dirname(modelPath), qr[1])));
+      return;
+    }
     if (url.pathname === '/' || url.pathname === '/index.html') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
       res.end(readFileSync(join(dist, 'index.html')));
