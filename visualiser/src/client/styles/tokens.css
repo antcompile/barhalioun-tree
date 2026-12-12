@@ -1,0 +1,13 @@
+:root {
+  --surface: #fff8f1;
+  --surface-low: #f9f3eb;
+  --surface-mid: #f4ede5;
+  --surface-high: #eee7df;
+  --raised: #ffffff;
+  --ink: #1e1b17;
+  --ink-muted: #514535;
+  --line: #837562;
+  --rule: #d5c4af;
+  --thread: #7a2e22;
+  --error: #ba1a1a;
+}

@@ -1,0 +1,107 @@
+# Barhalioun family tree
+
+## What is here
+
+- `plans/01-sheets-visualiser-plan.md`: the visualiser plan (being built now).
+- `plans/02-self-hosted-website-plan.md`: the website plan (not started).
+- `visualiser/`: the code.
+- `Barhalioun_Families.xlsx`: your copy of the workbook. Never committed.
+
+## Status
+
+- Done and tested locally: reading the workbook, parser, tree view, search, browse lists, person panel, English and Arabic, server code (367 tests pass).
+- Not done yet: phone checks on real devices, should-have extras (statistics, overview map, export), owner guide.
+- Not done: anything on Google. Nothing is deployed. Nothing is public.
+- Nothing is committed to git. All work is local files only.
+
+## 1. Run it on your computer
+
+Quickest way, with the real family data, one command (from `visualiser/`):
+
+- Mac or Linux: `scripts/run-real.sh`
+- Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts/run-real.ps1`
+- By default it downloads the current workbook from its Google Sheets link, rebuilds the data, runs all tests, builds the page, starts it and opens the browser.
+- The sheet id is read from `visualiser/test/fixtures/real/sheet-id.txt` (not committed) or the `FAMILY_SHEET_ID` variable.
+- Use the file on disk instead of downloading: `--local` (PowerShell: `-Local`). It reads `../Barhalioun_Families.xlsx`.
+- Another workbook file: `scripts/run-real.sh --local path/to/file.xlsx` (PowerShell: `-Local -Xlsx path\to\file.xlsx`).
+- Skip the tests: `--skip-tests` (PowerShell: `-SkipTests`).
+- Only check it starts, then stop: `--check` (PowerShell: `-Check`).
+- Other port: `PORT=5180 scripts/run-real.sh` (PowerShell: `-Port 5180`).
+- Stop it with Ctrl+C.
+
+Step by step instead:
+
+- Open a terminal in `visualiser/`.
+- First time only: `npm install`.
+- Run the tests: `npm test`.
+- Start the page with fake demo data: `npm run serve`.
+- Start the page with fake names but the real tree shape: `PSEUDO=1 npm run serve`.
+- Start the page with the real family data: `REAL=1 npm run serve` (in nushell: `with-env {REAL: '1'} { npm run serve }`).
+- Open http://127.0.0.1:5173 in your browser.
+- Stop it with Ctrl+C.
+
+## 2. Load a newer version of the workbook
+
+- In Google Sheets: "File", "Download", "Microsoft Excel (.xlsx)".
+- Save it as `visualiser/test/fixtures/real/Barhalioun_Families.xlsx` (replace the old one).
+- In `visualiser/`, run these three in order:
+  - `npx tsx scripts/snapshot-from-xlsx.ts`
+  - `npx tsx scripts/pseudonymise.ts`
+  - `npx tsx scripts/build-model.ts`
+- Run `npm test`. If a count test fails, the sheet changed: read the failure, it names the count.
+- Start the page again (step 1).
+
+## 3. Put it on Google (only when you decide)
+
+Do this first on a copy of the workbook, never on the real one first.
+
+- One-time setup:
+  - `npm i -g @google/clasp`
+  - `clasp login` (opens a browser; use the workbook owner's Google account).
+  - Go to https://script.google.com/home/usersettings and switch on "Google Apps Script API".
+- Make the test copy:
+  - Open the workbook, "File", "Make a copy".
+  - In the copy: "Extensions", "Apps Script".
+  - In the Apps Script page: "Project settings", copy the "Script ID".
+- Connect the code to the copy:
+  - Create `visualiser/.clasp.json` with: `{ "scriptId": "<the script id>", "rootDir": "dist/gas" }`
+- Send the code:
+  - `node build.mjs && node build-gas.mjs && npx vitest run && clasp push -f`
+- Turn it on:
+  - Reload the copy in the browser. A "Family tree" menu appears.
+  - Click "Family tree", "Refresh now". Accept the permissions Google asks for.
+  - In the Apps Script page, choose the function `installTriggers` and press "Run".
+  - In the terminal: `clasp deploy --description "v1"`. Write down the deployment id it prints.
+  - In the Apps Script page: "Deploy", "Manage deployments". Check "Execute as: Me" and "Who has access: Anyone".
+- Check it:
+  - Open the web app address in a private browser window, not signed in.
+  - The family list shows. Open a family. Search a name. Open a person.
+- Only when all of that works on the copy: repeat this whole section on the real workbook, with a new `.clasp.json` holding the real script id.
+
+## 4. Use it every day (after step 3)
+
+- Edit the workbook as usual. The visualiser picks up the change on the next page load.
+- To force fresh data now: "Family tree", "Refresh now".
+- To see mistakes in the sheet: "Family tree", "Check the sheet". Click a row to jump to the cell.
+- To create or update Arabic names: "Family tree", "Update the Arabic names tab". Then correct the `Names_AR` tab by hand. Set `status` to `ok` on rows you checked.
+- To share the visualiser: "Family tree", "Open the visualiser", then copy the address.
+
+## 5. Update the code later
+
+- `node build.mjs && node build-gas.mjs && npx vitest run`
+- `clasp push -f`
+- `clasp deploy -i <deployment id> --description "what changed"` (same id keeps the same address).
+
+## 6. If something goes wrong
+
+- Go back to the old version: Apps Script, "Deploy", "Manage deployments", edit, pick the earlier version.
+- Switch the web app off at once: "Manage deployments", archive the deployment.
+- Stale data: "Family tree", "Refresh now".
+- More detail: `visualiser/docs/deploy.md`.
+
+## Rules to keep
+
+- Everything shown in the web app is visible to anyone who has its address: names, dates, notes, living people included.
+- Never commit or upload `visualiser/test/fixtures/real/` or any `.xlsx`. They hold the real family data.
+- `visualiser/test/fixtures/pseudo/` has fake names and is safe to share.
+- The visualiser never changes your family tabs. It only writes the `Names_AR` tab, and only when you click that menu item.

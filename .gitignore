@@ -1,0 +1,8 @@
+# Real family data: never committed
+*.xlsx
+Barhalioun_Families_HTML/
+**/test/fixtures/real/
+.DS_Store
+node_modules/
+dist/
+visualiser/.clasp.json

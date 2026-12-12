@@ -1,0 +1,46 @@
+{
+  "spreadsheetId": "synthetic",
+  "properties": { "title": "Synthetic workbook" },
+  "namedRanges": [
+    { "namedRangeId": "1234567", "name": "Avo_Bero_Tamlik", "range": { "sheetId": 555, "startRowIndex": 2, "endRowIndex": 6, "startColumnIndex": 1, "endColumnIndex": 2 } },
+    { "namedRangeId": "99", "name": "Zero_Tab", "range": { "startRowIndex": 1, "endRowIndex": 2, "endColumnIndex": 1 } }
+  ],
+  "sheets": [
+    {
+      "properties": { "title": "Read_ME", "gridProperties": { "rowCount": 20, "columnCount": 6 } },
+      "data": [{ "rowData": [{ "values": [{ "formattedValue": "Intro" }] }] }]
+    },
+    {
+      "properties": { "sheetId": 555, "title": "Tamlik", "index": 1 },
+      "merges": [
+        { "sheetId": 555, "startRowIndex": 1, "endRowIndex": 8, "endColumnIndex": 1 },
+        { "sheetId": 555, "startRowIndex": 2, "endRowIndex": 6, "startColumnIndex": 1, "endColumnIndex": 2 }
+      ],
+      "data": [
+        {
+          "rowData": [
+            { "values": [
+              { "formattedValue": "=COUNTIF", "effectiveFormat": { "backgroundColor": { "red": 1, "green": 1, "blue": 1 } } },
+              {},
+              { "effectiveFormat": { "backgroundColor": { "red": 0.27450980392156865, "green": 0.7411764705882353, "blue": 0.7764705882352941 } } },
+              { "effectiveFormat": { "backgroundColor": { "red": 1, "blue": 1 } } }
+            ] },
+            { "values": [
+              { "formattedValue": "Avo", "note": "B 1850\r\nS Mela (Hasroun)\r\n", "effectiveFormat": { "backgroundColor": { "red": 0.27450980392156865, "green": 0.7411764705882353, "blue": 0.7764705882352941 } } }
+            ] },
+            { "values": [
+              {},
+              { "formattedValue": "Bero", "note": "B 1880/12", "effectiveFormat": { "backgroundColor": { "red": 0.27450980392156865, "green": 0.7411764705882353, "blue": 0.7764705882352941 } } }
+            ] },
+            { "values": [
+              {}, {},
+              { "formattedValue": "Lisa", "note": "B 1910\nS Tomo", "hyperlink": "#rangeid=1234567", "effectiveFormat": { "backgroundColor": { "red": 1, "blue": 1 } } },
+              { "formattedValue": "Kari", "textFormatRuns": [{ "format": {} }, { "startIndex": 1, "format": { "link": { "uri": "https://docs.google.com/spreadsheets/d/synthetic/edit#gid=555&range=$B$3:$B$6" } } }], "effectiveFormat": { "backgroundColor": { "red": 1, "blue": 1 } } },
+              { "formattedValue": "Ruto", "hyperlink": "http://avo_bero_tamlik/", "effectiveFormat": { "backgroundColor": { "red": 1, "green": 1, "blue": 1 } } }
+            ] }
+          ]
+        }
+      ]
+    }
+  ]
+}

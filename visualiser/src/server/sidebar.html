@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+/*__TOKENS__*/
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 12px 24px; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif; color: var(--ink); background: var(--surface); }
+p { margin: 0 0 8px; }
+.summary { color: var(--ink-muted); margin-bottom: 12px; }
+details { border-top: 1px solid var(--rule); }
+summary { cursor: pointer; padding: 10px 0; font-weight: 600; list-style-position: inside; }
+h3 { font-size: 12px; font-weight: 600; margin: 8px 0 4px; color: var(--ink-muted); }
+ul { list-style: none; margin: 0 0 8px; padding: 0; }
+li { border-bottom: 1px solid var(--surface-high); }
+button.row { display: block; width: 100%; text-align: start; padding: 8px 4px; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+button.row:hover, button.row:focus-visible { background: var(--surface-high); outline: none; }
+.ref { font-variant-numeric: tabular-nums; color: var(--ink-muted); margin-inline-end: 6px; }
+.who { font-weight: 600; margin-inline-end: 6px; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--error); margin-inline-end: 6px; vertical-align: middle; }
+.link { display: inline-block; padding: 0 4px 8px; color: var(--thread); }
+.swatch { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--line); vertical-align: middle; margin-inline-end: 6px; }
+.muted { color: var(--ink-muted); }
+.err { color: var(--error); }
+</style>
+</head>
+<body>
+<p id="state" class="muted">Reading the family sheet.</p>
+<div id="out"></div>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  var state = document.getElementById('state');
+  var SEVERITY = { error: 'Error', warning: 'Warning', info: 'Note' };
+  var visualiserUrl = null;
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') node.textContent = attrs[k];
+      else if (k === 'onclick') node.addEventListener('click', attrs[k]);
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function select(gid, a1) {
+    google.script.run.withFailureHandler(function (e) { state.textContent = 'The cell could not be selected: ' + e.message; state.className = 'err'; }).sidebarSelectCell(gid, a1);
+  }
+
+  function row(r, tabTitle) {
+    var parts = [];
+    if (r.severity === 'error') parts.push(el('span', { 'class': 'dot', 'aria-hidden': 'true' }));
+    parts.push(el('span', { 'class': 'ref', text: (tabTitle ? tabTitle + ' ' : '') + r.a1 }));
+    if (r.name) parts.push(el('span', { 'class': 'who', dir: 'auto', text: r.name }));
+    parts.push(el('span', { text: r.message }));
+    var li = el('li', {}, [el('button', { 'class': 'row', type: 'button', onclick: function () { select(r.gid, r.a1); } }, parts)]);
+    if (r.personId && visualiserUrl) {
+      li.appendChild(el('a', { 'class': 'link', href: visualiserUrl + '?p=' + encodeURIComponent(r.personId), target: '_blank', rel: 'noopener', text: 'Show in the visualiser' }));
+    }
+    return li;
+  }
+
+  function section(title, open, body) {
+    var d = el('details', open ? { open: '' } : {}, [el('summary', { text: title })]);
+    body.forEach(function (b) { d.appendChild(b); });
+    return d;
+  }
+
+  function render(report) {
+    visualiserUrl = report.visualiserUrl;
+    var s = report.summary;
+    var titles = {};
+    report.tabs.forEach(function (t) { titles[t.gid] = t.title; });
+    state.textContent = '';
+    out.appendChild(el('p', { 'class': 'summary', text:
+      s.people + ' people in ' + s.families + ' families. ' +
+      s.unionsLinked + ' marriages linked between people, ' + s.linksStale + ' links that no longer point at a person. ' +
+      s.issues.error + ' errors, ' + s.issues.warning + ' warnings, ' + s.issues.info + ' notes. ' +
+      'Read at ' + new Date(report.generatedAt).toLocaleString('en-GB') + '.' }));
+
+    report.tabs.forEach(function (t) {
+      var body = [];
+      t.groups.forEach(function (g) {
+        body.push(el('h3', { text: SEVERITY[g.severity] + ' (' + g.rows.length + ')' }));
+        body.push(el('ul', {}, g.rows.map(function (r) { return row(r); })));
+      });
+      var count = t.groups.reduce(function (n, g) { return n + g.rows.length; }, 0);
+      out.appendChild(section(t.title + ' (' + count + ')', t.groups.some(function (g) { return g.severity === 'error'; }), body));
+    });
+
+    var colourBody = report.colours.map(function (c) {
+      var head = el('h3', {}, [el('span', { 'class': 'swatch', style: 'background:' + c.colour }), el('span', { text: c.colour + ' (' + c.count + ')' })]);
+      var wrap = el('div', {}, [head, el('ul', {}, c.rows.map(function (r) { return row(r, titles[r.gid]); }))]);
+      return wrap;
+    });
+    out.appendChild(section('Colours not in a legend (' + report.colours.reduce(function (n, c) { return n + c.count; }, 0) + ')', false, colourBody));
+
+    out.appendChild(section('Side notes (' + report.sideNotes.length + ')', false, [el('ul', {}, report.sideNotes.map(function (r) { return row(r, titles[r.gid]); }))]));
+
+    var n = report.namesAr;
+    var namesBody = [];
+    if (!n.present) {
+      namesBody.push(el('p', { 'class': 'muted', text: 'There is no Names_AR tab yet. Use "Update the Arabic names tab" in the Family tree menu to create it.' }));
+    } else {
+      namesBody.push(el('p', { text: n.byStatus.ok + ' checked, ' + n.byStatus.draft + ' drafts, ' + n.byStatus.skip + ' kept in Latin, ' + n.byStatus.missing + ' without a spelling.' }));
+      if (n.missing.length) {
+        namesBody.push(el('h3', { text: 'Spellings with no Arabic yet (' + n.missing.length + ')' }));
+        namesBody.push(el('ul', {}, n.missing.slice(0, 200).map(function (m) { return el('li', { 'class': 'muted', dir: 'auto', text: m.latin + ' (' + m.count + ')' }); })));
+      }
+      if (n.duplicates.length) {
+        namesBody.push(el('h3', { text: 'Rows with the same spelling (' + n.duplicates.length + ')' }));
+        namesBody.push(el('ul', {}, n.duplicates.map(function (r) { return row(r, 'Names_AR'); })));
+      }
+      if (n.odd.length) {
+        namesBody.push(el('h3', { text: 'Rows with an unknown status (' + n.odd.length + ')' }));
+        namesBody.push(el('ul', {}, n.odd.map(function (r) { return row(r, 'Names_AR'); })));
+      }
+    }
+    out.appendChild(section('Arabic names', false, namesBody));
+  }
+
+  google.script.run
+    .withSuccessHandler(render)
+    .withFailureHandler(function (e) { state.textContent = 'The sheet could not be read just now. ' + e.message; state.className = 'err'; })
+    .getCheckReport();
+})();
+</script>
+</body>
+</html>

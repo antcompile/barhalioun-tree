@@ -1,0 +1,64 @@
+[
+  { "id": "nfkc-ligature", "test": 1, "input": "ﬁne", "expected": "fine" },
+  { "id": "nfkc-fullwidth", "test": 1, "input": "Ａｂ", "expected": "Ab" },
+  { "id": "nfkc-superscript", "test": 1, "input": "x²", "expected": "x2" },
+  { "id": "nfkc-ellipsis", "test": 1, "input": "and so on…", "expected": "and so on..." },
+  { "id": "nfkc-fraction", "test": 1, "input": "½", "expected": "1/2" },
+  { "id": "hidden-latin", "test": 1, "input": "a​b­c﻿d⁠e", "expected": "abcde" },
+  { "id": "hidden-controls", "test": 1, "input": "a\u0007b\tc\r\nd", "expected": "ab\tc\nd" },
+  { "id": "spaces", "test": 1, "input": "a b c d　e", "expected": "a b c d e" },
+  { "id": "dashes-latin", "test": 1, "input": "a‒b―c−d", "expected": "a-b-c-d" },
+  { "id": "quotes-latin", "test": 1, "input": "“He” ‘she’ „x‟", "expected": "\"He\" 'she' \"x\"" },
+  { "id": "asterisk-latin", "test": 1, "input": "Name* ＊", "expected": "Name" },
+  { "id": "heading-latin", "test": 1, "input": "### Title", "expected": "Title" },
+  { "id": "trailing-latin", "test": 1, "input": "abc \t", "expected": "abc" },
+
+  { "id": "ar-presentation", "test": 2, "input": "ﻣﺤﻤﺩ", "expected": "محمد" },
+  { "id": "ar-lam-alef", "test": 2, "input": "ﻻ", "expected": "لا" },
+  { "id": "ar-alef-hamza-compose", "test": 2, "input": "أحمد", "expected": "أحمد" },
+  { "id": "ar-unchanged", "test": 2, "input": "مـح، یک", "expected": "مـح، یک" },
+
+  { "id": "zwnj-arabic-kept", "test": 3, "input": "م‌ح", "expected": "م‌ح" },
+  { "id": "zwj-arabic-kept", "test": 3, "input": "م‍ح", "expected": "م‍ح" },
+  { "id": "zwnj-latin-removed", "test": 3, "input": "a‌b", "expected": "ab" },
+  { "id": "zwnj-space-removed", "test": 3, "input": "م‌ ح", "expected": "م ح" },
+  { "id": "zwnj-ends-removed", "test": 3, "input": "‌مح‌", "expected": "مح" },
+  { "id": "zwnj-search-removed", "test": 3, "input": "م‌ح", "mode": "search", "expected": "مح" },
+
+  { "id": "rlm-mixed-display", "test": 4, "input": "محمد‏ Adam", "expected": "محمد‏ Adam" },
+  { "id": "rlm-mixed-search", "test": 4, "input": "محمد‏ Adam", "mode": "search", "expected": "محمد Adam" },
+  { "id": "rlm-arabic-only", "test": 4, "input": "م‏ح", "expected": "مح" },
+  { "id": "lrm-latin-only", "test": 4, "input": "Adam‎ (1900)", "expected": "Adam (1900)" },
+
+  { "id": "override-removed", "test": 5, "input": "‮abc‬", "expected": "abc" },
+  { "id": "isolate-removed", "test": 5, "input": "⁧مح⁩ x", "expected": "مح x" },
+
+  { "id": "em-dash-years", "test": 6, "input": "1896—1962", "expected": "1896-1962" },
+  { "id": "en-dash-years", "test": 6, "input": "1896 – 1962", "expected": "1896 - 1962" },
+  { "id": "tatweel-display", "test": 6, "input": "مـح", "expected": "مـح" },
+  { "id": "tatweel-search", "test": 6, "input": "مـح", "mode": "search", "expected": "مح" },
+
+  { "id": "curly-apostrophe", "test": 7, "input": "O’Brien", "expected": "O'Brien" },
+  { "id": "ayn-modifier", "test": 7, "input": "Saʿid ʾin", "expected": "Saʿid ʾin" },
+  { "id": "angle-quotes", "test": 7, "input": "«x»", "expected": "«x»" },
+
+  { "id": "asterisks", "test": 8, "input": "*Note* here", "expected": "Note here" },
+  { "id": "arabic-star", "test": 8, "input": "٭ م", "expected": "٭ م" },
+
+  { "id": "heading", "test": 9, "input": "## Title\nbody", "expected": "Title\nbody" },
+  { "id": "hash-number", "test": 9, "input": "#12 and a # b", "expected": "#12 and a # b" },
+  { "id": "heading-spaced-number", "test": 9, "input": "# 12", "expected": "12" },
+  { "id": "heading-repeated", "test": 9, "input": "## # x", "expected": "x" },
+
+  { "id": "arabic-indic-digits", "test": 10, "input": "١٧/٠٢/١٩٣٥", "expected": "17/02/1935" },
+  { "id": "persian-digits", "test": 10, "input": "۱۹۰۰", "expected": "1900" },
+
+  { "id": "trailing-lines", "test": 11, "input": "B 1900  \nS Mary \n\n\n", "expected": "B 1900\nS Mary" },
+  { "id": "inner-lines-kept", "test": 11, "input": "a\n\nb", "expected": "a\n\nb" },
+  { "id": "name-leading", "test": 11, "input": "  Adam  ", "name": true, "expected": "Adam" },
+  { "id": "non-name-leading-kept", "test": 11, "input": "  Adam  ", "expected": "  Adam" },
+
+  { "id": "cyrillic-default", "test": 13, "input": "аdam", "expected": "аdam" },
+  { "id": "cyrillic-option", "test": 13, "input": "аdam", "lookalikes": true, "expected": "adam" },
+  { "id": "arabic-lookalike-option", "test": 13, "input": "يی كک", "lookalikes": true, "expected": "يی كک" }
+]
