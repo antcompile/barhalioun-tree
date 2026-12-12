@@ -1,0 +1,75 @@
+name: Publish visualiser
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: visualiser
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: visualiser/package-lock.json
+
+      - run: npm ci
+
+      - name: Test (without real data)
+        run: npx vitest run
+
+      - name: Download the workbook
+        env:
+          FAMILY_SHEET_ID: ${{ secrets.FAMILY_SHEET_ID }}
+        run: |
+          test -n "$FAMILY_SHEET_ID" || { echo "Secret FAMILY_SHEET_ID is not set"; exit 1; }
+          mkdir -p test/fixtures/real
+          curl -fsSL --max-time 120 -o test/fixtures/real/Barhalioun_Families.xlsx \
+            "https://docs.google.com/spreadsheets/d/${FAMILY_SHEET_ID}/export?format=xlsx"
+          test "$(head -c 2 test/fixtures/real/Barhalioun_Families.xlsx)" = "PK" || { echo "Download is not an xlsx file"; exit 1; }
+
+      - name: Build the model
+        run: |
+          npx tsx scripts/snapshot-from-xlsx.ts
+          npx tsx scripts/build-model.ts
+
+      - name: Build the page
+        run: |
+          node build.mjs
+          mkdir -p ../site
+          cp dist/index.html ../site/index.html
+          cp test/fixtures/real/model.json ../site/model.json
+          touch ../site/.nojekyll
+          if grep -q "${{ secrets.FAMILY_SHEET_ID }}" ../site/index.html ../site/model.json; then echo "Workbook id found in the site"; exit 1; fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -174,7 +174,7 @@ function assertWorkbookShape(snap: GridSnapshot) {
 }
 
 describe.skipIf(!existsSync(REAL))('real snapshot (local only)', () => {
-  const real = JSON.parse(readFileSync(REAL, 'utf8')) as GridSnapshot;
+  const real = existsSync(REAL) ? (JSON.parse(readFileSync(REAL, 'utf8')) as GridSnapshot) : ({ sheets: [], namedRanges: [] } as unknown as GridSnapshot);
 
   it('has the counts measured in plan 01 section 1', () => assertWorkbookShape(real));
 
