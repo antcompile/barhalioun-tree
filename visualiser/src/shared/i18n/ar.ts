@@ -205,8 +205,8 @@ export const ar: Dict = {
   aboutThanks: 'شكر وتقدير',
   dataUpdated: (date: string) => `آخر تحديث للبيانات: ${date}`,
   aboutSupport: 'ادعم هذا العمل',
-  aboutSupportText: 'شجرة العائلة هذه متاحة مجانا. إن أردت أن تقدّم ثمن قهوة أو مشروب، امسح هذا الرمز.',
-  aboutSupportLink: 'افتح صفحة الدفع',
-  aboutQrAlt: 'رمز الدفع',
+  aboutSupportText: 'شجرة العائلة هذه متاحة مجانا. إن أردت أن تدعم هذا العمل، امسح هذا الرمز.',
+  aboutSupportLink: 'افتح صفحة الدعم',
+  aboutQrAlt: 'رمز الدعم',
   aboutLanguageNote: 'هذا النص كتبه صاحب الجدول بالإنكليزية.',
 };
