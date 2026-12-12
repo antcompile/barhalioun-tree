@@ -1460,6 +1460,24 @@ a.text-button {
   border-radius: 8px;
 }
 
+.about-url {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+[dir="rtl"] .about-url {
+  text-align: right;
+}
+
+.about-url a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  color: var(--ink);
+}
+
 .about-support a.text-button {
   display: inline-flex;
   align-items: center;
