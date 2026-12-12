@@ -29,3 +29,14 @@ describe('timeline', () => {
     expect(ticks(1725, 2025, 50)).toEqual([1750, 1800, 1850, 1900, 1950, 2000]);
   });
 });
+
+import { formatDataDate } from '../src/client/ui/DataDate';
+
+describe('data date', () => {
+  it('formats in Beirut time with Latin digits in both languages', () => {
+    expect(formatDataDate('2026-12-12T23:30:00Z', 'en')).toBe('13 December 2026');
+    expect(formatDataDate('2026-12-12T10:00:00Z', 'ar')).toMatch(/^12 .+ 2026$/);
+    expect(formatDataDate(undefined, 'en')).toBeNull();
+    expect(formatDataDate('nope', 'en')).toBeNull();
+  });
+});

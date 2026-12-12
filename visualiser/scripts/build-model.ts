@@ -38,6 +38,7 @@ function build(dir: string) {
   if (!existsSync(src)) return;
   const snapshot: GridSnapshot = JSON.parse(readFileSync(src, 'utf8'));
   const { model } = parseWorkbook(snapshot, { now: FIXED_NOW });
+  if (dir.endsWith('real') && !Number.isNaN(Date.parse(snapshot.fetchedAt))) model.generatedAt = new Date(snapshot.fetchedAt).toISOString();
   if (dir.endsWith('real')) writeFileSync(`${dir}/model.full.json`, JSON.stringify(model));
   writeFileSync(`${dir}/model.json`, JSON.stringify(toVisitorModel(model, 'all')));
   summary(dir, model);

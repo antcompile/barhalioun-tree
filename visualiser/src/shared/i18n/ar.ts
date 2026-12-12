@@ -203,6 +203,7 @@ export const ar: Dict = {
   closeToStart: 'الإغلاق حتى ثلاثة أجيال',
   about: 'عن شجرة العائلة',
   aboutThanks: 'شكر وتقدير',
+  dataUpdated: (date: string) => `آخر تحديث للبيانات: ${date}`,
   aboutSupport: 'ادعم هذا العمل',
   aboutSupportText: 'شجرة العائلة هذه متاحة مجانا. إن أردت أن تقدّم ثمن قهوة أو مشروب، امسح هذا الرمز.',
   aboutSupportLink: 'افتح صفحة الدفع',

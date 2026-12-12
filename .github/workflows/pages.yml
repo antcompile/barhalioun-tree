@@ -22,6 +22,8 @@ jobs:
     defaults:
       run:
         working-directory: visualiser
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://barhalioun.com/' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,31 +39,50 @@ jobs:
         run: npx vitest run
 
       - name: Download the workbook
+        id: workbook
         env:
           FAMILY_SHEET_ID: ${{ secrets.FAMILY_SHEET_ID }}
         run: |
-          test -n "$FAMILY_SHEET_ID" || { echo "Secret FAMILY_SHEET_ID is not set"; exit 1; }
           mkdir -p test/fixtures/real
-          curl -fsSL --max-time 120 -o test/fixtures/real/Barhalioun_Families.xlsx \
-            "https://docs.google.com/spreadsheets/d/${FAMILY_SHEET_ID}/export?format=xlsx"
-          test "$(head -c 2 test/fixtures/real/Barhalioun_Families.xlsx)" = "PK" || { echo "Download is not an xlsx file"; exit 1; }
+          xlsx=test/fixtures/real/Barhalioun_Families.xlsx
+          if [ -n "$FAMILY_SHEET_ID" ] \
+            && curl -fsSL --max-time 120 -o "$xlsx" "https://docs.google.com/spreadsheets/d/${FAMILY_SHEET_ID}/export?format=xlsx" \
+            && [ "$(head -c 2 "$xlsx")" = "PK" ]; then
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          rm -f "$xlsx"
+          echo "::warning title=Workbook not reachable::Could not download the workbook. Publishing the data already on ${SITE_URL} again."
+          curl -fsSL --max-time 60 -o test/fixtures/real/model.json "${SITE_URL}model.json" \
+            || { echo "::error::The live site has no model.json to fall back on."; exit 1; }
+          node -e "const m=require('./test/fixtures/real/model.json');if(!m.people||!m.people.length)process.exit(1)" \
+            || { echo "::error::The live model.json is not usable."; exit 1; }
+          for ext in jpg png gif webp; do
+            curl -fsSL --max-time 60 -o "test/fixtures/real/about-qr.$ext" "${SITE_URL}about-qr.$ext" 2>/dev/null || rm -f "test/fixtures/real/about-qr.$ext"
+          done
+          echo "fresh=false" >> "$GITHUB_OUTPUT"
 
       - name: Build the model
+        if: steps.workbook.outputs.fresh == 'true'
         run: |
           npx tsx scripts/snapshot-from-xlsx.ts
           npx tsx scripts/build-model.ts
 
       - name: Build the page
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://barhalioun.com/' }}
           SITE_MODEL: test/fixtures/real/model.json
+          FRESH: ${{ steps.workbook.outputs.fresh }}
         run: |
           node build.mjs
           mkdir -p ../site
           cp dist/index.html dist/robots.txt dist/sitemap.xml dist/favicon.svg dist/apple-touch-icon.png ../site/
           cp test/fixtures/real/model.json ../site/model.json
           node -e "const m=require('./test/fixtures/real/model.json');process.stdout.write(JSON.stringify({sourceStamp:m.sourceStamp}))" > ../site/stamp.json
-          npx tsx scripts/about-qr.ts test/fixtures/real/Barhalioun_Families.xlsx ../site/model.json ../site
+          if [ "$FRESH" = "true" ]; then
+            npx tsx scripts/about-qr.ts test/fixtures/real/Barhalioun_Families.xlsx ../site/model.json ../site
+          else
+            cp test/fixtures/real/about-qr.* ../site/ 2>/dev/null || true
+          fi
           touch ../site/.nojekyll
           if grep -q "${{ secrets.FAMILY_SHEET_ID }}" ../site/index.html ../site/model.json; then echo "Workbook id found in the site"; exit 1; fi
 

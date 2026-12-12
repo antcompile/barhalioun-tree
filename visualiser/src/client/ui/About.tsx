@@ -1,5 +1,6 @@
 import { t } from '../i18n';
 import type { State, Store } from '../state/store';
+import { DataDate } from './DataDate';
 
 export function AboutPage({ store, state }: { store: Store; state: State }) {
   const about = state.model?.about;
@@ -37,6 +38,7 @@ export function AboutPage({ store, state }: { store: Store; state: State }) {
           )}
         </section>
       ) : null}
+      <DataDate state={state} />
     </div>
   );
 }

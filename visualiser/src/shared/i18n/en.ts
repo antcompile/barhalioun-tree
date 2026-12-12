@@ -203,6 +203,7 @@ export const en = {
   closeToStart: 'Close back to three generations',
   about: 'About this family tree',
   aboutThanks: 'Thanks and appreciation',
+  dataUpdated: (date: string) => `Data last updated ${date}`,
   aboutSupport: 'Support this work',
   aboutSupportText: 'This family tree is shared for free. If you would like to offer the price of a coffee or a drink, scan this code.',
   aboutSupportLink: 'Open the payment page',

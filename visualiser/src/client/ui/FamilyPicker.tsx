@@ -1,6 +1,7 @@
 import { actions, VILLAGE, type State, type Store } from '../state/store';
 import { t } from '../i18n';
 import { matchCounts } from './MatchBar';
+import { DataDate } from './DataDate';
 
 export interface FamilySummary {
   id: string;
@@ -90,6 +91,7 @@ export function FamilyPicker({ store, state }: { store: Store; state: State }) {
           </button>
         )}
       </p>
+      <DataDate state={state} />
     </main>
   );
 }
