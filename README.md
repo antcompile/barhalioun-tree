@@ -7,12 +7,22 @@
 - `visualiser/`: the code.
 - `Barhalioun_Families.xlsx`: your copy of the workbook. Never committed.
 
+## Live site
+
+- Address: https://antcompile.github.io/barhalioun-tree/
+- Public: anyone with the address sees names, dates and notes, living people included.
+- Updates by itself every hour from the Google Sheet. No action needed after editing the sheet.
+- Update now: GitHub repo, "Actions", "Publish visualiser", "Run workflow".
+- The sheet id is a repository secret (`FAMILY_SHEET_ID`), never in the code.
+- Only the built page and the model are published. The workbook file itself is never committed.
+- Take the site down: GitHub repo, "Settings", "Pages", unpublish (or disable the workflow under "Actions").
+- Repository: https://github.com/antcompile/barhalioun-tree
+
 ## Status
 
 - Done and tested locally: reading the workbook, parser, tree view, search, browse lists, person panel, English and Arabic, server code (367 tests pass).
 - Not done yet: phone checks on real devices, should-have extras (statistics, overview map, export), owner guide.
-- Not done: anything on Google. Nothing is deployed. Nothing is public.
-- Nothing is committed to git. All work is local files only.
+- Not done: the Apps Script version inside Google Sheets (section 3).
 
 ## 1. Run it on your computer
 
