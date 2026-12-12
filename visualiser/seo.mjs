@@ -39,6 +39,16 @@ export function headTags({ siteUrl, description }) {
   return lines.join('\n    ');
 }
 
+export function iconTags({ siteUrl, svg }) {
+  if (siteUrl) {
+    return [
+      '<link rel="icon" type="image/svg+xml" href="favicon.svg" />',
+      '<link rel="apple-touch-icon" href="apple-touch-icon.png" />',
+    ].join('\n    ');
+  }
+  return `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,${Buffer.from(svg.trim()).toString('base64')}" />`;
+}
+
 export function robotsTxt(siteUrl) {
   return `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', siteUrl)}\n`;
 }

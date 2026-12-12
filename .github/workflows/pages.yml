@@ -58,7 +58,7 @@ jobs:
         run: |
           node build.mjs
           mkdir -p ../site
-          cp dist/index.html dist/robots.txt dist/sitemap.xml ../site/
+          cp dist/index.html dist/robots.txt dist/sitemap.xml dist/favicon.svg dist/apple-touch-icon.png ../site/
           cp test/fixtures/real/model.json ../site/model.json
           node -e "const m=require('./test/fixtures/real/model.json');process.stdout.write(JSON.stringify({sourceStamp:m.sourceStamp}))" > ../site/stamp.json
           touch ../site/.nojekyll

@@ -4,7 +4,7 @@ import { readAbout } from '../src/shared/parse/about';
 import { toVisitorModel } from '../src/server/visitorModel';
 import type { GridSnapshot, SheetGrid } from '../src/shared/grid';
 import type { Model } from '../src/shared/model';
-import { describe as describeSite, headTags, normaliseSiteUrl, robotsTxt, sitemapXml } from '../seo.mjs';
+import { describe as describeSite, headTags, iconTags, normaliseSiteUrl, robotsTxt, sitemapXml } from '../seo.mjs';
 
 const sheet = (cells: [number, number, string][], merges: SheetGrid['merges'] = []): SheetGrid => ({
   gid: 347076964,
@@ -79,6 +79,8 @@ describe('search engine tags', () => {
     expect(tags).toContain('<link rel="canonical" href="https://barhalioun.com/" />');
     expect(tags).toContain('content="a &quot;b&quot; &lt;c&gt;"');
     expect(robotsTxt(site)).toContain('Sitemap: https://barhalioun.com/sitemap.xml');
+    expect(iconTags({ siteUrl: site, svg: '<svg/>' })).toContain('href="favicon.svg"');
+    expect(iconTags({ siteUrl: null, svg: '<svg/>' })).toContain('href="data:image/svg+xml;base64,');
     expect(sitemapXml(site, '2026-12-12')).toContain('<loc>https://barhalioun.com/</loc><lastmod>2026-12-12</lastmod>');
   });
 });

@@ -1,9 +1,9 @@
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, watch } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, watch, copyFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, headTags, normaliseSiteUrl, robotsTxt, sitemapXml } from './seo.mjs';
+import { describe, headTags, iconTags, normaliseSiteUrl, robotsTxt, sitemapXml } from './seo.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const src = join(root, 'src/client');
@@ -40,7 +40,8 @@ export async function buildPage(name = target) {
   const shell = readFileSync(join(src, 'index.html'), 'utf8');
   const siteUrl = name === 'web' ? normaliseSiteUrl(process.env.SITE_URL) : null;
   const model = process.env.SITE_MODEL ? JSON.parse(readFileSync(resolve(process.env.SITE_MODEL), 'utf8')) : null;
-  const head = headTags({ siteUrl, description: describe(model) });
+  const svg = readFileSync(join(src, 'favicon.svg'), 'utf8');
+  const head = [headTags({ siteUrl, description: describe(model) }), iconTags({ siteUrl, svg })].join('\n    ');
   const html = shell
     .replace('<!--__HEAD__-->', () => head)
     .replace('/*__CSS__*/', () => css)
@@ -49,6 +50,8 @@ export async function buildPage(name = target) {
   writeFileSync(out, html);
   if (siteUrl) {
     writeFileSync(join(dirname(out), 'robots.txt'), robotsTxt(siteUrl));
+    copyFileSync(join(src, 'favicon.svg'), join(dirname(out), 'favicon.svg'));
+    copyFileSync(join(src, 'apple-touch-icon.png'), join(dirname(out), 'apple-touch-icon.png'));
     writeFileSync(join(dirname(out), 'sitemap.xml'), sitemapXml(siteUrl, (model?.generatedAt ?? new Date().toISOString()).slice(0, 10)));
   }
   return html.length;
