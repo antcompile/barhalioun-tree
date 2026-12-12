@@ -40,7 +40,7 @@ Data rules
 - D16. Siblings are in no particular order in the sheet. Sort by birth year where known, otherwise keep sheet order. Never present the order as birth order.
 - D17. Arabic names come from a new tab `Names_AR` in the workbook, under the shared contract of plan 01 section 6.13. **Unreviewed draft spellings are shown from the start**, with the mark the contract defines. There is no dedicated reviewer and no review step: anyone with edit access corrects a spelling in `Names_AR`, and a relative can suggest a correction through the form of 7.6.
 - D18. Default language English. Western digits everywhere. No French.
-- D19. No About page from `Read_ME`. "Official R#" register numbers of the Links tab are internal join keys only and are never displayed. In a public repository "never displayed" also means never committed (2.1).
+- D19. An About page shows the "Thanks and appreciation" block and the "General" project note of `Read_ME`, read on every sync (owner decision of 2026-12-12, replacing "no About page"). The tab's legend, its instructions for the sheet and its image are not shown. "Official R#" register numbers of the Links tab are internal join keys only and are never displayed. In a public repository "never displayed" also means never committed (2.1).
 
 Design and copy
 
@@ -95,7 +95,7 @@ The workbook has 15 tabs. The `gid` values were read from the public HTML view o
 
 | # | Name in Google Sheets | Name in `.xlsx` export | gid | Role | Content |
 |---|---|---|---|---|---|
-| 1 | Read_ME | Read_ME | 347076964 | ignored (D19) | Acknowledgements, legend, instructions |
+| 1 | Read_ME | Read_ME | 347076964 | About page (D19) | Acknowledgements, legend, instructions |
 | 2 | Karam | Karam | 2044667540 | family | 182 people, columns A to I, 42 merged ranges, 18 links |
 | 3 | Links | Links | 1017195745 | index | Branch index ("link page"). 78 links, 136 formulas |
 | 4 | Dagher/Khalifeh | DagherKhalifeh | 936893757 | family | 345 people, columns A to H, 77 merged ranges, 13 links |

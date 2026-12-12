@@ -6,7 +6,10 @@ import { ModelIndex, indexModel } from './modelIndex';
 
 export type PanelState = 'closed' | 'peek' | 'half' | 'full';
 export type Highlight = 'both' | 'ancestors' | 'descendants';
-export type View = 'tree' | 'list' | 'browse';
+export type View = 'tree' | 'list' | 'browse' | 'about';
+export type BrowseTab = 'family' | 'generation' | 'country' | 'decade' | 'branches' | 'stats';
+export type LoadError = 'unreachable' | 'quota' | 'empty';
+export const VILLAGE = '__village__';
 
 export interface Filters {
   family?: string;
@@ -16,8 +19,15 @@ export interface Filters {
   country?: string;
 }
 
+export interface TreeFilters extends Filters {
+  role?: 'priest' | 'nun' | 'none';
+  from?: number;
+  to?: number;
+}
+
 export interface State {
   status: 'loading' | 'ready' | 'error';
+  error: LoadError | null;
   model: Model | null;
   index: ModelIndex | null;
   familyId: string | null;
@@ -44,6 +54,11 @@ export interface State {
   menu: { id: string; x: number; y: number } | null;
   focusId: string | null;
   stale: boolean;
+  browseTab: BrowseTab;
+  treeFilters: TreeFilters;
+  filtersOpen: boolean;
+  overview: boolean;
+  pendingFamily: string | null;
 }
 
 type Listener = (s: State, prev: State) => void;
@@ -74,6 +89,7 @@ export function createStore(initial: State): Store {
 export function initialState(lang: Lang = 'en'): State {
   return {
     status: 'loading',
+    error: null,
     model: null,
     index: null,
     familyId: null,
@@ -100,7 +116,21 @@ export function initialState(lang: Lang = 'en'): State {
     menu: null,
     focusId: null,
     stale: false,
+    browseTab: 'family',
+    treeFilters: {},
+    filtersOpen: false,
+    overview: true,
+    pendingFamily: null,
   };
+}
+
+export function isFamilyId(index: ModelIndex, id: string | null | undefined): boolean {
+  return !!id && (id === VILLAGE || index.model.families.some((f) => f.id === id));
+}
+
+export function rootsFor(index: ModelIndex, familyId: string): string[] {
+  if (familyId === VILLAGE) return index.model.families.flatMap((f) => f.rootIds);
+  return index.model.families.find((f) => f.id === familyId)?.rootIds ?? [];
 }
 
 let nonce = 0;
@@ -108,8 +138,9 @@ const nextNonce = () => ++nonce;
 
 export function defaultExpanded(index: ModelIndex, familyId: string): Set<string> {
   const set = new Set<string>();
+  const all = familyId === VILLAGE;
   for (const p of index.model.people) {
-    if (p.familyId === familyId && p.generation <= 2 && p.childIds.length) set.add(p.id);
+    if ((all || p.familyId === familyId) && p.generation <= 2 && p.childIds.length) set.add(p.id);
   }
   return set;
 }
@@ -118,13 +149,14 @@ export const actions = {
   loaded(store: Store, model: Model) {
     const index = indexModel(model);
     const s = store.get();
-    const familyId = s.familyId && model.families.some((f) => f.id === s.familyId) ? s.familyId : null;
+    const familyId = isFamilyId(index, s.familyId) ? s.familyId : null;
     const selection = s.selection && index.byId.has(s.selection) ? s.selection : null;
     const expanded = new Set([...s.expanded].filter((id) => index.byId.has(id)));
     store.set({
       model,
       index,
       status: 'ready',
+      error: null,
       stale: false,
       searchReady: false,
       familyId,
@@ -148,7 +180,8 @@ export const actions = {
       store.set({ familyId: null, selection: null, panel: 'closed', path: null, view: 'tree' });
       return;
     }
-    const n = index.model.people.filter((p) => p.familyId === familyId).length;
+    const village = familyId === VILLAGE;
+    const n = village ? index.model.people.length : index.model.people.filter((p) => p.familyId === familyId).length;
     store.set({
       familyId,
       selection: null,
@@ -156,7 +189,7 @@ export const actions = {
       view: 'tree',
       expanded: defaultExpanded(index, familyId),
       showCurves: n <= 300,
-      camera: { kind: 'initial', nonce: nextNonce() },
+      camera: { kind: village ? 'fit' : 'initial', nonce: nextNonce() },
       anchorId: null,
       path: null,
     });
@@ -195,6 +228,16 @@ export const actions = {
     }
     store.set({ expanded, anchorId: id, menu: null });
   },
+  expandEverything(store: Store, open: boolean) {
+    const { index, familyId } = store.get();
+    if (!index || !familyId) return;
+    const expanded = open ? new Set<string>() : defaultExpanded(index, familyId);
+    if (open) {
+      const village = familyId === VILLAGE;
+      for (const p of index.model.people) if ((village || p.familyId === familyId) && p.childIds.length) expanded.add(p.id);
+    }
+    store.set({ expanded, anchorId: null, menu: null, camera: { kind: 'fit', nonce: nextNonce() } });
+  },
   lineageOnly(store: Store, id: string) {
     const { index } = store.get();
     if (!index) return;
@@ -207,11 +250,12 @@ export const actions = {
     if (!index) return;
     const p = index.byId.get(id);
     if (!p) return;
-    const sameFamily = s.familyId === p.familyId;
+    const village = s.familyId === VILLAGE && s.view !== 'browse';
+    const sameFamily = village || s.familyId === p.familyId;
     const expanded = sameFamily ? new Set(s.expanded) : defaultExpanded(index, p.familyId);
     for (const a of index.ancestors(id)) expanded.add(a);
     store.set({
-      familyId: p.familyId,
+      familyId: village ? VILLAGE : p.familyId,
       expanded,
       selection: id,
       view: 'tree',

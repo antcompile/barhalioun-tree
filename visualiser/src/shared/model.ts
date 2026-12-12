@@ -12,6 +12,11 @@ export interface Model {
   issues?: Issue[];
   ignoredTabs?: { gid: number; title: string }[];
   spreadsheetId?: string;
+  about?: About;
+}
+export interface About {
+  thanks: string[];
+  note: string[];
 }
 export interface Family {
   id: string;

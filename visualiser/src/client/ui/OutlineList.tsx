@@ -1,4 +1,4 @@
-import { actions, type State, type Store } from '../state/store';
+import { actions, rootsFor, type State, type Store } from '../state/store';
 import { t } from '../i18n';
 import { shownName, yearsText } from '../tree/metrics';
 import { Icon } from './Icon';
@@ -6,8 +6,9 @@ import { MiniSymbol } from './MiniSymbol';
 
 export function OutlineList({ store, state }: { store: Store; state: State }) {
   const index = state.index!;
-  const family = index.model.families.find((f) => f.id === state.familyId);
-  if (!family) return null;
+  if (!state.familyId) return null;
+  const roots = rootsFor(index, state.familyId);
+  if (!roots.length) return null;
 
   const row = (id: string) => {
     const p = index.byId.get(id);
@@ -46,7 +47,7 @@ export function OutlineList({ store, state }: { store: Store; state: State }) {
 
   return (
     <div class="outline">
-      <ul>{family.rootIds.map(row)}</ul>
+      <ul>{roots.map(row)}</ul>
     </div>
   );
 }

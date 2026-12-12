@@ -1,4 +1,4 @@
-import type { Filters, State, View } from './store';
+import type { BrowseTab, Filters, State, View } from './store';
 
 export interface UrlState {
   p?: string;
@@ -9,9 +9,12 @@ export interface UrlState {
   q?: string;
   qf?: Filters;
   qi?: number;
+  b?: BrowseTab;
 }
 
-const VIEWS: View[] = ['tree', 'list', 'browse'];
+const TABS: BrowseTab[] = ['family', 'generation', 'country', 'decade', 'branches', 'stats'];
+
+const VIEWS: View[] = ['tree', 'list', 'browse', 'about'];
 
 export function encodeFilters(f: Filters): string {
   const parts: string[] = [];
@@ -44,6 +47,7 @@ export function toFragment(u: UrlState): string {
   const params = new URLSearchParams();
   if (u.p) params.set('p', u.p);
   if (u.v && u.v !== 'tree') params.set('v', u.v);
+  if (u.v === 'browse' && u.b && u.b !== 'family') params.set('b', u.b);
   if (u.f) params.set('f', u.f);
   if (u.lang && u.lang !== 'en') params.set('lang', u.lang);
   if (u.o && u.o !== 'h') params.set('o', u.o);
@@ -61,6 +65,8 @@ export function fromFragment(hash: string): UrlState {
   if (p) u.p = p;
   const v = params.get('v') as View | null;
   if (v && VIEWS.includes(v)) u.v = v;
+  const b = params.get('b') as BrowseTab | null;
+  if (b && TABS.includes(b)) u.b = b;
   const f = params.get('f');
   if (f) u.f = f;
   const lang = params.get('lang');
@@ -86,6 +92,7 @@ export function fromState(s: State): UrlState {
     q: s.query || undefined,
     qf: s.query ? s.filters : undefined,
     qi: s.matches ? s.matchIndex : undefined,
+    b: s.browseTab,
   };
 }
 

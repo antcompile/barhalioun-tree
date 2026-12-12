@@ -1,6 +1,6 @@
 import type { Person } from '../../shared/model';
 import type { ModelIndex } from '../state/modelIndex';
-import type { Filters } from '../state/store';
+import type { Filters, TreeFilters } from '../state/store';
 
 export type FilterKey = keyof Filters;
 
@@ -45,5 +45,22 @@ export function facets(ids: string[], index: ModelIndex, f: Filters): Facets {
 }
 
 export function activeFilterCount(f: Filters): number {
+  return Object.values(f).filter((v) => v !== undefined && v !== '').length;
+}
+
+export function passesTree(p: Person, f: TreeFilters): boolean {
+  if (!passes(p, f)) return false;
+  if (f.role === 'none' && p.role) return false;
+  if ((f.role === 'priest' || f.role === 'nun') && p.role !== f.role) return false;
+  if (f.from !== undefined || f.to !== undefined) {
+    const y = p.birth?.year;
+    if (y === undefined) return false;
+    if (f.from !== undefined && y < f.from) return false;
+    if (f.to !== undefined && y > f.to) return false;
+  }
+  return true;
+}
+
+export function treeFilterCount(f: TreeFilters): number {
   return Object.values(f).filter((v) => v !== undefined && v !== '').length;
 }

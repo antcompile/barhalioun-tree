@@ -1,6 +1,9 @@
 import { select, type Selection } from 'd3-selection';
 import type { ZoomTransform } from 'd3-zoom';
-import type { State } from '../state/store';
+import { rootsFor, VILLAGE, type State, type TreeFilters } from '../state/store';
+import { passesTree, treeFilterCount } from '../search/filter';
+import { Overview } from './overview';
+import { familyTitle } from '../state/people';
 import type { ModelIndex } from '../state/modelIndex';
 import { t } from '../i18n';
 import { buildVisible, type VNode } from './visible';
@@ -9,15 +12,17 @@ import { altWidth, entryBox, M, mainWidth, spouseTop, type EntryBox, type NameMo
 import { buildEdges, buildThread, marriageCurve, type EdgeGroup } from './edges';
 import { bandRects, type BandRect } from './bands';
 import { barPath, shapePath, symbolFor, symbolLabel } from './markers';
-import { ancestorSet, descendantSet, focusSet, lineage, pathBetween } from './focus';
-import { makeCamera, READABLE_K, zoomIdentity, type Camera } from './zoom';
+import { ancestorSet, descendantSet, focusSet, lineage, pathBetween, stepBetween } from './focus';
+import { makeCamera, MAX_K, MIN_K, READABLE_K, zoomIdentity, type Camera } from './zoom';
 import { FONT_SMALL, textWidth, resetMeasure } from './measure';
 import { inlineX, anchor } from './mirror';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
-export type Lod = 'far' | 'mid' | 'near';
-export function lodFor(k: number): Lod {
+export type Lod = 'block' | 'far' | 'mid' | 'near';
+export const BLOCK_K = 0.12;
+export function lodFor(k: number, village = false): Lod {
+  if (village && k < BLOCK_K) return 'block';
   if (k < 0.5) return 'far';
   if (k < 0.8) return 'mid';
   return 'near';
@@ -26,6 +31,20 @@ export function lodFor(k: number): Lod {
 const CULL_MARGIN_PX = 160;
 const FAR_SYMBOL_SIZE = 18;
 const GENERATION_LABEL_MIN_PX = 130;
+export const TOGGLE_HIT_PX = 44;
+const FAMILY_GAP = 140;
+const HEADER_PX = 18;
+
+export interface FamilyBlock {
+  familyId: string;
+  title: string;
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  hx: number;
+  hy: number;
+}
 
 export interface RendererCallbacks {
   onSelect(id: string): void;
@@ -50,7 +69,7 @@ export class TreeRenderer {
   private host: HTMLElement;
   private svgEl: SVGSVGElement;
   private world: Selection<SVGGElement, unknown, null, undefined>;
-  private layers: Record<'bands' | 'edges' | 'curves' | 'far' | 'thread' | 'entries', Selection<SVGGElement, unknown, null, undefined>>;
+  private layers: Record<'bands' | 'blocks' | 'edges' | 'curves' | 'far' | 'thread' | 'entries' | 'headers', Selection<SVGGElement, unknown, null, undefined>>;
   private labels: HTMLDivElement;
   private camera: Camera;
   private cb: RendererCallbacks;
@@ -59,7 +78,12 @@ export class TreeRenderer {
   private boxes = new Map<string, EntryBox>();
   private edges: EdgeGroup[] = [];
   private bands: BandRect[] = [];
-  private farPaths: { filled: string; hollow: string; dotted: string; bars: string; edges: string } | null = null;
+  private farPaths: { filled: string; hollow: string; dotted: string; bars: string; edges: string; dim: string } | null = null;
+  private blocks: FamilyBlock[] = [];
+  private filterOut: Set<string> | null = null;
+  private filterVersion = 0;
+  private drawnFilter = -1;
+  private overview: Overview | null = null;
   private focus: Set<string> | null = null;
   private matchSet: Set<string> = new Set();
   private hiddenMatches = new Map<string, number>();
@@ -86,6 +110,7 @@ export class TreeRenderer {
     path: State['path'];
     matches: string[] | null;
     lang: string;
+    treeFilters: TreeFilters | null;
   } = {
     index: null,
     familyId: null,
@@ -100,6 +125,7 @@ export class TreeRenderer {
     path: null,
     matches: null,
     lang: '',
+    treeFilters: null,
   };
 
   constructor(host: HTMLElement, cb: RendererCallbacks) {
@@ -114,11 +140,13 @@ export class TreeRenderer {
     const layer = (name: string) => this.world.append('g').attr('class', `layer-${name}`);
     this.layers = {
       bands: layer('bands'),
+      blocks: layer('blocks'),
       edges: layer('edges'),
       curves: layer('curves'),
       far: layer('far'),
       entries: layer('entries'),
       thread: layer('thread'),
+      headers: layer('headers'),
     };
     this.labels = document.createElement('div');
     this.labels.className = 'band-labels';
@@ -210,7 +238,46 @@ export class TreeRenderer {
     return this.L;
   }
 
+  attachOverview(canvas: HTMLCanvasElement | null) {
+    this.overview?.destroy();
+    this.overview = canvas ? new Overview(canvas, (x, y) => this.panTo(x, y)) : null;
+    this.schedule();
+  }
+
+  panTo(x: number, y: number) {
+    const { w, h } = this.viewport();
+    const k = this.camera.current().k;
+    this.camera.set(zoomIdentity.translate(w / 2 - k * x, h / 2 - k * y).scale(k), false);
+  }
+
+  get familyBlocks(): FamilyBlock[] {
+    return this.blocks;
+  }
+
+  exportSvg(): string {
+    const { w, h } = this.viewport();
+    const clone = this.svgEl.cloneNode(true) as SVGSVGElement;
+    clone.setAttribute('xmlns', SVG);
+    clone.setAttribute('width', String(w));
+    clone.setAttribute('height', String(h));
+    clone.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    clone.setAttribute('direction', this.L?.rtl ? 'rtl' : 'ltr');
+    const css = Array.from(document.querySelectorAll('style'))
+      .map((x) => x.textContent ?? '')
+      .join('\n');
+    const style = document.createElementNS(SVG, 'style');
+    style.textContent = css;
+    const bg = document.createElementNS(SVG, 'rect');
+    bg.setAttribute('width', '100%');
+    bg.setAttribute('height', '100%');
+    bg.setAttribute('fill', getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#fff8f1');
+    clone.insertBefore(bg, clone.firstChild);
+    clone.insertBefore(style, clone.firstChild);
+    return new XMLSerializer().serializeToString(clone);
+  }
+
   destroy() {
+    this.overview?.destroy();
     cancelAnimationFrame(this.frame);
     this.resizeObs?.disconnect();
     this.svgEl.remove();
@@ -255,6 +322,17 @@ export class TreeRenderer {
       s.lang !== this.last.lang ||
       s.nameMode !== this.last.nameMode ||
       s.matches !== this.last.matches;
+    if (s.treeFilters !== this.last.treeFilters || index !== this.last.index) {
+      this.last.treeFilters = s.treeFilters;
+      this.filterOut = null;
+      if (treeFilterCount(s.treeFilters)) {
+        this.filterOut = new Set();
+        for (const p of index.model.people) if (!passesTree(p, s.treeFilters)) this.filterOut.add(p.id);
+      }
+      this.filterVersion++;
+      this.farPaths = null;
+      this.drawnVersion = -1;
+    }
     const familyChanged = s.familyId !== this.last.familyId || index !== this.last.index;
     Object.assign(this.last, {
       index,
@@ -278,9 +356,10 @@ export class TreeRenderer {
       this.last.path = s.path;
       this.focus = this.computeFocus(index, s);
       this.drawThread();
+      this.drawCurves();
       this.drawnVersion = -1;
     }
-    if (structural || s.showCurves !== this.last.showCurves) {
+    if (s.showCurves !== this.last.showCurves) {
       this.last.showCurves = s.showCurves;
       this.drawCurves();
     }
@@ -349,14 +428,23 @@ export class TreeRenderer {
   private relayout(keepStillId: string | null) {
     const { index, familyId, expanded, orientation, rtl } = this.last;
     if (!index || !familyId || !expanded) return;
-    const family = index.model.families.find((f) => f.id === familyId);
-    if (!family) return;
+    const rootIds = rootsFor(index, familyId);
+    if (!rootIds.length) return;
+    const village = familyId === VILLAGE;
+    const familyStarts = new Set<number>();
+    if (village) {
+      let at = 0;
+      for (const f of index.model.families) {
+        if (at > 0) familyStarts.add(at);
+        at += f.rootIds.length;
+      }
+    }
 
     const t = this.camera.current();
     const before = keepStillId && this.L ? this.L.byId.get(keepStillId) : undefined;
     const stillScreen: [number, number] | null = before ? [t.applyX(before.x), t.applyY(before.y)] : null;
 
-    const root = buildVisible(index, family.rootIds, expanded);
+    const root = buildVisible(index, rootIds, expanded);
     this.hiddenMatches.clear();
     if (this.matchSet.size) {
       const visible = new Set(root.descendants().map((d) => d.data.id));
@@ -373,6 +461,7 @@ export class TreeRenderer {
       orientation: orientation as 'h' | 'v',
       rtl,
       skipRoot: true,
+      gapBefore: village ? (i) => (familyStarts.has(i) ? FAMILY_GAP : 32) : undefined,
       size: (n) => {
         const v = n.data;
         const box = entryBox(v.person!, index, v.hasChildren, v.hidden, mode, rtl);
@@ -384,8 +473,10 @@ export class TreeRenderer {
     });
     this.edges = buildEdges(this.L as LayoutResult<unknown>);
     this.bands = bandRects(this.L as LayoutResult<unknown>);
+    this.blocks = village ? this.computeBlocks(index) : [];
     this.farPaths = null;
     this.layoutVersion++;
+    this.updateZoomFloor();
     this.drawBands();
     this.drawThread();
     this.drawCurves();
@@ -397,16 +488,81 @@ export class TreeRenderer {
     }
   }
 
+  private computeBlocks(index: ModelIndex): FamilyBlock[] {
+    const L = this.L!;
+    const byFamily = new Map<string, FamilyBlock>();
+    for (const n of L.nodes) {
+      const fid = n.node.data.person!.familyId;
+      let b = byFamily.get(fid);
+      if (!b) {
+        b = { familyId: fid, title: familyTitle(index, fid, this.last.lang === 'ar' ? 'ar' : 'en'), x0: n.x, y0: n.y, x1: n.x + n.w, y1: n.y + n.h, hx: 0, hy: 0 };
+        byFamily.set(fid, b);
+      }
+      b.x0 = Math.min(b.x0, n.x);
+      b.y0 = Math.min(b.y0, n.y);
+      b.x1 = Math.max(b.x1, n.x + n.w);
+      b.y1 = Math.max(b.y1, n.y + n.h);
+    }
+    const out = index.model.families.map((f) => byFamily.get(f.id)).filter((b): b is FamilyBlock => !!b);
+    for (const b of out) {
+      if (L.orientation === 'h') {
+        b.hx = L.rtl ? b.x1 : b.x0;
+        b.hy = b.y0 - 24;
+      } else {
+        b.hx = L.rtl ? b.x1 : b.x0;
+        b.hy = b.y0 - 40;
+      }
+    }
+    return out;
+  }
+
+  private drawHeaders(k: number, lod: Lod) {
+    const size = Math.max(HEADER_PX, (lod === 'block' ? 20 : 14) / k);
+    const rtl = this.L?.rtl ?? false;
+    this.layers.headers
+      .selectAll<SVGTextElement, FamilyBlock>('text')
+      .data(this.blocks, (b) => b.familyId)
+      .join('text')
+      .attr('class', 'family-header')
+      .attr('x', (b) => (lod === 'block' ? (b.x0 + b.x1) / 2 : b.hx))
+      .attr('y', (b) => (lod === 'block' ? (b.y0 + b.y1) / 2 : b.hy))
+      .attr('text-anchor', lod === 'block' ? 'middle' : anchor(rtl))
+      .attr('dominant-baseline', lod === 'block' ? 'middle' : 'auto')
+      .attr('font-size', size)
+      .text((b) => b.title);
+    this.layers.blocks
+      .selectAll<SVGRectElement, FamilyBlock>('rect')
+      .data(lod === 'block' ? this.blocks : [], (b) => b.familyId)
+      .join('rect')
+      .attr('class', 'family-block')
+      .attr('x', (b) => b.x0)
+      .attr('y', (b) => b.y0)
+      .attr('width', (b) => b.x1 - b.x0)
+      .attr('height', (b) => b.y1 - b.y0);
+  }
+
   private viewport(): { w: number; h: number } {
     return { w: this.host.clientWidth || 360, h: this.host.clientHeight || 640 };
   }
 
+  private fitScale(): number {
+    const { w, h } = this.viewport();
+    const b = this.L!.bounds;
+    const pad = 24;
+    return Math.min(READABLE_K * 1.5, (w - 2 * pad) / (b.x1 - b.x0 || 1), (h - 2 * pad) / (b.y1 - b.y0 || 1));
+  }
+
+  private updateZoomFloor() {
+    if (!this.L) return;
+    this.camera.behaviour.scaleExtent([Math.max(0.002, Math.min(MIN_K, this.fitScale() * 0.8)), MAX_K]);
+  }
+
   fit() {
     if (!this.L) return;
+    this.updateZoomFloor();
     const { w, h } = this.viewport();
     const b = this.L.bounds;
-    const pad = 24;
-    const k = Math.max(0.05, Math.min(READABLE_K * 1.5, (w - 2 * pad) / (b.x1 - b.x0 || 1), (h - 2 * pad) / (b.y1 - b.y0 || 1)));
+    const k = Math.max(0.002, this.fitScale());
     const tx = (w - k * (b.x0 + b.x1)) / 2;
     const ty = (h - k * (b.y0 + b.y1)) / 2;
     this.camera.set(zoomIdentity.translate(tx, ty).scale(k));
@@ -471,16 +627,27 @@ export class TreeRenderer {
   private draw() {
     if (!this.L) return;
     const t = this.camera.current();
-    const lod = lodFor(t.k);
+    const lod = lodFor(t.k, this.blocks.length > 0);
     this.svgEl.setAttribute('data-lod', lod);
     this.drawLabels(t);
+    this.drawHeaders(t.k, lod);
     const v = this.viewRect(t);
+    this.drawOverview(t);
 
+    if (lod === 'block') {
+      if (this.drawnLod !== 'block') {
+        this.layers.far.selectAll('*').remove();
+        this.layers.entries.selectAll('*').remove();
+        this.layers.edges.selectAll('*').remove();
+      }
+      this.drawnLod = 'block';
+      return;
+    }
     if (lod === 'far') {
       this.drawFar();
       return;
     }
-    if (this.drawnLod === 'far' || this.drawnVersion !== this.layoutVersion) {
+    if (this.drawnLod === 'far' || this.drawnLod === 'block' || this.drawnVersion !== this.layoutVersion) {
       this.layers.far.selectAll('*').remove();
       this.layers.entries.selectAll('*').remove();
       this.layers.edges.selectAll('*').remove();
@@ -512,7 +679,7 @@ export class TreeRenderer {
         let c = 'entry';
         if (n.id === sel) c += ' selected';
         if (this.matchSet.has(n.id)) c += ' match';
-        if (this.focus && !this.focus.has(n.id)) c += ' dim';
+        if ((this.focus && !this.focus.has(n.id)) || this.filterOut?.has(n.id)) c += ' dim';
         return c;
       })
       .attr('tabindex', (n) => (n.id === roving ? '0' : '-1'));
@@ -544,8 +711,25 @@ export class TreeRenderer {
     this.schedule();
   }
 
+  private drawOverview(zt: ZoomTransform) {
+    if (!this.overview || !this.L) return;
+    const { w, h } = this.viewport();
+    const [x0, y0] = zt.invert([0, 0]);
+    const [x1, y1] = zt.invert([w, h]);
+    const sel = this.last.selection;
+    this.overview.draw({
+      L: this.L as LayoutResult<unknown>,
+      bands: this.bands,
+      version: this.layoutVersion,
+      view: { x0, y0, x1, y1 },
+      lineage: sel && this.last.index ? lineage(this.last.index, sel) : [],
+      matches: this.matchSet,
+    });
+  }
+
   private drawFar() {
-    if (this.drawnLod === 'far' && this.drawnVersion === this.layoutVersion) return;
+    if (this.drawnLod === 'far' && this.drawnVersion === this.layoutVersion && this.drawnFilter === this.filterVersion) return;
+    this.drawnFilter = this.filterVersion;
     this.layers.entries.selectAll('*').remove();
     this.layers.edges.selectAll('*').remove();
     const fp = this.farPaths ?? (this.farPaths = this.buildFarPaths());
@@ -556,6 +740,7 @@ export class TreeRenderer {
     far.append('path').attr('class', 'sym hollow').attr('d', fp.hollow);
     far.append('path').attr('class', 'sym dotted').attr('d', fp.dotted);
     far.append('path').attr('class', 'bar').attr('d', fp.bars);
+    if (fp.dim) far.append('path').attr('class', 'sym far-dim').attr('d', fp.dim);
     this.drawnVersion = this.layoutVersion;
     this.drawnLod = 'far';
   }
@@ -658,7 +843,7 @@ export class TreeRenderer {
         ? [t.expand, t.hiddenCount(hidden), hiddenMatches ? t.hiddenMatches(hiddenMatches) : ''].filter(Boolean).join(', ')
         : t.collapse,
     });
-    const hitSize = 44;
+    const hitSize = TOGGLE_HIT_PX;
     el('rect', { class: 'toggle-hit', x: gx - hitSize / 2, y: M.nameMid - hitSize / 2, width: hitSize, height: hitSize }, tg);
     if (hidden) {
       el('path', { class: 'stack', d: `M${gx - 5},${M.nameMid - 1}h8v6h-8zM${gx - 3},${M.nameMid - 4}h8v6` }, tg);
@@ -679,18 +864,19 @@ export class TreeRenderer {
 
   private buildFarPaths() {
     const L = this.L!;
-    let filled = '', hollow = '', dotted = '', bars = '';
+    let filled = '', hollow = '', dotted = '', bars = '', dim = '';
     for (const n of L.nodes) {
       const spec = symbolFor(n.node.data.person!);
       const cx = L.rtl ? n.x + n.w - M.symbolX : n.x + M.symbolX;
       const cy = n.y + M.nameMid;
       const d = shapePath(spec.kind, cx, cy, FAR_SYMBOL_SIZE);
-      if (spec.dotted) dotted += d;
+      if (this.filterOut?.has(n.id)) dim += d;
+      else if (spec.dotted) dotted += d;
       else if (spec.filled) filled += d;
       else hollow += d;
       if (spec.bar) bars += barPath(cx, cy, FAR_SYMBOL_SIZE);
     }
-    return { filled, hollow, dotted, bars, edges: this.edges.map((e) => e.d).join('') };
+    return { filled, hollow, dotted, bars, dim, edges: this.edges.map((e) => e.d).join('') };
   }
 
   private drawBands() {
@@ -744,11 +930,16 @@ export class TreeRenderer {
     if (L && idx && path?.to) {
       const chain = pathBetween(idx, path.from, path.to);
       if (chain) {
-        const top = chain.reduce((best, id) => ((idx.byId.get(id)?.generation ?? 99) < (idx.byId.get(best)?.generation ?? 99) ? id : best), chain[0]);
-        const i = chain.indexOf(top);
-        const up = chain.slice(0, i + 1).reverse();
-        const down = chain.slice(i);
-        paths.push({ cls: 'thread', d: buildThread(L as LayoutResult<unknown>, up) + buildThread(L as LayoutResult<unknown>, down) });
+        let d = '';
+        for (let i = 0; i + 1 < chain.length; i++) {
+          const a = chain[i];
+          const b = chain[i + 1];
+          const step = stepBetween(idx, a, b);
+          if (step === 'parent') d += buildThread(L as LayoutResult<unknown>, [b, a]);
+          else if (step === 'child') d += buildThread(L as LayoutResult<unknown>, [a, b]);
+          else d += marriageCurve(L as LayoutResult<unknown>, a, b) ?? '';
+        }
+        paths.push({ cls: 'thread', d });
       }
       for (const id of [path.from, path.to]) {
         const n = L.byId.get(id);
@@ -789,14 +980,20 @@ export class TreeRenderer {
   private drawCurves() {
     const L = this.L;
     const idx = this.last.index;
-    const paths: string[] = [];
+    const paths: { d: string; on: boolean }[] = [];
+    const sel = this.last.selection;
     if (L && idx && this.last.showCurves) {
       for (const u of idx.model.unions) {
         if (!u.partnerId || !L.byId.has(u.personId) || !L.byId.has(u.partnerId)) continue;
         const d = marriageCurve(L as LayoutResult<unknown>, u.personId, u.partnerId);
-        if (d) paths.push(d);
+        if (d) paths.push({ d, on: sel === u.personId || sel === u.partnerId });
       }
     }
-    this.layers.curves.selectAll('path').data(paths).join('path').attr('class', 'curve').attr('d', (x) => x);
+    this.layers.curves
+      .selectAll('path')
+      .data(paths)
+      .join('path')
+      .attr('class', (x) => (x.on ? 'curve on' : 'curve'))
+      .attr('d', (x) => x.d);
   }
 }

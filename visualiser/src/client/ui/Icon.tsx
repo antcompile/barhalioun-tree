@@ -9,6 +9,9 @@ const PATHS: Record<string, string> = {
   legend: 'M3 4h5v5H3zM14.5 6.5a2.5 2.5 0 1 0 0.01 0M3 15h14',
   close: 'M5 5l10 10M15 5L5 15',
   turn: 'M5 15V7a3 3 0 0 1 3-3h7M12 1l3 3-3 3',
+  map: 'M3 5l4-2 6 2 4-2v12l-4 2-6-2-4 2zM7 3v12M13 5v12',
+  filter: 'M3 5h14M6 10h8M9 15h2',
+  download: 'M10 3v10M6 9l4 4 4-4M4 17h12',
 };
 
 export function Icon({ name }: { name: keyof typeof PATHS | string }) {

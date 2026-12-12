@@ -59,6 +59,7 @@ export function gasAdapter(): DataAdapter & { stamp(): string | undefined } {
   let lastStamp: string | undefined;
   return {
     stamp: () => lastStamp,
+    poll: () => getServerStamp(),
     async load(knownStamp) {
       const response = await callServer<ModelResponse>((r) => r.getModel(knownStamp ?? null));
       lastStamp = response.stamp;

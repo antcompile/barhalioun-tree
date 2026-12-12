@@ -3,6 +3,7 @@ import { COUNTRIES } from '../../shared/search/countries';
 import { t } from '../i18n';
 import { activeFilterCount, applyFilters, facets as computeFacets, type Facets } from '../search/filter';
 import { minLength, runQuery } from '../search/session';
+import { nearbyNames } from '../search/nearby';
 import { familyTitle, snippet } from '../state/people';
 import type { Filters, State, Store } from '../state/store';
 import { PersonRow } from './PersonRow';
@@ -111,6 +112,23 @@ function BrowseLinks({ store, onBrowse }: { store: Store; onBrowse: () => void }
   );
 }
 
+function NearbyNames({ store, state }: { store: Store; state: State }) {
+  const names = nearbyNames(state.index!.model, state.query);
+  if (!names.length) return null;
+  return (
+    <div class="nearby">
+      <p class="note">{t.nearbyNames}</p>
+      <div class="chips">
+        {names.map((n) => (
+          <button type="button" class="chip" onClick={() => store.set({ query: n, matches: null, matchIndex: -1 })}>
+            <bdi dir="auto">{n}</bdi>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function SearchResults(p: Props) {
   const { store, state, outcome, facets } = p;
   const wide = useMedia(WIDE);
@@ -132,6 +150,7 @@ export function SearchResults(p: Props) {
     body = (
       <>
         <p class="no-result">{t.noResult(state.query.trim())}</p>
+        <NearbyNames store={store} state={state} />
         <BrowseLinks store={store} onBrowse={p.onBrowse} />
       </>
     );

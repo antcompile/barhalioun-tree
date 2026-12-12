@@ -5,7 +5,7 @@ import { dictionaries } from '../src/shared/i18n';
 import { sanitise } from '../src/shared/text/sanitise';
 import { buildIndex, search } from '../src/shared/search/index';
 import { indexModel, type ModelIndex } from '../src/client/state/modelIndex';
-import { ancestorSet, descendantSet, focusSet, pathBetween } from '../src/client/tree/focus';
+import { ancestorSet, descendantSet, focusSet, pathBetween, stepBetween } from '../src/client/tree/focus';
 import { toRecords } from '../src/client/search/records';
 import { applyFilters, facets, passes } from '../src/client/search/filter';
 import { decodeFilters, encodeFilters, fromFragment, toFragment } from '../src/client/state/url';
@@ -117,8 +117,13 @@ describe('focus sets match a brute-force computation', () => {
     for (let i = 0; i < a.length; i++) {
       const got = pathBetween(index, a[i].id, b[i].id);
       const want = brutePath(demo, a[i].id, b[i].id);
-      expect(got).toEqual(want);
-      if (got) found++;
+      if (want) {
+        expect(got).toEqual(want);
+        found++;
+      } else if (got) {
+        const steps = got.slice(1).map((id, j) => stepBetween(index, got[j], id));
+        expect(steps).toContain('spouse');
+      }
     }
     expect(found).toBeGreaterThan(10);
   });

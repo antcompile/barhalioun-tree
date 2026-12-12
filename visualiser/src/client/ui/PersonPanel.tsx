@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Person } from '../../shared/model';
 import { t } from '../i18n';
-import { familyTitle, personDetails, type SpouseDetail } from '../state/people';
+import { describePath, familyTitle, personDetails, type SpouseDetail } from '../state/people';
+import { pathBetween } from '../tree/focus';
 import { actions, type Highlight, type PanelState, type State, type Store } from '../state/store';
 import { boot, siteLink } from '../state/url';
 import { symbolLabel } from '../tree/markers';
@@ -94,12 +95,19 @@ function Highlighter({ store, state, id }: { store: Store; state: State; id: str
           {t.pathPick}
         </p>
       )}
-      {path && (
-        <p class="note" role="status">
-          {t.pathBetween(shownName(index.byId.get(path.from)!, state.nameMode), shownName(index.byId.get(path.to!)!, state.nameMode))}
-        </p>
-      )}
+      {path && <PathText state={state} from={path.from} to={path.to!} />}
     </fieldset>
+  );
+}
+
+function PathText({ state, from, to }: { state: State; from: string; to: string }) {
+  const index = state.index!;
+  const chain = pathBetween(index, from, to);
+  return (
+    <div class="path-text" role="status">
+      <p class="note">{t.pathBetween(shownName(index.byId.get(from)!, state.nameMode), shownName(index.byId.get(to)!, state.nameMode))}</p>
+      <p dir="auto">{chain ? describePath(index, chain, state.nameMode) : t.pathNone}</p>
+    </div>
   );
 }
 

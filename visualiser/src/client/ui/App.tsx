@@ -3,10 +3,15 @@ import type { DataAdapter } from '../data/adapter';
 import { t } from '../i18n';
 import { startIndexing } from '../search/session';
 import { familyTitle } from '../state/people';
-import { actions, type Store } from '../state/store';
+import { actions, VILLAGE, type State, type Store } from '../state/store';
+import { classifyLoadError } from '../data/errors';
+import { cacheFamilies, cachedFamilies, FamilyList } from './FamilyPicker';
+import { OverviewMap } from './OverviewMap';
+import { TreeFilterPanel, TreeFilterNote } from './TreeFilterPanel';
 import { ActionMenu } from './ActionMenu';
 import { Breadcrumb } from './Breadcrumb';
 import { Browse } from './Browse';
+import { AboutPage } from './About';
 import { ControlCluster } from './ControlCluster';
 import { DisplayMenu } from './DisplayMenu';
 import { FamilyPicker } from './FamilyPicker';
@@ -23,11 +28,21 @@ export async function loadInto(store: Store, adapter: DataAdapter) {
   if (!known) store.set({ status: 'loading' });
   try {
     const model = await adapter.load(known);
-    if (model !== 'unchanged') actions.loaded(store, model);
-    else store.set({ status: 'ready', stale: false });
-  } catch {
-    store.set({ status: 'error' });
+    if (model === 'unchanged') store.set({ status: 'ready', stale: false });
+    else if (!model.families?.length) store.set({ status: 'error', error: 'empty' });
+    else {
+      cacheFamilies(model.families);
+      actions.loaded(store, model);
+    }
+  } catch (e) {
+    store.set({ status: 'error', error: classifyLoadError(e) });
   }
+}
+
+function errorText(e: State['error']): string {
+  if (e === 'quota') return t.errorQuota;
+  if (e === 'empty') return t.errorEmpty;
+  return t.loadError;
 }
 
 const TEXT_SIZES = ['100%', '112.5%', '125%'];
@@ -43,7 +58,8 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
   const tree = useRef<TreeHandle>({ renderer: null }).current;
   const header = useRef<HTMLElement>(null);
   const app = useRef<HTMLDivElement>(null);
-  const family = state.model?.families.find((f) => f.id === state.familyId);
+  const village = state.familyId === VILLAGE;
+  const family = village ? { id: VILLAGE, rootIds: state.model?.families.flatMap((f) => f.rootIds) ?? [] } : state.model?.families.find((f) => f.id === state.familyId);
 
   useEffect(() => {
     if (!state.model) return;
@@ -87,11 +103,11 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
     return () => ro.disconnect();
   }, [state.status, !!state.model]);
 
-  if (state.status === 'error') {
+  if (state.status === 'error' && !state.model) {
     return (
       <div class="app">
         <div class="message" role="alert">
-          <p>{t.loadError}</p>
+          <p>{errorText(state.error)}</p>
           <button type="button" class="text-button" onClick={() => loadInto(store, adapter)}>
             {t.tryAgain}
           </button>
@@ -101,14 +117,21 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
   }
 
   if (!state.model) {
+    const cached = cachedFamilies();
     return (
-      <div class="app">
-        <div class="stage">
-          <div class="loading" role="status">
-            <div class="loading-line" />
-            <p>{t.loading}</p>
-          </div>
+      <div class="app app-page">
+        <div class="loading" role="status">
+          <div class="loading-line" />
+          <p>{t.loading}</p>
         </div>
+        {cached.length > 0 && (
+          <div class="page-scroll">
+            <main class="families">
+              <h2>{t.familiesHeading}</h2>
+              <FamilyList families={cached} lang={state.lang} pending={state.pendingFamily} onChoose={(id) => store.set({ pendingFamily: id })} />
+            </main>
+          </div>
+        )}
       </div>
     );
   }
@@ -118,11 +141,12 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
     const target = s.selection ?? family?.rootIds[0];
     if (target) tree.renderer?.focusEntry(target);
   };
-  const inTree = !!family && state.view !== 'browse';
+  const page = state.view === 'browse' || state.view === 'about';
+  const inTree = !!family && !page;
 
   const topbar = (
     <header class="topbar" ref={header}>
-      {(family || state.view === 'browse') && (
+      {(family || page) && (
         <button
           type="button"
           class="text-button"
@@ -133,7 +157,7 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
           {t.families}
         </button>
       )}
-      <h1 dir="auto">{family && state.view !== 'browse' ? familyTitle(state.index!, family.id, state.lang) : t.appTitle}</h1>
+      <h1 dir="auto">{family && !page ? (village ? t.wholeVillage : familyTitle(state.index!, family.id, state.lang)) : t.appTitle}</h1>
       <SearchBox store={store} state={state} onFocusTree={focusTree} />
       <button
         type="button"
@@ -144,7 +168,15 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
       >
         {t.otherLanguage}
       </button>
-      <DisplayMenu store={store} state={state} inTree={inTree} onReload={() => loadInto(store, adapter)} />
+      <DisplayMenu store={store} state={state} inTree={inTree} tree={tree} onReload={() => loadInto(store, adapter)} />
+      {state.status === 'error' && state.model && (
+        <div class="stale" role="alert">
+          <span>{errorText(state.error)}</span>
+          <button type="button" class="text-button" onClick={() => loadInto(store, adapter)}>
+            {t.tryAgain}
+          </button>
+        </div>
+      )}
       {state.stale && (
         <div class="stale" role="status">
           <span>{t.sheetChanged}</span>
@@ -156,12 +188,12 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
     </header>
   );
 
-  if (state.view === 'browse') {
+  if (page) {
     return (
       <div class="app app-page" ref={app}>
         {topbar}
         <main class="page-scroll">
-          <Browse store={store} state={state} />
+          {state.view === 'about' ? <AboutPage store={store} state={state} /> : <Browse store={store} state={state} />}
         </main>
       </div>
     );
@@ -185,7 +217,10 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
       <div class="stage">
         {state.view === 'tree' ? <TreeView store={store} state={state} handle={tree} /> : <OutlineList store={store} state={state} />}
         <MatchBar store={store} state={state} />
+        <TreeFilterNote store={store} state={state} />
         {state.legendOpen && <Legend store={store} />}
+        {state.view === 'tree' && <OverviewMap store={store} state={state} tree={tree} />}
+        {state.filtersOpen && <TreeFilterPanel store={store} state={state} />}
         <ControlCluster store={store} state={state} tree={tree} />
         <PersonPanel store={store} state={state} />
         <ActionMenu store={store} state={state} />

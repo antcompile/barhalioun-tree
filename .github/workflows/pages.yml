@@ -52,11 +52,15 @@ jobs:
           npx tsx scripts/build-model.ts
 
       - name: Build the page
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://barhalioun.com/' }}
+          SITE_MODEL: test/fixtures/real/model.json
         run: |
           node build.mjs
           mkdir -p ../site
-          cp dist/index.html ../site/index.html
+          cp dist/index.html dist/robots.txt dist/sitemap.xml ../site/
           cp test/fixtures/real/model.json ../site/model.json
+          node -e "const m=require('./test/fixtures/real/model.json');process.stdout.write(JSON.stringify({sourceStamp:m.sourceStamp}))" > ../site/stamp.json
           touch ../site/.nojekyll
           if grep -q "${{ secrets.FAMILY_SHEET_ID }}" ../site/index.html ../site/model.json; then echo "Workbook id found in the site"; exit 1; fi
 

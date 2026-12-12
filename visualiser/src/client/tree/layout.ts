@@ -15,6 +15,7 @@ export interface LayoutOptions<T> {
   gapRoots?: number;
   skipRoot?: boolean;
   parentAlign?: 'first' | 'centre';
+  gapBefore?: (topIndex: number) => number;
 }
 
 export interface LaidNode<T> {
@@ -115,8 +116,9 @@ export function layout<T extends { id: string }>(root: HierarchyNode<T>, opts: L
     if (i > 0) {
       let b = -Infinity;
       for (const v of bottom) b = Math.max(b, v);
-      minStart = b + gapRoots;
-      for (let d = 0; d < bottom.length; d++) bottom[d] = Math.max(bottom[d], b + gapRoots - gapB);
+      const gap = opts.gapBefore?.(i) ?? gapRoots;
+      minStart = b + gap;
+      for (let d = 0; d < bottom.length; d++) bottom[d] = Math.max(bottom[d], b + gap - gapB);
     }
     place(tops[i], minStart);
   }

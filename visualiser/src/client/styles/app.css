@@ -1339,6 +1339,18 @@ a.text-button {
   font: 600 1.25rem/1.3 Literata, "Noto Naskh Arabic", Georgia, serif;
 }
 
+.about h3 {
+  margin: 28px 0 8px;
+  font: 600 1.05rem/1.35 Literata, "Noto Naskh Arabic", Georgia, serif;
+}
+
+.about-text {
+  margin: 0 0 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+  text-align: start;
+}
+
 .tabs,
 .chips {
   display: flex;
@@ -1422,4 +1434,300 @@ a.text-button {
   .match-bar {
     inset-inline-start: 12px;
   }
+}
+
+.app-page > .loading {
+  position: static;
+}
+
+.family-header {
+  fill: var(--ink);
+  font-family: Literata, "Noto Naskh Arabic", Georgia, serif;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.family-block {
+  fill: var(--surface-high);
+  stroke: var(--rule);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve.on {
+  stroke: var(--thread);
+  stroke-width: 1.5;
+  opacity: 1;
+}
+
+.sym.far-dim {
+  fill: var(--line);
+  opacity: 0.35;
+}
+
+.overview,
+.overview-open {
+  position: absolute;
+  bottom: 12px;
+  inset-inline-end: 112px;
+}
+
+.overview {
+  width: 200px;
+  height: 140px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface-high);
+}
+
+.overview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.overview-close {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  background: transparent;
+  border-color: transparent;
+}
+
+.overview-open {
+  border-color: var(--line);
+  background: var(--surface-mid);
+}
+
+.app[data-panel="peek"] .overview,
+.app[data-panel="peek"] .overview-open {
+  bottom: calc(var(--peek-height) + 12px);
+}
+
+.app[data-panel="half"] .overview,
+.app[data-panel="half"] .overview-open,
+.app[data-panel="full"] .overview,
+.app[data-panel="full"] .overview-open {
+  visibility: hidden;
+}
+
+@media (min-width: 1024px) {
+  .app[data-panel="peek"] .overview,
+  .app[data-panel="half"] .overview,
+  .app[data-panel="full"] .overview,
+  .app[data-panel="peek"] .overview-open,
+  .app[data-panel="half"] .overview-open,
+  .app[data-panel="full"] .overview-open {
+    bottom: 12px;
+    inset-inline-end: calc(var(--panel-width) + 112px);
+    visibility: visible;
+  }
+}
+
+.tree-filters {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 6;
+  width: min(22rem, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 8px 16px 16px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-mid);
+}
+
+.tree-filters .filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tree-filters .filters select,
+.tree-filters .filters input {
+  width: 100%;
+  min-width: 0;
+}
+
+.filters input {
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--ink);
+  font: 400 1rem "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.filter-note {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 12px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: calc(100% - 24px);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface-mid);
+}
+
+.menu-label {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.lead {
+  margin-block: 12px;
+}
+
+.stat-block {
+  margin-block: 24px;
+}
+
+.stat-block h3,
+.generations h3,
+.diaspora h3 {
+  margin: 0 0 8px;
+  font: 600 1.0625rem/1.4 Literata, "Noto Naskh Arabic", Georgia, serif;
+}
+
+.bar-table,
+.matrix {
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.bar-table {
+  width: 100%;
+}
+
+.bar-table th,
+.bar-table td,
+.matrix th,
+.matrix td {
+  padding: 4px 8px;
+  border-block-end: 1px solid var(--rule);
+  font-weight: 400;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.bar-table thead th,
+.matrix thead th {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.num,
+.bar-table .num,
+.matrix .num {
+  text-align: end;
+}
+
+.bar-cell {
+  width: 45%;
+}
+
+.bar-fill {
+  display: block;
+  min-inline-size: 2px;
+  height: 10px;
+  border-start-end-radius: 2px;
+  border-end-end-radius: 2px;
+  background: var(--ink-muted);
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.matrix td.has {
+  background: var(--surface-high);
+}
+
+.gen-grid td {
+  padding: 0;
+}
+
+.cell-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--thread);
+  font: inherit;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.cell-button[aria-pressed="true"] {
+  background: var(--surface-high);
+  box-shadow: inset 0 -2px 0 var(--thread);
+}
+
+.country {
+  border-block-end: 1px solid var(--rule);
+}
+
+.country summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.country summary .count,
+.browse-group .count {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.nearby .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 8px;
+}
+
+.path-text p {
+  margin: 4px 0;
+}
+
+.row-button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.static-picker {
+  max-width: 36rem;
+  margin: 48px auto;
+  padding-inline: 16px;
+}
+
+.static-picker h1 {
+  font: 600 1.375rem/1.3 Literata, "Noto Naskh Arabic", Georgia, serif;
+}
+
+.static-picker .text-button {
+  border-color: var(--line);
+  cursor: pointer;
+}
+
+.static-picker .text-button:focus-within {
+  outline: 2px solid var(--thread);
+  outline-offset: 2px;
 }

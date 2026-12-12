@@ -1,12 +1,14 @@
 import { useState } from 'preact/hooks';
 import type { Person } from '../../shared/model';
 import { t } from '../i18n';
-import { alphabetical, byCountry, byDecade, byGeneration, familyTitle } from '../state/people';
-import { actions, type State, type Store } from '../state/store';
+import { alphabetical, byDecade, familyTitle } from '../state/people';
+import { actions, type BrowseTab, type State, type Store } from '../state/store';
+import { BranchIndex } from './BranchIndex';
+import { Diaspora } from './Diaspora';
+import { GenerationsGrid } from './GenerationsGrid';
+import { StatsView } from './StatsView';
 import { PersonRow } from './PersonRow';
-import { countryLabel } from './SearchResults';
 
-type Tab = 'family' | 'generation' | 'country' | 'decade';
 
 function Group({ state, store, id, title, people }: { state: State; store: Store; id?: string; title: string; people: Person[] }) {
   return (
@@ -25,16 +27,19 @@ function Group({ state, store, id, title, people }: { state: State; store: Store
 
 export function Browse({ store, state }: { store: Store; state: State }) {
   const index = state.index!;
-  const [tab, setTab] = useState<Tab>('family');
+  const tab = state.browseTab;
+  const setTab = (b: BrowseTab) => store.set({ browseTab: b });
   const [familyId, setFamilyId] = useState(state.familyId ?? index.model.families[0]?.id);
   const families = [...index.model.families].sort((a, b) =>
     familyTitle(index, a.id, state.lang).localeCompare(familyTitle(index, b.id, state.lang), state.lang),
   );
-  const tabs: [Tab, string][] = [
+  const tabs: [BrowseTab, string][] = [
     ['family', t.byFamily],
     ['generation', t.byGeneration],
     ['country', t.byCountry],
     ['decade', t.byDecade],
+    ['branches', t.branches],
+    ['stats', t.stats],
   ];
   const familyChooser = (
     <div class="chips" role="group" aria-label={t.filterFamily}>
@@ -68,18 +73,13 @@ export function Browse({ store, state }: { store: Store; state: State }) {
       </>
     );
   } else if (tab === 'generation') {
-    body = (
-      <>
-        {familyChooser}
-        {byGeneration(index, familyId).map((g) => (
-          <Group state={state} store={store} title={t.generation(g.generation)} people={g.people} />
-        ))}
-      </>
-    );
+    body = <GenerationsGrid store={store} state={state} />;
   } else if (tab === 'country') {
-    body = byCountry(index).map((g) => (
-      <Group state={state} store={store} title={g.country ? countryLabel(g.country, state.lang) : t.otherPlaces} people={g.people} />
-    ));
+    body = <Diaspora store={store} state={state} />;
+  } else if (tab === 'branches') {
+    body = <BranchIndex store={store} state={state} />;
+  } else if (tab === 'stats') {
+    body = <StatsView state={state} />;
   } else {
     body = byDecade(index).map((g) => (
       <Group state={state} store={store} title={g.decade === null ? t.yearNotKnown : t.decade(g.decade)} people={g.people} />
@@ -90,7 +90,7 @@ export function Browse({ store, state }: { store: Store; state: State }) {
     <div class="browse">
       <div class="browse-head">
         <h2>{t.browse}</h2>
-        <button type="button" class="text-button" onClick={() => store.set({ view: state.familyId ? 'tree' : 'tree' })}>
+        <button type="button" class="text-button" onClick={() => store.set({ view: 'tree' })}>
           {t.backToTree}
         </button>
       </div>

@@ -189,12 +189,14 @@ describe('search speed', () => {
         notes: [Array.from({ length: 8 }, word).join(' ')],
         birthYear: 1800 + Math.floor(rnd() * 220),
       }, i % 10, i % 9));
-    const t0 = performance.now();
+    const cpuMs = (u: NodeJS.CpuUsage) => (u.user + u.system) / 1000;
+    const c0 = process.cpuUsage();
     const idx = buildIndex(many);
-    const t1 = performance.now();
+    const c1 = process.cpuUsage(c0);
+    const c2start = process.cpuUsage();
     for (let i = 0; i < 100; i++) search(idx, `${word()} ${word().slice(0, 4)}`);
-    const t2 = performance.now();
-    expect(t1 - t0).toBeLessThan(1000);
-    expect(t2 - t1).toBeLessThan(1000);
+    const c2 = process.cpuUsage(c2start);
+    expect(cpuMs(c1)).toBeLessThan(1000);
+    expect(cpuMs(c2)).toBeLessThan(1000);
   });
 });

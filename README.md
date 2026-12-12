@@ -9,7 +9,9 @@
 
 ## Live site
 
-- Address: https://antcompile.github.io/barhalioun-tree/
+- Address: https://barhalioun.com (once the domain is set up, see below). Before that: https://antcompile.github.io/barhalioun-tree/
+- Search engines may index it: the page has a description, a canonical address, a `robots.txt` and a `sitemap.xml`. To change the address, set the repository variable `SITE_URL`.
+- The "About this family tree" page shows the thanks and the project note from the `Read_ME` tab. The legend and the instructions for the sheet are not shown.
 - Public: anyone with the address sees names, dates and notes, living people included.
 - Updates by itself every hour from the Google Sheet. No action needed after editing the sheet.
 - Update now: GitHub repo, "Actions", "Publish visualiser", "Run workflow".
@@ -20,9 +22,17 @@
 
 ## Status
 
-- Done and tested locally: reading the workbook, parser, tree view, search, browse lists, person panel, English and Arabic, server code (367 tests pass).
-- Not done yet: phone checks on real devices, should-have extras (statistics, overview map, export), owner guide.
+- Done and tested locally: reading the workbook, parser, tree view, whole-village view, search, browse lists (statistics, countries, generations, branches), overview map, tree filters, export and print, person panel, About page, English and Arabic, server code, emergency page (`node build.mjs --target=static`).
+- Owner guide: `visualiser/docs/owner-guide.md` (English) and `visualiser/docs/owner-guide.ar.md` (Arabic).
+- Not done yet: phone checks on real devices.
 - Not done: the Apps Script version inside Google Sheets (section 3).
+
+## Custom domain (barhalioun.com)
+
+1. Namecheap, Domain List, Manage, Advanced DNS: delete the parking records, then add four `A` records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), four `AAAA` records for `@` (2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153) and a `CNAME` for `www` to `antcompile.github.io.`
+2. GitHub account settings, Pages: add and verify `barhalioun.com` (a `TXT` record at Namecheap).
+3. Repository settings, Pages, Custom domain: `barhalioun.com`. Then tick "Enforce HTTPS" when offered.
+4. Google Search Console: add a Domain property for `barhalioun.com` (another `TXT` record), then submit `https://barhalioun.com/sitemap.xml`.
 
 ## 1. Run it on your computer
 

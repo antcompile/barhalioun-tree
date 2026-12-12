@@ -19,6 +19,7 @@ import { assignIds, type Registry, type IdCandidate } from './ids';
 import { NamedRanges, readLink, nameAppearsIn, firstTwoNameTokens, sameWord } from './links';
 import { readLinksTab } from './linksTab';
 import { attributeMothers } from './mothers';
+import { readAbout } from './about';
 import { buildNamesAr, readNamesArRows, arabicFor, type NamesAr } from '../names/namesAr';
 
 export type { Registry } from './ids';
@@ -91,6 +92,7 @@ export function parseWorkbook(snapshot: GridSnapshot, opts: ParseOptions = {}): 
     .map((x) => ({ gid: x.sheet.gid, title: sanitise(x.sheet.title) }));
   const namesArSheet = roles.find((x) => x.role === 'namesAr')?.sheet;
   const linksSheet = roles.find((x) => x.role === 'links')?.sheet;
+  const about = readAbout(roles.find((x) => x.role === 'readme')?.sheet);
 
   const legends = familySheets.map((s) => readTabLegend(s));
   const colourTable = workbookColourTable(snapshot, legends);
@@ -219,6 +221,7 @@ export function parseWorkbook(snapshot: GridSnapshot, opts: ParseOptions = {}): 
     issues: issues.list,
     ignoredTabs,
     spreadsheetId: snapshot.spreadsheetId,
+    ...(about ? { about } : {}),
   };
   return { model, registry: assigned.registry };
 }

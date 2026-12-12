@@ -6,3 +6,4 @@ Barhalioun_Families_HTML/
 node_modules/
 dist/
 visualiser/.clasp.json
+.serena/

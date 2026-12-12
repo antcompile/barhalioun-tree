@@ -3,6 +3,7 @@ import type { MatchedWord } from '../../shared/search/types';
 import { t } from '../i18n';
 import { nameText, shownName, yearsText, type NameMode } from '../tree/metrics';
 import type { ModelIndex } from './modelIndex';
+import { stepBetween } from '../tree/focus';
 
 export function lineageLine(index: ModelIndex, p: Person, mode: NameMode): string {
   const parts = [shownName(p, mode)];
@@ -212,4 +213,16 @@ export function personDetails(index: ModelIndex, id: string): PersonDetails | nu
     motherAssumed: !!p.parentUnionInferred,
     nothingRecorded: !birth && !death && !p.emigration && !notes.length && !sideNotes.length && !p.deceased,
   };
+}
+
+export function describePath(index: ModelIndex, chain: string[], mode: NameMode): string {
+  let out = shownName(index.byId.get(chain[0])!, mode);
+  for (let i = 0; i + 1 < chain.length; i++) {
+    const p = index.byId.get(chain[i])!;
+    const next = index.byId.get(chain[i + 1])!;
+    const step = stepBetween(index, p.id, next.id);
+    const rel = step === 'parent' ? t.relChild(p.sex) : step === 'child' ? t.relParent(p.sex) : t.relSpouse(p.sex);
+    out = t.listJoin(out, `${rel} ${shownName(next, mode)}`);
+  }
+  return out;
 }

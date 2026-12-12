@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../i18n';
 import type { NameMode } from '../tree/metrics';
-import type { State, Store } from '../state/store';
+import { actions, type State, type Store } from '../state/store';
+import type { TreeHandle } from './TreeView';
+import { exportViewPng, exportViewSvg, printBranch } from './exporter';
 
-export function DisplayMenu({ store, state, inTree, onReload }: { store: Store; state: State; inTree: boolean; onReload: () => void }) {
+export function DisplayMenu({ store, state, inTree, tree, onReload }: { store: Store; state: State; inTree: boolean; tree: TreeHandle; onReload: () => void }) {
   const [open, setOpen] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const run = async (fn: () => boolean | Promise<boolean>) => {
+    const ok = await fn();
+    setFailed(!ok);
+    if (ok) setOpen(false);
+  };
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -72,6 +80,18 @@ export function DisplayMenu({ store, state, inTree, onReload }: { store: Store; 
             >
               {t.reloadData}
             </button>
+            {state.model?.about && (
+              <button
+                type="button"
+                class="text-button"
+                onClick={() => {
+                  setOpen(false);
+                  store.set({ view: 'about' });
+                }}
+              >
+                {t.about}
+              </button>
+            )}
           </div>
           {inTree && (
             <div class="display-toggles">
@@ -86,9 +106,52 @@ export function DisplayMenu({ store, state, inTree, onReload }: { store: Store; 
               <button type="button" class="text-button" aria-pressed={state.showCurves} onClick={() => store.set({ showCurves: !state.showCurves })}>
                 {state.showCurves ? t.hideMarriageCurves : t.showMarriageCurves}
               </button>
+              <button type="button" class="text-button" onClick={() => actions.expandEverything(store, true)}>
+                {t.openEverything}
+              </button>
+              <button type="button" class="text-button" onClick={() => actions.expandEverything(store, false)}>
+                {t.closeToStart}
+              </button>
               <button type="button" class="text-button" aria-pressed={state.legendOpen} onClick={() => store.set({ legendOpen: !state.legendOpen })}>
                 {t.legend}
               </button>
+              <button
+                type="button"
+                class="text-button"
+                aria-pressed={state.filtersOpen}
+                onClick={() => {
+                  setOpen(false);
+                  store.set({ filtersOpen: !state.filtersOpen });
+                }}
+              >
+                {t.filterTree}
+              </button>
+            </div>
+          )}
+          {inTree && (
+            <div class="display-toggles" role="group" aria-label={t.export}>
+              <p class="menu-label">{t.export}</p>
+              {state.view === 'tree' && (
+                <>
+                  <button type="button" class="text-button" onClick={() => run(() => exportViewSvg(tree))}>
+                    {t.exportSvg}
+                  </button>
+                  <button type="button" class="text-button" onClick={() => run(() => exportViewPng(tree))}>
+                    {t.exportPng}
+                  </button>
+                </>
+              )}
+              <button type="button" class="text-button" onClick={() => run(() => printBranch(state, 'A4'))}>
+                {t.printBranch('A4')}
+              </button>
+              <button type="button" class="text-button" onClick={() => run(() => printBranch(state, 'A3'))}>
+                {t.printBranch('A3')}
+              </button>
+              {failed && (
+                <p class="note" role="alert">
+                  {t.exportFailed}
+                </p>
+              )}
             </div>
           )}
         </div>

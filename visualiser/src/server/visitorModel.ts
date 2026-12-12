@@ -68,6 +68,7 @@ export const MODEL_FIELDS = {
   issues: 'owner',
   ignoredTabs: 'owner',
   spreadsheetId: 'owner',
+  about: 'names',
 } as const satisfies Record<keyof Model, Group>;
 
 function groupsFor(fieldSet: FieldSet): Set<Group> {
@@ -99,6 +100,7 @@ export function toVisitorModel(full: Model, fieldSet: FieldSet): Model {
     people: full.people.map((p) => pickAllowed(p, PERSON_FIELDS, groups)),
     unions: full.unions.map((u) => pickAllowed(u, UNION_FIELDS, groups)),
     branches: full.branches.map((b) => pickAllowed(b, BRANCH_FIELDS, groups)),
+    ...(full.about ? { about: deepCopy(full.about) } : {}),
   };
 }
 
