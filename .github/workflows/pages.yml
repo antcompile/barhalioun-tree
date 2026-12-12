@@ -72,6 +72,7 @@ jobs:
         env:
           SITE_MODEL: test/fixtures/real/model.json
           FRESH: ${{ steps.workbook.outputs.fresh }}
+          ABOUT_QR_LINK: ${{ vars.ABOUT_QR_LINK }}
         run: |
           node build.mjs
           mkdir -p ../site
@@ -83,6 +84,7 @@ jobs:
           else
             cp test/fixtures/real/about-qr.* ../site/ 2>/dev/null || true
           fi
+          npx tsx scripts/about-qr-link.ts ../site/model.json ../site "$ABOUT_QR_LINK"
           touch ../site/.nojekyll
           if grep -q "${{ secrets.FAMILY_SHEET_ID }}" ../site/index.html ../site/model.json; then echo "Workbook id found in the site"; exit 1; fi
 
