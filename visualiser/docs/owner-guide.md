@@ -12,7 +12,7 @@ The live site:
 
 - Address: https://antcompile.github.io/barhalioun-tree/
 - It works on a computer and on a phone. No sign-in.
-- It reads the Google Sheet by itself about once an hour. You do nothing after editing the sheet.
+- It reads the Google Sheet by itself once a day, early in the morning. You do nothing after editing the sheet. To see a change the same day, use "Run workflow" (below).
 - It opens in English. Use the language switch to read it in Arabic.
 
 The version inside Google Sheets (once it is installed):
@@ -140,7 +140,7 @@ Below the list, the panel also shows the colours outside the legend, the side no
 
 The live site:
 
-- It updates by itself about once an hour. Sometimes GitHub runs it later.
+- It updates by itself once a day, early in the morning. Sometimes GitHub runs it later.
 - Reload the page in your browser to see the new version.
 - To update at once: open https://github.com/antcompile/barhalioun-tree, click "Actions", then "Publish visualiser", then "Run workflow", then the green "Run workflow" button. Wait a few minutes.
 
@@ -197,7 +197,7 @@ Good to know:
    - "Secret FAMILY_SHEET_ID is not set": the sheet id is missing from the repository settings. Ask the developer.
    - "Download is not an xlsx file": GitHub could not read the sheet. Check that the workbook sharing is still "Anyone with the link".
    - A test failed: ask the developer.
-4. If you see "This scheduled workflow is disabled", click "Enable workflow". GitHub turns hourly runs off after 60 days without changes to the repository.
+4. If you see "This scheduled workflow is disabled", click "Enable workflow". GitHub turns daily runs off after 60 days without changes to the repository.
 5. Click "Run workflow" to try again.
 
 If you ever restrict the workbook to named people, the live site stops updating. Ask the developer first.
@@ -215,7 +215,7 @@ Fix the sheet, then refresh (section 5).
 
 The live site:
 
-1. On https://github.com/antcompile/barhalioun-tree, click "Actions", then "Publish visualiser". Click the "..." button, then "Disable workflow". This stops it from coming back at the next hourly run.
+1. On https://github.com/antcompile/barhalioun-tree, click "Actions", then "Publish visualiser". Click the "..." button, then "Disable workflow". This stops it from coming back at the next daily run.
 2. Click "Settings", then "Pages", then "Unpublish site".
 
 The version inside Google Sheets:

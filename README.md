@@ -13,7 +13,7 @@
 - Search engines may index it: the page has a description, a canonical address, a `robots.txt` and a `sitemap.xml`. To change the address, set the repository variable `SITE_URL`.
 - The "About this family tree" page shows the thanks and the project note from the `Read_ME` tab. The legend and the instructions for the sheet are not shown.
 - Public: anyone with the address sees names, dates and notes, living people included.
-- Updates by itself every hour from the Google Sheet. No action needed after editing the sheet.
+- Updates by itself once a day (03:17 UTC, 05:17 in Lebanon in winter, 06:17 in summer) from the Google Sheet. To see a change sooner, use "Update now" below.
 - Update now: GitHub repo, "Actions", "Publish visualiser", "Run workflow".
 - The sheet id is a repository secret (`FAMILY_SHEET_ID`), never in the code.
 - Only the built page and the model are published. The workbook file itself is never committed.

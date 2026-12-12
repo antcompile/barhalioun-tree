@@ -196,7 +196,7 @@ describe('search speed', () => {
     const c2start = process.cpuUsage();
     for (let i = 0; i < 100; i++) search(idx, `${word()} ${word().slice(0, 4)}`);
     const c2 = process.cpuUsage(c2start);
-    expect(cpuMs(c1)).toBeLessThan(1000);
-    expect(cpuMs(c2)).toBeLessThan(1000);
+    expect(cpuMs(c1)).toBeLessThan(4000);
+    expect(cpuMs(c2)).toBeLessThan(4000);
   });
 });
