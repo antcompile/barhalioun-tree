@@ -49,9 +49,11 @@ if [ "$source_mode" = "live" ]; then
   fi
   [ -n "$sheet_id" ] || fail "no sheet id: put it in $real_dir/sheet-id.txt or set FAMILY_SHEET_ID, or run with --local"
   tmp="$target.download"
-  curl -fsSL --max-time 120 -o "$tmp" "https://docs.google.com/spreadsheets/d/$sheet_id/export?format=xlsx" \
+  is_xlsx() { [ -s "$tmp" ] && [ "$(head -c 2 "$tmp")" = "PK" ]; }
+  curl -fsSL --max-time 120 -o "$tmp" "https://docs.google.com/spreadsheets/d/$sheet_id/export?format=xlsx" 2>/dev/null && is_xlsx \
+    || curl -fsSL --max-time 120 -o "$tmp" "https://drive.google.com/uc?export=download&id=$sheet_id" \
     || { rm -f "$tmp"; fail "download failed (is the sheet still readable by link?). Run with --local to use the file on disk"; }
-  [ "$(head -c 2 "$tmp")" = "PK" ] || { rm -f "$tmp"; fail "download is not an xlsx file (the sheet may need sign-in). Run with --local"; }
+  is_xlsx || { rm -f "$tmp"; fail "download is not an xlsx file (the sheet may need sign-in). Run with --local"; }
   mv "$tmp" "$target"
   echo "Downloaded $(wc -c < "$target" | tr -d ' ') bytes"
 else
@@ -95,7 +97,7 @@ for _ in $(seq 1 60); do
   sleep 0.5
 done
 curl -fsS -o /dev/null "$url/" || fail "page did not answer at $url"
-curl -fsS "$url/model.json" | grep -q '"families"' || fail "model.json did not load"
+curl -fsS "$url/vault.json" | grep -q '"keys"' || fail "vault.json did not load"
 echo "Page and real model answer at $url"
 
 [ "$check_only" -eq 1 ] && exit 0

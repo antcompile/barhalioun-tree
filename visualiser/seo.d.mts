@@ -5,3 +5,7 @@ export function headTags(o: { siteUrl: string | null; description: string }): st
 export function iconTags(o: { siteUrl: string | null; svg: string }): string;
 export function robotsTxt(siteUrl: string): string;
 export function sitemapXml(siteUrl: string, lastmod: string): string;
+export const APP_PATH: string;
+export function appUrl(siteUrl: string): string;
+export function privateDescription(): string;
+export function redirectHtml(canonical: string): string;

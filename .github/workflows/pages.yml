@@ -58,7 +58,9 @@ jobs:
             if [ -n "$access" ]; then
               echo "::add-mask::$access"
               curl -fsSL --max-time 120 -o "$xlsx" -H "Authorization: Bearer ${access}" \
-                "https://www.googleapis.com/drive/v3/files/${FAMILY_SHEET_ID}/export?mimeType=application%2Fvnd.openxmlformats-officedocument.spreadsheetml.sheet" || true
+                "https://www.googleapis.com/drive/v3/files/${FAMILY_SHEET_ID}/export?mimeType=application%2Fvnd.openxmlformats-officedocument.spreadsheetml.sheet" 2>/dev/null \
+                || curl -fsSL --max-time 120 -o "$xlsx" -H "Authorization: Bearer ${access}" \
+                  "https://www.googleapis.com/drive/v3/files/${FAMILY_SHEET_ID}?alt=media" || true
               if is_xlsx; then echo "Workbook downloaded with the Google login."; echo "fresh=true" >> "$GITHUB_OUTPUT"; exit 0; fi
               echo "::warning title=Google login::The login works but the workbook could not be exported. Is it still shared with this account?"
             else
@@ -66,21 +68,24 @@ jobs:
             fi
           fi
           rm -f "$xlsx"
-          if [ -n "$FAMILY_SHEET_ID" ] \
-            && curl -fsSL --max-time 120 -o "$xlsx" "https://docs.google.com/spreadsheets/d/${FAMILY_SHEET_ID}/export?format=xlsx" \
-            && is_xlsx; then
+          if [ -n "$FAMILY_SHEET_ID" ] && { \
+              { curl -fsSL --max-time 120 -o "$xlsx" "https://docs.google.com/spreadsheets/d/${FAMILY_SHEET_ID}/export?format=xlsx" && is_xlsx; } \
+              || { curl -fsSL --max-time 120 -o "$xlsx" "https://drive.google.com/uc?export=download&id=${FAMILY_SHEET_ID}" && is_xlsx; }; }; then
             echo "Workbook downloaded from the public link."
             echo "fresh=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           rm -f "$xlsx"
           echo "::warning title=Workbook not reachable::Could not download the workbook. Publishing the data already on ${SITE_URL} again."
-          curl -fsSL --max-time 60 -o test/fixtures/real/model.json "${SITE_URL}model.json" \
-            || { echo "::error::The live site has no model.json to fall back on."; exit 1; }
-          node -e "const m=require('./test/fixtures/real/model.json');if(!m.people||!m.people.length)process.exit(1)" \
-            || { echo "::error::The live model.json is not usable."; exit 1; }
+          mkdir -p test/fixtures/real/published
+          curl -fsSL --max-time 60 -o test/fixtures/real/published/vault.json "${SITE_URL}families/vault.json" \
+            || { echo "::error::The live site has no families/vault.json to fall back on."; exit 1; }
+          curl -fsSL --max-time 60 -o test/fixtures/real/published/stamp.json "${SITE_URL}families/stamp.json" \
+            || { echo "::error::The live site has no families/stamp.json to fall back on."; exit 1; }
+          node -e "const v=require('./test/fixtures/real/published/vault.json');if(!v.keys||!v.keys.length||!v.data)process.exit(1)" \
+            || { echo "::error::The live vault.json is not usable."; exit 1; }
           for ext in jpg png gif webp; do
-            curl -fsSL --max-time 60 -o "test/fixtures/real/about-qr.$ext" "${SITE_URL}about-qr.$ext" 2>/dev/null || rm -f "test/fixtures/real/about-qr.$ext"
+            curl -fsSL --max-time 60 -o "test/fixtures/real/published/about-qr.$ext" "${SITE_URL}families/about-qr.$ext" 2>/dev/null || rm -f "test/fixtures/real/published/about-qr.$ext"
           done
           echo "fresh=false" >> "$GITHUB_OUTPUT"
 
@@ -97,19 +102,26 @@ jobs:
           ABOUT_QR_LINK: ${{ vars.ABOUT_QR_LINK }}
         run: |
           node build.mjs
-          mkdir -p ../site
-          cp dist/index.html dist/robots.txt dist/sitemap.xml dist/favicon.svg dist/apple-touch-icon.png ../site/
-          cp test/fixtures/real/model.json ../site/model.json
-          node -e "const m=require('./test/fixtures/real/model.json');process.stdout.write(JSON.stringify({sourceStamp:m.sourceStamp}))" > ../site/stamp.json
-          if [ "$FRESH" = "true" ]; then
-            npx tsx scripts/about-qr.ts test/fixtures/real/Barhalioun_Families.xlsx ../site/model.json ../site
-            npx tsx scripts/add-checks.ts test/fixtures/real/model.full.json ../site/model.json
-          else
-            cp test/fixtures/real/about-qr.* ../site/ 2>/dev/null || true
-          fi
-          npx tsx scripts/about-qr-link.ts ../site/model.json ../site "$ABOUT_QR_LINK"
+          app=../site/families
+          work=../work
+          mkdir -p "$app" "$work"
+          cp dist/robots.txt dist/sitemap.xml dist/favicon.svg ../site/
+          cp dist/redirect.html ../site/index.html
+          cp dist/index.html dist/favicon.svg dist/apple-touch-icon.png "$app/"
           touch ../site/.nojekyll
-          if grep -q "${{ secrets.FAMILY_SHEET_ID }}" ../site/index.html ../site/model.json; then echo "Workbook id found in the site"; exit 1; fi
+          if [ "$FRESH" = "true" ]; then
+            cp test/fixtures/real/model.json "$work/model.json"
+            node -e "const m=require('./test/fixtures/real/model.json');process.stdout.write(JSON.stringify({sourceStamp:m.sourceStamp}))" > "$app/stamp.json"
+            npx tsx scripts/about-qr.ts test/fixtures/real/Barhalioun_Families.xlsx "$work/model.json" "$app"
+            npx tsx scripts/add-checks.ts test/fixtures/real/model.full.json "$work/model.json"
+            npx tsx scripts/about-qr-link.ts "$work/model.json" "$app" "$ABOUT_QR_LINK"
+            npx tsx scripts/seal-site.ts "$work/model.json" "$app" --snapshot=test/fixtures/real/snapshot.json
+          else
+            cp test/fixtures/real/published/* "$app/"
+          fi
+          rm -rf "$work"
+          if find ../site -name 'model*.json' | grep -q .; then echo "::error::Plain family data found in the site"; exit 1; fi
+          if grep -rq "${{ secrets.FAMILY_SHEET_ID }}" ../site; then echo "Workbook id found in the site"; exit 1; fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -62,3 +62,32 @@ export function sitemapXml(siteUrl, lastmod) {
     '',
   ].join('\n');
 }
+
+export const APP_PATH = 'families/';
+
+export function appUrl(siteUrl) {
+  return new URL(APP_PATH, siteUrl).toString();
+}
+
+export function privateDescription() {
+  return 'Private family tree of the Barhalioun families. Open it with the email address the family has on its list. شجرة عائلات برحليون.';
+}
+
+export function redirectHtml(canonical) {
+  return [
+    '<!doctype html>',
+    '<html lang="en">',
+    '  <head>',
+    '    <meta charset="utf-8" />',
+    `    <title>${esc(TITLE)}</title>`,
+    `    <link rel="canonical" href="${esc(canonical)}" />`,
+    `    <meta http-equiv="refresh" content="0; url=${APP_PATH}" />`,
+    `    <script>location.replace('${APP_PATH}' + location.search + location.hash);</script>`,
+    '  </head>',
+    '  <body>',
+    `    <p><a href="${APP_PATH}">${esc(TITLE)}</a></p>`,
+    '  </body>',
+    '</html>',
+    '',
+  ].join('\n');
+}

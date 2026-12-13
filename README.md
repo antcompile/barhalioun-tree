@@ -9,10 +9,14 @@
 
 ## Live site
 
-- Address: https://barhalioun.com (once the domain is set up, see below). Before that: https://antcompile.github.io/barhalioun-tree/
-- Search engines may index it: the page has a description, a canonical address, a `robots.txt` and a `sitemap.xml`. To change the address, set the repository variable `SITE_URL`.
+- Address: https://barhalioun.com/families/ (https://barhalioun.com sends visitors there). Before the domain is set up: https://antcompile.github.io/barhalioun-tree/families/
+- Private: the page asks for an email first. Only emails listed in the `Acess` tab of the workbook (column `Email`, any sharing type) open the tree. Upper or lower case and spaces do not matter.
+- How it works: the family data is published only encrypted (`families/vault.json`). Each listed email unlocks it; anything else gets nothing, even in the browser's developer tools. No email is stored on the site or in this repository. After a correct email, the device remembers a key made from it, not the email itself.
+- Add or remove someone: edit the `Acess` tab. The change applies at the next update (daily, or "Update now" below). A removed email stops working on every device at that update.
+- Limit: an email is not a password. Anyone who knows or guesses a listed email can open the tree.
+- If the `Acess` tab is missing or empty, the update fails and the site keeps its previous version.
+- Search engines see only the email page. The description no longer names the families. To change the address, set the repository variable `SITE_URL` (the site root, without `families/`).
 - The "About this family tree" page shows the thanks and the project note from the `Read_ME` tab. The legend and the instructions for the sheet are not shown.
-- Public: anyone with the address sees names, dates and notes, living people included.
 - Updates by itself once a day (03:17 UTC, 05:17 in Lebanon in winter, 06:17 in summer) from the Google Sheet. To see a change sooner, use "Update now" below.
 - Update now: run `visualiser/scripts/refresh-site.sh` (waits until the site is updated; add `--no-wait` to return at once). Or on GitHub: "Actions", "Publish visualiser", "Run workflow".
 - The sheet id is a repository secret (`FAMILY_SHEET_ID`), never in the code.
@@ -64,6 +68,7 @@ Step by step instead:
 - Start the page with fake demo data: `npm run serve`.
 - Start the page with fake names but the real tree shape: `PSEUDO=1 npm run serve`.
 - Start the page with the real family data: `REAL=1 npm run serve` (in nushell: `with-env {REAL: '1'} { npm run serve }`).
+- The page asks for an email. With demo or fake data, use `demo@example.com`. With the real data, use an email from the `Acess` tab. To choose the emails yourself: `ACCESS_EMAILS=a@x.com,b@y.com npm run serve`.
 - Open http://127.0.0.1:5173 in your browser.
 - Stop it with Ctrl+C.
 

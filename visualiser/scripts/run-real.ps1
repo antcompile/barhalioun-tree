@@ -37,7 +37,11 @@ if (-not $useLocal) {
   if (-not $sheetId) { Fail "no sheet id: put it in $idFile or set FAMILY_SHEET_ID, or run with -Local" }
   $tmp = "$target.download"
   try {
-    Invoke-WebRequest -UseBasicParsing -TimeoutSec 120 -OutFile $tmp "https://docs.google.com/spreadsheets/d/$sheetId/export?format=xlsx"
+    try {
+      Invoke-WebRequest -UseBasicParsing -TimeoutSec 120 -OutFile $tmp "https://docs.google.com/spreadsheets/d/$sheetId/export?format=xlsx"
+    } catch {
+      Invoke-WebRequest -UseBasicParsing -TimeoutSec 120 -OutFile $tmp "https://drive.google.com/uc?export=download&id=$sheetId"
+    }
   } catch {
     Remove-Item $tmp -ErrorAction SilentlyContinue
     Fail "download failed (is the sheet still readable by link?). Run with -Local to use the file on disk"
@@ -91,8 +95,8 @@ try {
     try { Invoke-WebRequest -UseBasicParsing "$url/" -TimeoutSec 2 | Out-Null; $up = $true; break } catch { Start-Sleep -Milliseconds 500 }
   }
   if (-not $up) { Fail "page did not answer at $url" }
-  $model = Invoke-WebRequest -UseBasicParsing "$url/model.json"
-  if ($model.Content -notmatch '"families"') { Fail "model.json did not load" }
+  $model = Invoke-WebRequest -UseBasicParsing "$url/vault.json"
+  if ($model.Content -notmatch '"keys"') { Fail "vault.json did not load" }
   Write-Host "Page and real model answer at $url"
   if ($Check) { return }
 
