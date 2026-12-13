@@ -7,3 +7,4 @@ node_modules/
 dist/
 visualiser/.clasp.json
 .serena/
+visualiser/names-ar/work/

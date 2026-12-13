@@ -1,0 +1,23 @@
+{
+ "distinctWords": 1389,
+ "phraseEntries": 4,
+ "occurrences": 4846,
+ "confidence": {
+  "high": 810,
+  "medium": 218,
+  "low": 245,
+  "skip": 120
+ },
+ "wordOccurrencesWithArabic": "4609/4846 = 95.1%",
+ "people": 2042,
+ "namedPeople": 1969,
+ "peopleFullyArabic_currentLookup": "1933/1969 = 98.2%",
+ "peopleFullyArabic_withWordsOfLookup": "1966/1969 = 99.8%",
+ "peopleArabicAllHigh": "1469/1969 = 74.6%",
+ "unlinkedSpouseChips": 684,
+ "linkedSpouses": 106,
+ "spouseChipsArabic_currentLookup": "560/684 = 81.9%",
+ "spouseChipsArabic_withWordsOfLookup": "597/684 = 87.3%",
+ "familyTitles": "10/10 = 100.0%",
+ "spouseChipsStillLatinCount": 87
+}

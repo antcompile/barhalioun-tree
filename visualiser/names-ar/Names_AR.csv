@@ -1,0 +1,1394 @@
+latin,arabic,status,kind,count,source,same_as,comment
+trad,طراد,draft,,155,manual,,high
+youssef,يوسف,draft,,140,manual,,high
+karam,كرم,draft,,119,manual,,high
+hanna,حنا,draft,,113,manual,,high
+elias,الياس,draft,,96,manual,,high
+hanneh,حنّة,draft,,78,manual,,high
+mariam,مريم,draft,,60,manual,,high
+charbel,شربل,draft,,51,manual,,high
+ibrahim,ابراهيم,draft,,46,manual,,high
+girgis,جرجس,draft,,45,manual,,high
+khalil,خليل,draft,,37,manual,,high
+mikhael,مخايل,draft,,37,manual,,"medium: family's own register writes مخايل (Links tab, two rows); formal spelling would be ميخائيل"
+kiryakos,قرياقوس,draft,,35,manual,,high
+priest,الخوري,draft,,34,manual,,"low: title before the father's name (""Martha Priest Youssef"") rendered the Lebanese way, as الخوري; engines: no engine proposes this (input tools بريست / برست / برزت; translate كاهن)"
+khalifeh,خليفة,draft,,31,manual,,high
+tony,طوني,draft,,31,manual,,high
+dib,ديب,draft,,30,manual,,high
+abdallah,عبدالله,draft,,29,manual,,high
+alalam,العلم,draft,,29,manual,,high
+tannous,طنوس,draft,,27,manual,,high
+alkhoury,الخوري,draft,,26,manual,,high
+boulos,بولس,draft,,26,manual,,high
+boutros,بطرس,draft,,26,manual,,high
+dagher,داغر,draft,,26,manual,,"high: family's Links tab writes داغر four times; not ضاهر (Daher is a different family, kept as ضاهر)"
+yazbek,يزبك,draft,,26,manual,,high
+george,جورج,draft,,25,manual,,high
+joseph,جوزيف,draft,,25,manual,,"medium: mostly people born 1946-1997, so the modern form جوزيف; the older Arabic form is يوسف (one person has Youssef as alternate)"
+sandaroussi,سندروسي,draft,,25,manual,,"high: family's Links tab writes سندروسي three times, with س not ص"
+mary,ماري,draft,,24,manual,,medium: modern form; older women named Mary are often Mariam (مريم) in Arabic
+nader,نادر,draft,,23,manual,,high
+yaakoub,يعقوب,draft,,23,manual,,high
+yaacoub,يعقوب,draft,,4,manual,,high
+betros,بطرس,draft,,21,manual,,high
+foutine,فوتين,draft,,21,manual,,low: Greek Photini; Lebanese spelling varies (فوتين / فوتينة); engines: no engine proposes this (input tools فطين / فتن / فتيني; translate fotine)
+jabbour,جبور,draft,,21,manual,,high
+lattouf,لطوف,draft,,21,manual,,high
+mansour,منصور,draft,,19,manual,,high
+doumit,ضومط,draft,,18,manual,,medium: Links tab has both ضومط and ضوميط; ضومط is the usual spelling
+gerges,جرجس,draft,,18,manual,,high
+issa,عيسى,draft,,18,manual,,high
+saba,سابا,draft,,18,manual,,high
+abinader,ابي نادر,draft,,17,manual,,high
+michel,ميشال,draft,,17,manual,,medium: engines: both engines prefer ميشيل
+moses,موسى,draft,,17,manual,,high
+sarkis,سركيس,draft,,17,manual,,high
+antoine,انطوان,draft,,16,manual,,high
+assaf,عساف,draft,,16,manual,,high
+melhem,ملحم,draft,,16,manual,,high
+nehmeh,نعمة,draft,,16,manual,,high
+rached,راشد,draft,,16,manual,,high
+saada,سعدى,draft,,16,manual,,low: female name; could also be سعادة; engines: both engines prefer سعادة
+therese,تريز,draft,,16,manual,,medium: engines: no engine proposes this (input tools تحرص / تهرس / تحرس; translate تيريزا)
+akkary,عكاري,draft,,15,manual,,high
+cousin,,skip,,15,manual,,skip: English word from a note
+habib,حبيب,draft,,15,manual,,high
+maroun,مارون,draft,,15,manual,,high
+semaan,سمعان,draft,,15,manual,,high
+wardeh,وردة,draft,,15,manual,,high
+wehbeh,وهبه,draft,,15,manual,,high: family's Links tab writes وهبه
+challita,شليطا,draft,,14,manual,,medium: engines: no engine proposes this (input tools شاليط / شاليت / شليت; translate شليتا)
+moussa,موسى,draft,,14,manual,,high
+srour,سرور,draft,,14,manual,,high
+youhanna,يوحنا,draft,,14,manual,,high
+jean,جان,draft,,13,manual,,high
+maria,ماريا,draft,,13,manual,,high
+wadih,وديع,draft,,13,manual,,high
+wardieh,وردية,draft,,13,manual,,high
+isaac,اسحق,draft,,12,manual,,high
+jamil,جميل,draft,,12,manual,,high
+kouzma,قزما,draft,,12,manual,,high
+saydeh,سيدة,draft,,12,manual,,high
+susane,سوسان,draft,,12,manual,,"low: mostly women born 1867-1928, so the old form سوسان; modern Susanne is سوزان; engines: engines split and neither top choice matches (input tools سوسن; translate سوزان)"
+the,,skip,,12,manual,,skip: English word from a note
+a,,skip,,11,manual,,skip: English word from a note
+anthony,انطوني,draft,,11,manual,,medium: engines: no engine proposes this (input tools نثني / نطحني / انثنى; translate أنتوني)
+barbara,بربارة,draft,,11,manual,,high
+greige,جريج,draft,,11,manual,,high
+john,جون,draft,,11,manual,,medium: mostly modern people; one is Chorbishop Youhanna (يوحنا) whose English alternate is John
+man,,skip,,11,manual,,skip: English word from a note
+mantoura,منتورة,draft,,11,manual,,"low: old female name; one note uses ""his"", so check sex; engines: engines split and neither top choice matches (input tools منتوري; translate mantura)"
+saad,سعد,draft,,11,manual,,high
+abboud,عبود,draft,,10,manual,,high
+bou,بو,draft,,10,manual,,high
+from,,skip,,10,manual,,skip: English word from a note
+kozhaya,قزحيا,draft,,10,manual,,high
+naji,ناجي,draft,,10,manual,,high
+peter,بيتر,draft,,10,manual,,medium: mostly modern people; for ancestors the Arabic is بطرس (Links tab)
+salim,سليم,draft,,10,manual,,high
+stephan,اسطفان,draft,,10,manual,,high
+amineh,امينة,draft,,9,manual,,high
+antoinette,انطوانيت,draft,,9,manual,,high
+in,,skip,,9,manual,,skip: English word from a note
+jamileh,جميلة,draft,,9,manual,,high
+jeanette,جانيت,draft,,9,manual,,high
+mtanious,مطانيوس,draft,,9,manual,,high
+nasr,نصر,draft,,9,manual,,high
+of,,skip,,9,manual,,skip: English word from a note
+rima,ريما,draft,,9,manual,,high
+souad,سعاد,draft,,9,manual,,high
+tansi,طنسي,draft,,9,manual,,"low: unclear name (father in ""Tansi Assaf Trad"", also written Tansa); possibly a pet form of Tannous; engines: no engine proposes this (input tools تنسي / تنسى / تنس; translate تانسي)"
+zeidan,زيدان,draft,,9,manual,,high
+assad,اسعد,draft,,8,manual,,medium: engines: engines split and neither top choice matches (input tools أسد; translate الأسد)
+farid,فريد,draft,,8,manual,,high
+genvieve,جنفياف,draft,,8,manual,,medium: engines: both engines prefer جينفيف
+leyla,ليلى,draft,,8,manual,,high
+mickel,ميكيل,draft,,8,manual,,medium: alternate of Michel; spelled as pronounced
+moukbel,مقبل,draft,,8,manual,,high
+moura,مورا,draft,,8,manual,,low: uncertain old female name
+nassif,ناصيف,draft,,8,manual,,high
+nazha,نزهة,draft,,8,manual,,high
+obeid,عبيد,draft,,8,manual,,high
+philip,فيليب,draft,,8,manual,,high
+raymond,ريمون,draft,,8,manual,,high
+saiid,سعيد,draft,,8,manual,,high
+sara,سارة,draft,,8,manual,,high
+zakaria,زكريا,draft,,8,manual,,high
+bechara,بشارة,draft,,7,manual,,high
+demianos,دميانوس,draft,,7,manual,,high
+fouad,فؤاد,draft,,7,manual,,high
+gebrael,جبرايل,draft,,7,manual,,medium: engines: engines split and neither top choice matches (input tools جبريل; translate جبرائيل)
+manneh,منّة,draft,,7,manual,,"low: old female name, reading uncertain"
+marina,مارينا,draft,,7,manual,,high
+massad,مسعد,draft,,7,manual,,high
+medleg,مدلج,draft,,7,manual,,high
+rafka,رفقا,draft,,7,manual,,medium: engines: engines split and neither top choice matches (input tools رفقة; translate rafka)
+rita,ريتا,draft,,7,manual,,high
+romanos,رومانوس,draft,,7,manual,,high
+slon,سلون,draft,,7,manual,,low: nickname (a note says it means Lion); reading uncertain
+violette,فيوليت,draft,,7,manual,,medium: engines: engines split and neither top choice matches (input tools فعلت; translate البنفسج)
+abi,ابي,draft,,6,manual,,high
+alkassis,القسيس,draft,,6,manual,,medium: family name Al-Kassis; also written القسيّس
+as,,skip,,6,manual,,skip: English word from a note
+chayban,شيبان,draft,,6,manual,,high
+christine,كريستين,draft,,6,manual,,high
+daniel,دانيال,draft,,6,manual,,high
+dany,داني,draft,,6,manual,,high
+dibeh,ديبة,draft,,6,manual,,medium: female form of Dib
+elie,ايلي,draft,,6,manual,,high
+georgette,جورجيت,draft,,6,manual,,high
+halim,حليم,draft,,6,manual,,high
+indary,عنداري,draft,,6,manual,,low: family name; could be انداري; engines: no engine proposes this (input tools اندري / إنذار / انظري; translate indary)
+lucia,لوسيا,draft,,6,manual,,high
+makhlouf,مخلوف,draft,,6,manual,,high
+massoud,مسعود,draft,,6,manual,,high
+medlej,مدلج,draft,,6,manual,,high
+mouna,منى,draft,,6,manual,,high
+nadim,نديم,draft,,6,manual,,high
+nakhl,نخل,draft,,6,manual,,high
+nour,نور,draft,,6,manual,,high
+paul,بول,draft,,6,manual,,high
+rizk,رزق,draft,,6,manual,,high
+samira,سميرة,draft,,6,manual,,high
+zeina,زينة,draft,,6,manual,,high
+afifeh,عفيفة,draft,,5,manual,,high
+alhelou,الحلو,draft,,5,manual,,high
+almaza,الماظة,draft,,5,manual,,medium: Lebanese female name (diamond)
+antoun,انطون,draft,,5,manual,,high
+bachir,بشير,draft,,5,manual,,high
+badawee,بدوي,draft,,5,manual,,high
+badra,بدرة,draft,,5,manual,,medium: could be بدرا
+ester,استير,draft,,5,manual,,high
+eveline,ايفلين,draft,,5,manual,,high
+halloun,حلون,draft,,5,manual,,"low: appears in the nickname ""Bou Halloun""; reading uncertain; engines: engines split and neither top choice matches (input tools هاللون; translate هالون)"
+josephine,جوزفين,draft,,5,manual,,high
+kalim,كليم,draft,,5,manual,,high
+kiriakos,قرياقوس,draft,,5,manual,,high
+mark,مارك,draft,,5,manual,,high
+marta,مرتا,draft,,5,manual,,high
+may,مي,draft,,5,manual,,high
+messahieh,مسحية,draft,,5,manual,,low: old female name; reading uncertain; engines: no engine proposes this (input tools مساحه / مسحه / مصحح; translate المسيحى)
+milad,ميلاد,draft,,5,manual,,high
+mirna,ميرنا,draft,,5,manual,,high
+mounir,منير,draft,,5,manual,,high
+najib,نجيب,draft,,5,manual,,high
+nawfal,نوفل,draft,,5,manual,,high
+odette,اوديت,draft,,5,manual,,high
+pierre,بيار,draft,,5,manual,,medium: engines: no engine proposes this (input tools بير / بيير / بيري; translate بيير)
+plagia,بلاجيا,draft,,5,manual,,low: Pelagia; engines: no engine proposes this (input tools بلاغية / بلغة / بلاغة; translate سرقة)
+rachid,رشيد,draft,,5,manual,,high
+ranjeh,رنجة,draft,,5,manual,,low: old female name; reading uncertain; engines: engines split and neither top choice matches (input tools رانجه; translate رانجيه)
+rose,روز,draft,,5,manual,,medium: engines: no engine proposes this (input tools روس / روص / روسي; translate وَردَة)
+saleh,صالح,draft,,5,manual,,high
+tarrouz,طروز,draft,,5,manual,,low: old male name; reading uncertain
+wlina,ولينا,draft,,5,manual,,"low: female name, possibly a form of Youlina"
+adelle,اديل,draft,,4,manual,,high
+akl,عقل,draft,,4,manual,,medium: engines: no engine proposes this (input tools أكل / أقل / كل; translate akl)
+alain,الان,draft,,4,manual,,high
+alice,اليس,draft,,4,manual,,high
+amal,امل,draft,,4,manual,,high
+asma,اسما,draft,,4,manual,,medium: Lebanese Christian form; Arabic standard is اسماء
+atour,عطور,draft,,4,manual,,low: female name; reading uncertain
+aziz,عزيز,draft,,4,manual,,high
+b,,skip,,4,manual,,skip: abbreviation (born) from a note
+badwee,بدوي,draft,,4,manual,,high
+bakhos,بخعوس,draft,,4,manual,,medium: engines: both engines prefer باخوس
+bannout,بنوت,draft,,4,manual,,low: female name; reading uncertain; engines: engines split and neither top choice matches (input tools بنت; translate bannout)
+baptem,,skip,,4,manual,,skip: English word from a note
+bassam,بسام,draft,,4,manual,,high
+caroline,كارولين,draft,,4,manual,,high
+chafic,شفيق,draft,,4,manual,,medium: engines: no engine proposes this (input tools شفيك / شافك / كفيك; translate تشافيك)
+charles,شارل,draft,,4,manual,,medium: engines: no engine proposes this (input tools شارلس / شارلز / كارلس; translate تشارلز)
+choifaty,شويفاتي,draft,,4,manual,,low: Choueifati family; engines: no engine proposes this (input tools شفتي / شوفتي / شفاتي; translate choifaty)
+d,,skip,,4,manual,,skip: abbreviation (died) from a note
+david,دافيد,draft,,4,manual,,medium: Lebanese modern form; could be داود
+diab,دياب,draft,,4,manual,,high
+estephan,اسطفان,draft,,4,manual,,high
+fady,فادي,draft,,4,manual,,high
+farida,فريدة,draft,,4,manual,,high
+franjieh,فرنجية,draft,,4,manual,,high
+girls,,skip,,4,manual,,skip: English word from a note
+hala,هالة,draft,,4,manual,,high
+helen,هيلين,draft,,4,manual,,high
+helene,هيلين,draft,,4,manual,,high
+hind,هند,draft,,4,manual,,high
+joe,جو,draft,,4,manual,,high
+july,جولي,draft,,4,manual,,medium: female first name written July (Julie)
+kamal,كمال,draft,,4,manual,,high
+katrina,كاترينا,draft,,4,manual,,high
+kharma,خرما,draft,,4,manual,,low: female name; reading uncertain
+khawla,خولة,draft,,4,manual,,high
+khazzoun,خزون,draft,,4,manual,,low: female name; reading uncertain
+lawza,لوزة,draft,,4,manual,,high
+leila,ليلى,draft,,4,manual,,high
+lichea,ليشع,draft,,4,manual,,medium: family's Links tab writes Lisha as ليشع
+marie,ماري,draft,,4,manual,,high
+meriana,مريانا,draft,,4,manual,,medium: engines: engines split and neither top choice matches (input tools مرينا; translate ميريانا)
+meryana,مريانا,draft,,4,manual,,medium: engines: engines split and neither top choice matches (input tools مرينا; translate ميريانا)
+micheline,ميشلين,draft,,4,manual,,high
+mikhayel,مخايل,draft,,4,manual,,high
+mountaha,منتهى,draft,,4,manual,,high
+nabil,نبيل,draft,,4,manual,,high
+nassim,نسيم,draft,,4,manual,,high
+rachideh,رشيدة,draft,,4,manual,,high
+ramza,رمزة,draft,,4,manual,,low: female name; engines: both engines prefer رمزا
+rebekka,ريبيكا,draft,,4,manual,,medium: modern people; the old form Rafka is رفقا
+riad,رياض,draft,,4,manual,,high
+roufayel,روفايل,draft,,4,manual,,medium: engines: no engine proposes this (input tools رفايل / رفاييل / رفيل; translate روفاييل)
+salwa,سلوى,draft,,4,manual,,high
+simon,سيمون,draft,,4,manual,,medium: modern people; Semaan (سمعان) is kept separate
+sleiman,سليمان,draft,,4,manual,,high
+susanne,سوزان,draft,,4,manual,,high
+tamam,تمام,draft,,4,manual,,high
+toufic,توفيق,draft,,4,manual,,high
+victoria,فيكتوريا,draft,,4,manual,,high
+visited,,skip,,4,manual,,skip: English word from a note
+wadiaa,وديعة,draft,,4,manual,,medium: engines: no engine proposes this (input tools وضياء / ودعاء / وادعاء; translate wadiaa)
+wajih,وجيه,draft,,4,manual,,high
+was,,skip,,4,manual,,skip: English word from a note
+younan,يونان,draft,,4,manual,,high
+adib,اديب,draft,,3,manual,,high
+adibeh,اديبة,draft,,3,manual,,high
+afif,عفيف,draft,,3,manual,,high
+akrameh,عكرمة,draft,,3,manual,,low: male name; reading uncertain
+al,,skip,,3,manual,,"skip: only used inside phrases (al alam, al khoury), which have their own entries"
+alam,العلم,draft,,3,manual,,"low: the Al-Alam family written without ""Al""; engines: no engine proposes this (input tools ألم / الأم / العام; translate علم)"
+alia,عليا,draft,,3,manual,,high
+aline,الين,draft,,3,manual,,high
+anastasia,انستاسيا,draft,,3,manual,,medium: engines: both engines prefer اناستازيا
+andrawos,اندراوس,draft,,3,manual,,high
+anjoul,انجول,draft,,3,manual,,low: female name; reading uncertain
+antonio,انطونيو,draft,,3,manual,,high
+antony,انطوني,draft,,3,manual,,high
+arzeh,ارزة,draft,,3,manual,,medium: engines: engines split and neither top choice matches (input tools رزه; translate أرزية)
+badawieh,بدوية,draft,,3,manual,,high
+barhalioun,برحليون,draft,,3,manual,,medium: engines: no engine proposes this (input tools برحالين / برحلن / بارحلن; translate barhalion)
+bernadette,برناديت,draft,,3,manual,,high
+boustany,البستاني,draft,,3,manual,,low: written with ال as usual for this family; engines: both engines prefer بستاني
+chahideh,شهيدة,draft,,3,manual,,high
+chayna,شاينا,draft,,3,manual,,low: modern name; reading uncertain; engines: engines split and neither top choice matches (input tools شينة; translate تشاينا)
+chedrawee,شدراوي,draft,,3,manual,,medium: engines: no engine proposes this (input tools كدروع / كدرو / كضرو; translate chedrawee)
+claud,كلود,draft,,3,manual,,high
+doumina,ضومينا,draft,,3,manual,,"low: female form of Doumit, same first letter as ضومط; engines: no engine proposes this (input tools دومين / دومنا / ضومين; translate دومينا)"
+edmond,ادمون,draft,,3,manual,,medium: engines: both engines prefer ادموند
+emil,اميل,draft,,3,manual,,high
+eva,ايفا,draft,,3,manual,,high
+farah,فرح,draft,,3,manual,,high
+first,,skip,,3,manual,,skip: English word from a note
+foulamina,فلومينا,draft,,3,manual,,low: Philomena; engines: no engine proposes this (input tools فلمين / فعلمنا / فلاميني; translate folamina)
+francis,فرنسيس,draft,,3,manual,,high
+gabriel,غابريال,draft,,3,manual,,low: modern form; the old form Gebrael is جبرايل; engines: no engine proposes this (input tools غابريل / جابريل / جبريل; translate غابرييل)
+ghantous,غنطوس,draft,,3,manual,,high
+girges,جرجس,draft,,3,manual,,high
+gisele,جيزيل,draft,,3,manual,,high
+hadchiti,حدشيتي,draft,,3,manual,,high
+hadla,هدلا,draft,,3,manual,,medium: old female name
+hbous,حبوس,draft,,3,manual,,low: female name; reading uncertain
+helena,هيلانة,draft,,3,manual,,low: old form; modern would be هيلينا; engines: no engine proposes this (input tools حلنا / هيلينا / حيلنا; translate هيلينا)
+hiam,هيام,draft,,3,manual,,high
+his,,skip,,3,manual,,skip: English word from a note
+houda,هدى,draft,,3,manual,,high
+ikkary,عكاري,draft,,3,manual,,medium: engines: engines split and neither top choice matches (input tools عقاري; translate ikary)
+jad,جاد,draft,,3,manual,,high
+jane,جين,draft,,3,manual,,high
+jayson,جايسون,draft,,3,manual,,high
+joceline,جوسلين,draft,,3,manual,,high
+josiane,جوزيان,draft,,3,manual,,high
+joulnar,جلنار,draft,,3,manual,,high
+jourieh,جورية,draft,,3,manual,,high
+kaltoum,كلثوم,draft,,3,manual,,medium: engines: both engines prefer كلتوم
+kawn,كون,draft,,3,manual,,low: female name; reading uncertain
+keyrouz,كيروز,draft,,3,manual,,high
+khattar,خطار,draft,,3,manual,,high
+laurette,لوريت,draft,,3,manual,,high
+lawoon,لاوون,draft,,3,manual,,medium: engines: no engine proposes this (input tools لوون / لون / لو; translate com.lawoon)
+lea,ليا,draft,,3,manual,,high
+lebbous,لبوس,draft,,3,manual,,high
+leen,لين,draft,,3,manual,,high
+lina,لينا,draft,,3,manual,,high
+lion,ليون,draft,,3,manual,,low: English translation of the nickname Slon; may be better left out; engines: engines split and neither top choice matches (input tools لين; translate الأسد)
+luna,لونا,draft,,3,manual,,high
+malkeh,ملكة,draft,,3,manual,,high
+mansoura,منصورة,draft,,3,manual,,high
+marcel,مارسيل,draft,,3,manual,,high
+mario,ماريو,draft,,3,manual,,high
+marriage,,skip,,3,manual,,skip: English word from a note
+marwan,مروان,draft,,3,manual,,high
+miladeh,ميلادة,draft,,3,manual,,high
+milan,ميلان,draft,,3,manual,,high
+mireille,ميراي,draft,,3,manual,,high
+mounira,منيرة,draft,,3,manual,,high
+nadia,نادية,draft,,3,manual,,high
+nafleh,نفلة,draft,,3,manual,,high
+naiim,نعيم,draft,,3,manual,,high
+nawal,نوال,draft,,3,manual,,high
+neomeh,نعومة,draft,,3,manual,,low: old female name; engines: engines split and neither top choice matches (input tools نومه; translate نيوميه)
+nisrine,نسرين,draft,,3,manual,,high
+norma,نورما,draft,,3,manual,,high
+nouhad,نهاد,draft,,3,manual,,high
+ounslieh,اونسلية,draft,,3,manual,,low: old female name; reading uncertain; engines: no engine proposes this (input tools أنزله / ونسله / ونصله; translate com.unslieh)
+p,الخوري,draft,,3,manual,,"low: ""P"" abbreviates Priest (as in ""Elias P Abdallah""), rendered الخوري; engines: no engine proposes this (input tools ب / باتش / فوتوشوب; translate ص)"
+rada,رضى,draft,,3,manual,,low: female name; engines: no engine proposes this (input tools ردا / رضا / رد; translate رادا)
+rahjeh,رهجة,draft,,3,manual,,low: female name; reading uncertain
+ramy,رامي,draft,,3,manual,,high
+rana,رنا,draft,,3,manual,,high
+rania,رانيا,draft,,3,manual,,high
+rashideh,رشيدة,draft,,3,manual,,high
+reneh,رينيه,draft,,3,manual,,high
+rony,روني,draft,,3,manual,,high
+saadallah,سعدالله,draft,,3,manual,,high
+salha,صلحة,draft,,3,manual,,low: female name; could be صالحة; engines: no engine proposes this (input tools صالحا / صالحة / صالح; translate صالحة)
+saliba,صليبا,draft,,3,manual,,high
+salma,سلمى,draft,,3,manual,,high
+sami,سامي,draft,,3,manual,,high
+samir,سمير,draft,,3,manual,,high
+sayed,سيد,draft,,3,manual,,medium: male name
+serrieh,سرية,draft,,3,manual,,medium: female name
+sharbel,شربل,draft,,3,manual,,high
+siham,سهام,draft,,3,manual,,high
+soumaya,سمية,draft,,3,manual,,high
+steeve,ستيف,draft,,3,manual,,high
+syster,الاخت,draft,,3,manual,,"low: title of a nun (""Syster Gabrielle""); engines: both engines prefer سيستر"
+theresia,تريزيا,draft,,3,manual,,medium: engines: no engine proposes this (input tools تحرصي / تحرص / تهرس; translate تيريزيا)
+thresia,تريزيا,draft,,3,manual,,medium: engines: no engine proposes this (input tools تحرصي / تحرص / تهرس; translate تريسيا)
+touma,توما,draft,,3,manual,,high
+village,,skip,,3,manual,,skip: English word from a note
+vincent,فنسان,draft,,3,manual,,medium: engines: no engine proposes this (input tools فينسنت / فينسينت / فنسنت; translate فنسنت)
+viviane,فيفيان,draft,,3,manual,,high
+wadad,وداد,draft,,3,manual,,high
+wakim,واكيم,draft,,3,manual,,high
+william,وليم,draft,,3,manual,,medium: engines: engines split and neither top choice matches (input tools ويليام; translate وليام)
+yara,يارا,draft,,3,manual,,high
+youmna,يمنى,draft,,3,manual,,high
+younes,يونس,draft,,3,manual,,high
+yvette,ايفيت,draft,,3,manual,,high
+zahia,زاهية,draft,,3,manual,,high
+zarifeh,ظريفة,draft,,3,manual,,high
+abed,عبد,draft,,2,manual,,"medium: first half of ""Abed Alahad"" (عبد الاحد)"
+abir,عبير,draft,,2,manual,,high
+abla,عبلة,draft,,2,manual,,high
+abraham,ابراهام,draft,,2,manual,,"medium: modern people (1990, 2013); the old form Ibrahim is ابراهيم"
+adam,آدم,draft,,2,manual,,high
+adel,عادل,draft,,2,manual,,high
+adra,عذرا,draft,,2,manual,,low: female name (the Virgin); engines: engines split and neither top choice matches (input tools أدرى; translate عدرا)
+adriana,ادريانا,draft,,2,manual,,high
+agha,آغا,draft,,2,manual,,high
+agnessa,اغنيسا,draft,,2,manual,,"low: female name, a form of Agnes"
+ahlam,احلام,draft,,2,manual,,high
+albert,البير,draft,,2,manual,,medium: engines: both engines prefer ألبرت
+alboustany,البستاني,draft,,2,manual,,high
+alexandra,الكسندرا,draft,,2,manual,,high
+alhachem,الهاشم,draft,,2,manual,,high
+alissar,اليسار,draft,,2,manual,,high
+all,,skip,,2,manual,,skip: English word from a note
+also,,skip,,2,manual,,skip: English word from a note
+amalia,اماليا,draft,,2,manual,,high
+amaline,امالين,draft,,2,manual,,low: female name; reading uncertain
+amira,اميرة,draft,,2,manual,,high
+andrea,اندريا,draft,,2,manual,,high
+andrew,اندرو,draft,,2,manual,,high
+ann,آن,draft,,2,manual,,high
+aoun,عون,draft,,2,manual,,high
+around,,skip,,2,manual,,skip: English word from a note
+atallah,عطالله,draft,,2,manual,,high
+australia,,skip,,2,manual,,skip: place name inside a note
+australien,,skip,,2,manual,,skip: English word from a note
+badiaa,بديعة,draft,,2,manual,,medium: engines: no engine proposes this (input tools بضياء / بدعاء / بادعاء; translate البادية)
+badih,بديع,draft,,2,manual,,high
+bahijeh,بهيجة,draft,,2,manual,,high
+basma,بسمة,draft,,2,manual,,high
+bassil,باسيل,draft,,2,manual,,high
+bedran,بدران,draft,,2,manual,,high
+belinda,بليندا,draft,,2,manual,,high
+bernard,برنار,draft,,2,manual,,medium: engines: both engines prefer برنارد
+between,,skip,,2,manual,,skip: English word from a note
+carla,كارلا,draft,,2,manual,,high
+carlos,كارلوس,draft,,2,manual,,high
+carolina,كارولينا,draft,,2,manual,,high
+chady,شادي,draft,,2,manual,,high
+chahine,شاهين,draft,,2,manual,,high
+chahraban,شهربان,draft,,2,manual,,high
+chantal,شانتال,draft,,2,manual,,high
+charlotte,شارلوت,draft,,2,manual,,high
+chaya,شايا,draft,,2,manual,,medium: engines: engines split and neither top choice matches (input tools شي; translate تشايا)
+chehadeh,شحادة,draft,,2,manual,,high
+cheikh,الشيخ,draft,,2,manual,,medium: engines: both engines prefer شيخ
+chorbishop,الخوري الاسقف,draft,,2,manual,,low: church title (chorbishop); engines: no engine proposes this (input tools كهربيشب / شربيشب / شربشب; translate chorbishop)
+choweifaty,شويفاتي,draft,,2,manual,,high
+christiane,كريستيان,draft,,2,manual,,high
+christofer,كريستوفر,draft,,2,manual,,high
+christy,كريستي,draft,,2,manual,,high
+claire,كلير,draft,,2,manual,,high
+claudia,كلوديا,draft,,2,manual,,high
+cosette,كوزيت,draft,,2,manual,,high
+daad,دعد,draft,,2,manual,,medium: engines: both engines prefer داد
+dada,دادا,draft,,2,manual,,low: pet name; reading uncertain
+dawod,داود,draft,,2,manual,,high
+dayane,ديان,draft,,2,manual,,medium: engines: engines split and neither top choice matches (input tools دين; translate دايان)
+death,,skip,,2,manual,,skip: English word from a note
+diala,ديالا,draft,,2,manual,,high
+dora,دورا,draft,,2,manual,,high
+dounia,دنيا,draft,,2,manual,,high
+eid,عيد,draft,,2,manual,,high
+eliane,اليان,draft,,2,manual,,high
+elisabet,اليزابيت,draft,,2,manual,,high
+elise,اليز,draft,,2,manual,,high
+elsy,السي,draft,,2,manual,,high
+emile,اميل,draft,,2,manual,,high
+eugenie,اوجيني,draft,,2,manual,,medium: engines: no engine proposes this (input tools اغني / جني / اجني; translate يوجيني)
+fadel,فاضل,draft,,2,manual,,high
+fadia,فادية,draft,,2,manual,,medium: engines: engines split and neither top choice matches (input tools فاضية; translate فاديا)
+fahim,فهيم,draft,,2,manual,,high
+family,,skip,,2,manual,,skip: English word from a note
+farfoura,فرفورة,draft,,2,manual,,medium: old female name
+farjallah,فرجالله,draft,,2,manual,,high
+fatina,فاتنة,draft,,2,manual,,high
+fernand,فرنان,draft,,2,manual,,medium: engines: both engines prefer فرناند
+feyrouz,فيروز,draft,,2,manual,,high
+foutina,فوتين,draft,,2,manual,,low: same name as Foutine; engines: no engine proposes this (input tools فتنة / فيوتنا / فطين; translate فوتينا)
+freiz,فريز,draft,,2,manual,,medium: male name
+gabrielle,غابريال,draft,,2,manual,,medium: engines: no engine proposes this (input tools غابريل / غابرييل / جابريل; translate غابرييل)
+gaby,غابي,draft,,2,manual,,high
+gaelle,غاييل,draft,,2,manual,,medium: engines: no engine proposes this (input tools جل / جعل / جال; translate جايلي)
+gerard,جيرار,draft,,2,manual,,medium: engines: both engines prefer جيرارد
+gergis,جرجس,draft,,2,manual,,high
+ghanem,غانم,draft,,2,manual,,high
+gilbert,جيلبير,draft,,2,manual,,medium: engines: both engines prefer جيلبرت
+gloria,غلوريا,draft,,2,manual,,high
+godmother,,skip,,2,manual,,skip: English word from a note
+goerge,جورج,draft,,2,manual,,high
+grace,غريس,draft,,2,manual,,medium: engines: no engine proposes this (input tools جرس / جرش / جراس; translate جمال)
+hamid,حميد,draft,,2,manual,,high
+hanine,حنين,draft,,2,manual,,high
+harba,حربة,draft,,2,manual,,low: female name; reading uncertain
+hawwa,حوا,draft,,2,manual,,high
+helany,هيلانة,draft,,2,manual,,low: same name as Hilaneh; engines: no engine proposes this (input tools حلاني / حلان / هيلان; translate helany)
+her,,skip,,2,manual,,skip: English word from a note
+howayda,هويدا,draft,,2,manual,,high
+ighnatious,اغناطيوس,draft,,2,manual,,high
+imad,عماد,draft,,2,manual,,high
+iskandar,اسكندر,draft,,2,manual,,high
+issac,اسحق,draft,,2,manual,,medium: engines: no engine proposes this (input tools عساك / اساس / عصاك; translate إسحاق)
+jacob,جاكوب,draft,,2,manual,,medium: modern people; the old form Yaacoub is يعقوب
+jahjah,جحجاح,draft,,2,manual,,low: could be جحجح; engines: no engine proposes this (input tools جهجاه / جهجة / جحجة; translate جاجا)
+james,جيمس,draft,,2,manual,,high
+jaqueline,جاكلين,draft,,2,manual,,high
+jawad,جواد,draft,,2,manual,,high
+jawhara,جوهرة,draft,,2,manual,,high
+jimmy,جيمي,draft,,2,manual,,high
+joanne,جوان,draft,,2,manual,,high
+joelle,جويل,draft,,2,manual,,high
+johnny,جوني,draft,,2,manual,,high
+josef,جوزيف,draft,,2,manual,,medium: same as Joseph
+joumana,جمانة,draft,,2,manual,,high
+joy,جوي,draft,,2,manual,,medium: engines: engines split and neither top choice matches (input tools جي; translate مرح)
+julia,جوليا,draft,,2,manual,,high
+junior,جونيور,draft,,2,manual,,high
+kabalan,قبلان,draft,,2,manual,,high
+kamleh,كاملة,draft,,2,manual,,high
+katrine,كاترين,draft,,2,manual,,high
+khoury,الخوري,draft,,2,manual,,high
+kozma,قزما,draft,,2,manual,,high
+labibeh,لبيبة,draft,,2,manual,,high
+lahhoud,لحود,draft,,2,manual,,high
+lama,لمى,draft,,2,manual,,medium: engines: engines split and neither top choice matches (input tools لما; translate لاما)
+latifa,لطيفة,draft,,2,manual,,high
+laudy,لودي,draft,,2,manual,,high
+laurence,لورانس,draft,,2,manual,,high
+libbous,لبوس,draft,,2,manual,,high
+lichaa,ليشع,draft,,2,manual,,medium: engines: no engine proposes this (input tools لعشاء / ليش / لشا; translate lichaa)
+liliane,ليليان,draft,,2,manual,,high
+loubbos,لبوس,draft,,2,manual,,low: alternate of Philip; same name as Lebbous; engines: engines split and neither top choice matches (input tools لوبوس; translate loubbos)
+lourde,لورد,draft,,2,manual,,high
+lucy,لوسي,draft,,2,manual,,high
+lynda,ليندا,draft,,2,manual,,high
+maggy,ماغي,draft,,2,manual,,high
+majid,ماجد,draft,,2,manual,,high
+marcelle,مارسيل,draft,,2,manual,,high
+marleine,مارلين,draft,,2,manual,,high
+marroun,مارون,draft,,2,manual,,low: recorded as a woman's name
+martha,مرتا,draft,,2,manual,,medium: engines: both engines prefer مارثا
+marzouka,مرزوقة,draft,,2,manual,,high
+mathilda,ماتيلدا,draft,,2,manual,,high
+maya,مايا,draft,,2,manual,,high
+melany,ميلاني,draft,,2,manual,,high
+merched,مرشد,draft,,2,manual,,high
+mergueritte,مرغريت,draft,,2,manual,,medium: engines: no engine proposes this (input tools مرجورت / مرجورط / مرجرت; translate ميرغريت)
+metrit,متريت,draft,,2,manual,,low: family name; reading uncertain
+mikel,ميكيل,draft,,2,manual,,medium: modern; spelled as pronounced
+miled,ميلاد,draft,,2,manual,,medium: engines: no engine proposes this (input tools ملد / ملذ / ميلد; translate ميل)
+milia,ميليا,draft,,2,manual,,high
+mokbel,مقبل,draft,,2,manual,,high
+molka,مولكا,draft,,2,manual,,low: modern surname; reading uncertain
+mouawad,معوض,draft,,2,manual,,high
+moubarak,مبارك,draft,,2,manual,,high
+moukhtara,مختارة,draft,,2,manual,,high
+mourad,مراد,draft,,2,manual,,high
+nahida,ناهدة,draft,,2,manual,,high
+naiimeh,نعيمة,draft,,2,manual,,high
+najat,نجاة,draft,,2,manual,,high
+najiah,ناجية,draft,,2,manual,,high
+nassima,نسيمة,draft,,2,manual,,high
+nasta,ناستا,draft,,2,manual,,low: female name; reading uncertain
+nathalie,ناتالي,draft,,2,manual,,high
+nawf,نوف,draft,,2,manual,,high
+nazih,نزيه,draft,,2,manual,,high
+nazira,نظيرة,draft,,2,manual,,high
+nehemtallah,نعمة الله,draft,,2,manual,,high
+nehme,نعمة,draft,,2,manual,,high
+nelly,نيللي,draft,,2,manual,,high
+nicolas,نقولا,draft,,2,manual,,medium: engines: both engines prefer نيكولاس
+nina,نينا,draft,,2,manual,,high
+noted,,skip,,2,manual,,skip: English word from a note
+nouhra,نوهرا,draft,,2,manual,,medium: engines: both engines prefer نهرا
+noura,نورا,draft,,2,manual,,high
+olga,اولغا,draft,,2,manual,,high
+patricia,باتريسيا,draft,,2,manual,,high
+paula,باولا,draft,,2,manual,,medium: engines: engines split and neither top choice matches (input tools بلا; translate بولا)
+petra,بترا,draft,,2,manual,,high
+pio,بيو,draft,,2,manual,,high
+rabih,ربيع,draft,,2,manual,,high
+rafael,رافاييل,draft,,2,manual,,medium: here a nun's name
+ralph,رالف,draft,,2,manual,,high
+raoul,راوول,draft,,2,manual,,high
+rashed,راشد,draft,,2,manual,,high
+rebecca,ريبيكا,draft,,2,manual,,high
+returning,,skip,,2,manual,,skip: English word from a note
+riva,ريفا,draft,,2,manual,,high
+robert,روبير,draft,,2,manual,,medium: engines: both engines prefer روبرت
+romeo,روميو,draft,,2,manual,,high
+ronza,رونزا,draft,,2,manual,,low: female name; reading uncertain
+rosa,روزا,draft,,2,manual,,high
+rosaline,روزالين,draft,,2,manual,,high
+rosemary,روزماري,draft,,2,manual,,high
+rosette,روزيت,draft,,2,manual,,high
+rositta,روزيتا,draft,,2,manual,,high
+rouba,ربى,draft,,2,manual,,high
+roufael,روفايل,draft,,2,manual,,high
+saab,صعب,draft,,2,manual,,high
+saadeh,سعادة,draft,,2,manual,,high
+sabat,سابات,draft,,2,manual,,low: short form of Elisabet; reading uncertain
+sabeh,صبح,draft,,2,manual,,low: male name; could be صابح
+sabine,سابين,draft,,2,manual,,high
+saiida,سعيدة,draft,,2,manual,,medium: engines: engines split and neither top choice matches (input tools سيدة; translate صيدا)
+salimeh,سليمة,draft,,2,manual,,high
+salious,ساليوس,draft,,2,manual,,low: female name; reading uncertain; engines: no engine proposes this (input tools سليس / سلس / ثالوث; translate بارز)
+saly,سالي,draft,,2,manual,,high
+samer,سامر,draft,,2,manual,,high
+samia,سامية,draft,,2,manual,,high
+sanaa,سناء,draft,,2,manual,,high
+sandaroussy,سندروسي,draft,,2,manual,,medium: engines: no engine proposes this (input tools ساندروز / سندرس / ساندرز; translate sandaroussy)
+sandra,ساندرا,draft,,2,manual,,high
+sassine,ساسين,draft,,2,manual,,high
+sawma,صوما,draft,,2,manual,,medium: engines: engines split and neither top choice matches (input tools سوما; translate ساوما)
+shayban,شيبان,draft,,2,manual,,high
+shehadeh,شحادة,draft,,2,manual,,high
+shehdallah,شهدالله,draft,,2,manual,,low: male name; reading uncertain
+son,سون,draft,,2,manual,,"low: part of ""John_Son""; may be the surname Johnson; engines: engines split and neither top choice matches (input tools سن; translate ابن)"
+sonia,سونيا,draft,,2,manual,,high
+souaad,سعاد,draft,,2,manual,,high
+stephany,ستيفاني,draft,,2,manual,,high
+tanious,طانيوس,draft,,2,manual,,high
+tanous,طنوس,draft,,2,manual,,high
+tarfa,طرفة,draft,,2,manual,,low: female name; reading uncertain
+thalia,تاليا,draft,,2,manual,,medium: engines: no engine proposes this (input tools تحلية / ثلة / ظلي; translate ثاليا)
+thouraya,ثريا,draft,,2,manual,,high
+to,,skip,,2,manual,,skip: English word from a note
+wahibeh,وهيبة,draft,,2,manual,,high
+walhan,ولهان,draft,,2,manual,,high
+wassim,وسيم,draft,,2,manual,,high
+watfa,وطفا,draft,,2,manual,,medium: old female name; also written وطفة
+werdan,وردان,draft,,2,manual,,high
+without,,skip,,2,manual,,skip: English word from a note
+yasmine,ياسمين,draft,,2,manual,,high
+youlina,يولينا,draft,,2,manual,,medium: engines: no engine proposes this (input tools يلينا / يلين / يلعن; translate جولينا)
+youlita,يوليتا,draft,,2,manual,,medium: engines: no engine proposes this (input tools يليت / يلت / يليتا; translate youlita)
+youssfieh,يوسفية,draft,,2,manual,,medium: engines: no engine proposes this (input tools يوصفه / يصفه / يسفه; translate اليوسفية)
+zahra,زهرة,draft,,2,manual,,high
+zalfa,زلفا,draft,,2,manual,,medium: engines: no engine proposes this (input tools زلفى / زلفة / زلف; translate زلفة)
+zannouta,زنوطة,draft,,2,manual,,low: old female name; reading uncertain
+zarifa,ظريفة,draft,,2,manual,,high
+zarrouf,زروف,draft,,2,manual,,low: female name; reading uncertain; engines: both engines prefer ظروف
+zeiter,زعيتر,draft,,2,manual,,high
+zgheib,زغيب,draft,,2,manual,,high
+ziad,زياد,draft,,2,manual,,high
+1958-beirout,,skip,,1,manual,,skip: year and place from a note
+1960-beirut,,skip,,1,manual,,skip: year and place from a note
+1987-rachiine,,skip,,1,manual,,skip: year and place from a note
+1ibrahim,,skip,,1,manual,,skip: typing slip with a digit; fix the cell
+aakleh,عاقلة,draft,,1,manual,,low: female name; reading uncertain; engines: both engines prefer أكلة
+aaleh,عالية,draft,,1,manual,,low: female name; reading uncertain
+abdelmassih,عبد المسيح,draft,,1,manual,,high
+abdine,عابدين,draft,,1,manual,,medium: family name
+abdo,عبدو,draft,,1,manual,,high
+abdullah,عبدالله,draft,,1,manual,,high
+abou,ابو,draft,,1,manual,,high
+abouad,ابو عاد,draft,,1,manual,,low: unclear word; engines: no engine proposes this (input tools عبود / عبد / أبعاد; translate abouad)
+adba,عدبا,draft,,1,manual,,low: female name; reading uncertain; engines: no engine proposes this (input tools أدبا / أدب / أدبى; translate adba)
+adla,عادلة,draft,,1,manual,,low: female name; engines: no engine proposes this (input tools أدلى / أدلة / عدلى; translate أدلا)
+adma,ادما,draft,,1,manual,,medium: female name
+adrian,ادريان,draft,,1,manual,,high
+afaf,عفاف,draft,,1,manual,,high
+afifa,عفيفة,draft,,1,manual,,high
+aflak,عفلق,draft,,1,manual,,low: family name; reading uncertain
+after,,skip,,1,manual,,skip: English word from a note
+agness,اغنس,draft,,1,manual,,medium: engines: no engine proposes this (input tools جنس / اجنس / جنز; translate agness)
+agnesse,اغنس,draft,,1,manual,,medium: engines: no engine proposes this (input tools جنس / اجنس / جنسي; translate agnesse)
+ahmad,احمد,draft,,1,manual,,high
+akiki,عقيقي,draft,,1,manual,,medium: engines: no engine proposes this (input tools عقيق / كيكي / كيك; translate أكيكي)
+akleh,عاقلة,draft,,1,manual,,low: same as Aakleh; reading uncertain
+alahad,الاحد,draft,,1,manual,,high
+alalaam,العلم,draft,,1,manual,,medium: engines: no engine proposes this (input tools الألام / الآلام / العلام; translate العالم)
+alalm,العلم,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools الألم; translate علم)
+alawit,العويط,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools ألوية / الأوعية / علوية; translate alawit)
+alexandre,الكسندر,draft,,1,manual,,high
+alfred,الفريد,draft,,1,manual,,high
+alghossein,الغصين,draft,,1,manual,,medium: family name
+alhoussayni,الحسيني,draft,,1,manual,,high
+alhouwayek,الحويك,draft,,1,manual,,high
+alindary,العنداري,draft,,1,manual,,low: same family as Indary; reading uncertain; engines: no engine proposes this (input tools الإنذار / النظري / الاندر; translate alindary)
+alkhoja,الخوجة,draft,,1,manual,,high
+almir,الامير,draft,,1,manual,,low: family name Al-Amir; engines: both engines prefer ألمير
+alrazzi,الرزي,draft,,1,manual,,low: family name; reading uncertain
+alrouss,الروس,draft,,1,manual,,low: family name; reading uncertain
+alshakouh,الشاكوش,draft,,1,manual,,low: probably a slip for Alshakoush; engines: no engine proposes this (input tools الشكوه / الشقه / الشاقه; translate الشاكوه)
+alshakoush,الشاكوش,draft,,1,manual,,medium: family name
+alsid,السيد,draft,,1,manual,,medium: family name
+alzir,الزير,draft,,1,manual,,medium: family name
+alzoghby,الزغبي,draft,,1,manual,,high
+amanda,اماندا,draft,,1,manual,,high
+amin,امين,draft,,1,manual,,high
+amine,امين,draft,,1,manual,,high
+an,آن,draft,,1,manual,,"medium: part of ""Mary_An"""
+anasio,اناسيو,draft,,1,manual,,low: male name; reading uncertain
+anastesious,انسطاسيوس,draft,,1,manual,,medium: engines: no engine proposes this (input tools نستسص / نستسس / نستسث; translate مخدر)
+anderson,اندرسون,draft,,1,manual,,high
+andria,اندريا,draft,,1,manual,,high
+anette,انيت,draft,,1,manual,,high
+angel,انجل,draft,,1,manual,,high
+angelina,انجلينا,draft,,1,manual,,high
+angelle,انجيل,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools أنجل; translate angelle)
+angy,انجي,draft,,1,manual,,high
+anna,آنا,draft,,1,manual,,high
+antoin,انطوان,draft,,1,manual,,high
+antonios,انطونيوس,draft,,1,manual,,high
+antouine,انطوان,draft,,1,manual,,high
+appointed,,skip,,1,manual,,skip: English word from a note
+argentina,,skip,,1,manual,,skip: place name inside a note
+armez,ارمز,draft,,1,manual,,low: modern surname; reading uncertain; engines: engines split and neither top choice matches (input tools رمز; translate أرميز)
+army,,skip,,1,manual,,skip: English word from a note
+arrive,,skip,,1,manual,,skip: English word from a note
+assigned,,skip,,1,manual,,skip: English word from a note
+assy,آسي,draft,,1,manual,,low: female name; reading uncertain
+asteer,استير,draft,,1,manual,,high
+aster,استير,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools أسطر; translate أستر)
+atieh,عطية,draft,,1,manual,,high
+atik,عتيق,draft,,1,manual,,medium: family name
+august,,skip,,1,manual,,skip: English word from a note
+auror,اورور,draft,,1,manual,,medium: engines: no engine proposes this (input tools عرعر / ورور / عرعور; translate شفق)
+aurore,اورور,draft,,1,manual,,medium: engines: no engine proposes this (input tools عرعر / ورور / عرعور; translate الشفق)
+ayoub,ايوب,draft,,1,manual,,high
+azra,عذرا,draft,,1,manual,,medium: same name as Adra
+b1850,,skip,,1,manual,,skip: birth year from a note
+b1868,,skip,,1,manual,,skip: birth year from a note
+b1880,,skip,,1,manual,,skip: birth year from a note
+b1882,,skip,,1,manual,,skip: birth year from a note
+ba'ino,بعينو,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools بإنه / بأنه / بائن; translate باينو)
+bader,بدر,draft,,1,manual,,high
+badwani,بدواني,draft,,1,manual,,medium: engines: no engine proposes this (input tools بدون / بدوني / بعدواني; translate بادواني)
+badwany,بدواني,draft,,1,manual,,medium: engines: no engine proposes this (input tools بدوني / بعدواني / بدون; translate badwany)
+badwieh,بدوية,draft,,1,manual,,high
+bahij,بهيج,draft,,1,manual,,high
+barhoum,برهوم,draft,,1,manual,,high
+barsita,برسيتا,draft,,1,manual,,low: female name; reading uncertain; engines: no engine proposes this (input tools برست / برزت / بارزت; translate بارسيتا)
+barsitta,برسيتا,draft,,1,manual,,low: female name; reading uncertain; engines: no engine proposes this (input tools برست / برزت / بارزت; translate بارسيتا)
+bary,باري,draft,,1,manual,,low: surname; reading uncertain
+bassilious,باسيليوس,draft,,1,manual,,high
+baz,باز,draft,,1,manual,,high
+baza,بازا,draft,,1,manual,,low: female name; reading uncertain
+bcharreh,,skip,,1,manual,,skip: place name inside a note
+beatrice,بياتريس,draft,,1,manual,,high
+because,,skip,,1,manual,,skip: English word from a note
+bedwen,بدوان,draft,,1,manual,,low: male name; reading uncertain; engines: no engine proposes this (input tools بدون / بدو / بيضون; translate com.bedwen)
+before,,skip,,1,manual,,skip: English word from a note
+bella,بيلا,draft,,1,manual,,"low: inside a note (""1952 -Bella"")"
+beninda,بنيندا,draft,,1,manual,,low: female name; reading uncertain
+benoite,بنوات,draft,,1,manual,,low: French Benoite; engines: no engine proposes this (input tools بنيت / بنت / بنيتي; translate البنوايت)
+berbary,بربري,draft,,1,manual,,high
+berna,برنا,draft,,1,manual,,high
+bernsdette,برناديت,draft,,1,manual,,medium: engines: no engine proposes this (input tools برنسدت / برنسدط / برنسضت; translate bernsdette)
+bert,برت,draft,,1,manual,,low: female name; reading uncertain; engines: engines split and neither top choice matches (input tools برة; translate بيرت)
+big,,skip,,1,manual,,skip: English word from a note
+bitar,بيطار,draft,,1,manual,,high
+bleu,بلو,draft,,1,manual,,"low: part of ""Molly_Bleu"""
+bouanny,بوعني,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools بني / بوني / باني; translate بواني)
+bouchra,بشرى,draft,,1,manual,,high
+bouhaydar,بو حيدر,draft,,1,manual,,high
+bouraad,بو رعد,draft,,1,manual,,medium: engines: no engine proposes this (input tools براد / بورد / برد; translate بوراد)
+bourizk,بو رزق,draft,,1,manual,,high
+boutayea,بو طايع,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools بتايا / بوتي / بتيي; translate بوتاية)
+boutercia,بطرسية,draft,,1,manual,,low: female form of Boutros; engines: no engine proposes this (input tools بتركيا / بوتركي / بتركي; translate boutercia)
+bouterssiya,بطرسية,draft,,1,manual,,low: female form of Boutros; engines: no engine proposes this (input tools بترسيا / بترسيى / بترسية; translate boterssiya)
+boutoubia,بو طوبيا,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools بتوبة / بتعبئة / بطبعة; translate boutubia)
+boutrcia,بطرسية,draft,,1,manual,,low: female form of Boutros; engines: no engine proposes this (input tools بتركيا / بوتركي / بتركي; translate boutrcia)
+boy,,skip,,1,manual,,skip: English word from a note
+brigitta,بريجيتا,draft,,1,manual,,high
+by,,skip,,1,manual,,skip: English word from a note
+called,,skip,,1,manual,,skip: English word from a note
+carel,كاريل,draft,,1,manual,,low: female name; reading uncertain
+carl,كارل,draft,,1,manual,,high
+cary,كاري,draft,,1,manual,,high
+caterine,كاترين,draft,,1,manual,,high
+catherine,كاترين,draft,,1,manual,,medium: engines: both engines prefer كاثرين
+cecilia,سيسيليا,draft,,1,manual,,high
+celine,سيلين,draft,,1,manual,,high
+census,,skip,,1,manual,,skip: English word from a note
+cesar,سيزار,draft,,1,manual,,high
+chaachouaa,شعشوعة,draft,,1,manual,,low: old female name; engines: no engine proposes this (input tools شاشة / شاشا / شاشو; translate chaachouaa)
+chaanine,شعنين,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools كانن / شنين / كانني; translate تشانين)
+chafica,شفيقة,draft,,1,manual,,medium: engines: no engine proposes this (input tools شفيك / شافك / كافكا; translate تشافيكا)
+chahda,شهدا,draft,,1,manual,,low: female name; reading uncertain
+chakkour,شكور,draft,,1,manual,,high
+chames,شمس,draft,,1,manual,,high
+chamoon,شمعون,draft,,1,manual,,high
+chantale,شانتال,draft,,1,manual,,high
+char,,skip,,1,manual,,"skip: part of a note (""Bou char"")"
+charly,شارلي,draft,,1,manual,,high
+chawareb,شوارب,draft,,1,manual,,high
+chawbah,شوبح,draft,,1,manual,,low: male name; reading uncertain; engines: no engine proposes this (input tools شعوبه / كوبه / كوبيه; translate chawbah)
+chehaden,شحادة,draft,,1,manual,,low: probably a slip for Chehadeh; engines: no engine proposes this (input tools شهد / شهاد / شحاد; translate شحادين)
+chehadieh,شحادية,draft,,1,manual,,medium: female name
+cheiban,شيبان,draft,,1,manual,,high
+chemoneh,شموني,draft,,1,manual,,"low: female name, four spellings; reading uncertain; engines: no engine proposes this (input tools كمونه / كمنه / كمنح; translate chemoneh)"
+chemoney,شموني,draft,,1,manual,,"low: female name, four spellings; reading uncertain; engines: no engine proposes this (input tools شيمون / شمعون / شمن; translate chemoney)"
+chemouney,شموني,draft,,1,manual,,"low: female name, four spellings; reading uncertain; engines: no engine proposes this (input tools شمعون / شيمون / كمون; translate chemuney)"
+chemouny,شموني,draft,,1,manual,,"low: female name, four spellings; reading uncertain; engines: no engine proposes this (input tools شمعون / شيمون / كمون; translate chemuny)"
+cherine,شيرين,draft,,1,manual,,high
+chihda,شهدا,draft,,1,manual,,low: alternate of Farid; reading uncertain
+chirine,شيرين,draft,,1,manual,,high
+chloeh,كلوي,draft,,1,manual,,medium: engines: no engine proposes this (input tools سهله / شله / كله; translate chloeh)
+chnaniiri,شنانيري,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools كنانير / كنانيرى / شنانر; translate chnaniiri)
+chned,شند,draft,,1,manual,,"low: unclear name (""Chned_shon""); engines: engines split and neither top choice matches (input tools كند; translate chned)"
+choyfaty,شويفاتي,draft,,1,manual,,medium: engines: no engine proposes this (input tools كويفاتي / شيفت / كيفت; translate com.choyfaty)
+chris,كريس,draft,,1,manual,,high
+christelle,كريستيل,draft,,1,manual,,high
+christophe,كريستوف,draft,,1,manual,,high
+christopher,كريستوفر,draft,,1,manual,,high
+chwayfati,شويفاتي,draft,,1,manual,,high
+clara,كلارا,draft,,1,manual,,high
+claudette,كلوديت,draft,,1,manual,,high
+claudine,كلودين,draft,,1,manual,,high
+clinton,كلينتون,draft,,1,manual,,high
+collete,كوليت,draft,,1,manual,,high
+conar,كونار,draft,,1,manual,,low: modern name; reading uncertain
+consisted,,skip,,1,manual,,skip: English word from a note
+corwatia,,skip,,1,manual,,skip: place name (Croatia)
+cousins,,skip,,1,manual,,skip: English word from a note
+cousn,,skip,,1,manual,,skip: English word from a note
+crystelle,كريستيل,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools كريستل; translate بلورية)
+cyntia,سينتيا,draft,,1,manual,,high
+d:after,,skip,,1,manual,,skip: note fragment
+daaboul,دعبول,draft,,1,manual,,high
+dahdah,دحداح,draft,,1,manual,,high
+daher,ضاهر,draft,,1,manual,,high
+daibes,ضعيبس,draft,,1,manual,,low: family name; could be ديبس; engines: no engine proposes this (input tools ديبس / دعيبس / دعبس; translate دعيبس)
+dakkach,دكاش,draft,,1,manual,,high
+dalileh,دليلة,draft,,1,manual,,high
+damien,داميان,draft,,1,manual,,high
+danianayoussef,,skip,,1,manual,,skip: two names typed without a space; fix the cell
+daniz,دانيز,draft,,1,manual,,low: female name; reading uncertain
+dans,دانس,draft,,1,manual,,low: unclear single-word name
+daou,ضو,draft,,1,manual,,low: family name; engines: engines split and neither top choice matches (input tools دو; translate داو)
+daughter,,skip,,1,manual,,skip: English word from a note
+davis,ديفيس,draft,,1,manual,,high
+dawoud,داود,draft,,1,manual,,high
+daybes,ضعيبس,draft,,1,manual,,low: same family as Daibes; reading uncertain; engines: no engine proposes this (input tools ديبس / دعيبس / ديبص; translate daybes)
+dayrouna,,skip,,1,manual,,skip: place name inside a note
+debby,ديبي,draft,,1,manual,,high
+degaule,ديغول,draft,,1,manual,,low: male name; reading uncertain
+del,ديل,draft,,1,manual,,"low: part of ""Maria Del Scolo Salinas"""
+delger,دلجر,draft,,1,manual,,"low: probably a slip for Dagher (written ""Delger/Dagher"")"
+demian,دميان,draft,,1,manual,,medium: short form of Demianos
+denise,دنيز,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools دنيس; translate دينيس)
+descendants,,skip,,1,manual,,skip: English word from a note
+descendents,,skip,,1,manual,,skip: English word from a note
+diad,دياد,draft,,1,manual,,low: male name; reading uncertain
+diane,ديان,draft,,1,manual,,high
+diego,دييغو,draft,,1,manual,,high
+dirl,ديرل,draft,,1,manual,,low: male name; reading uncertain
+divorsed,,skip,,1,manual,,skip: English word from a note
+dolly,دولي,draft,,1,manual,,high
+don,دون,draft,,1,manual,,low: unclear name
+dona,دونا,draft,,1,manual,,high
+dorania,دورانيا,draft,,1,manual,,low: female name; reading uncertain; engines: no engine proposes this (input tools دورانية / دورنا / دورني; translate dorania)
+doresieh,دورسية,draft,,1,manual,,low: female name; reading uncertain; engines: engines split and neither top choice matches (input tools درسه; translate دوريسيه)
+dorine,دورين,draft,,1,manual,,high
+doris,دوريس,draft,,1,manual,,high
+dory,دوري,draft,,1,manual,,high
+dowayhi,الدويهي,draft,,1,manual,,low: written with ال as usual for this family; engines: no engine proposes this (input tools ضويحي / دويه / ذويه; translate dowayhi)
+dr,,skip,,1,manual,,skip: abbreviation; would read oddly after the name in Arabic
+e,,skip,,1,manual,,skip: note fragment
+edgar,ادغار,draft,,1,manual,,high
+edward,ادوار,draft,,1,manual,,medium: engines: both engines prefer إدوارد
+el,,skip,,1,manual,,"skip: only used inside the phrase ""el heni"", which has its own entry"
+elena,الينا,draft,,1,manual,,high
+elham,الهام,draft,,1,manual,,high
+elhajj,الحاج,draft,,1,manual,,high
+elhelou,الحلو,draft,,1,manual,,high
+elia,ايليا,draft,,1,manual,,high
+eliana,اليانا,draft,,1,manual,,high
+elisabat,اليزابيت,draft,,1,manual,,medium: engines: no engine proposes this (input tools الإصابات / الإصابة / العصابات; translate إليسابات)
+elissa,اليسا,draft,,1,manual,,high
+elisson,اليسون,draft,,1,manual,,low: modern name; reading uncertain
+elizabeth,اليزابيت,draft,,1,manual,,medium: engines: both engines prefer إليزابيث
+elma,الما,draft,,1,manual,,high
+elvir,الفير,draft,,1,manual,,high
+ema,ايما,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools إما; translate ema)
+emigrated,,skip,,1,manual,,skip: English word from a note
+emma,ايما,draft,,1,manual,,high
+eric,اريك,draft,,1,manual,,high
+esperance,اسبيرانس,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools اسبرانك; translate الترجي)
+essy,ايسي,draft,,1,manual,,low: female name; reading uncertain; engines: no engine proposes this (input tools إسي / عسي / عصي; translate essy)
+estefan,اسطفان,draft,,1,manual,,high
+fadi,فادي,draft,,1,manual,,high
+fahd,فهد,draft,,1,manual,,high
+fahmeh,فهمة,draft,,1,manual,,medium: female name
+fajloun,فجلون,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools فجلن / فاجلن / فعجلن; translate fajloun)
+fares,فارس,draft,,1,manual,,high
+farouk,فاروق,draft,,1,manual,,high
+fawz,فوز,draft,,1,manual,,high
+fawzi,فوزي,draft,,1,manual,,high
+faya,فايا,draft,,1,manual,,high
+fayad,فياض,draft,,1,manual,,high
+fayez,فايز,draft,,1,manual,,high
+fayzeh,فايزة,draft,,1,manual,,high
+ferial,فريال,draft,,1,manual,,high
+flaumina,فلومينا,draft,,1,manual,,medium: Philomena
+folamina,فلومينا,draft,,1,manual,,low: Philomena; engines: no engine proposes this (input tools فلمين / فعلمنا / فلاميني; translate folamina)
+for,,skip,,1,manual,,skip: English word from a note
+foula,فولا,draft,,1,manual,,low: female name; reading uncertain
+fouleh,فولا,draft,,1,manual,,low: same as Foula; reading uncertain; engines: no engine proposes this (input tools فله / فوله / فعله; translate فولة)
+frangieh,فرنجية,draft,,1,manual,,high
+frank,فرانك,draft,,1,manual,,high
+frederik,فريدريك,draft,,1,manual,,high
+froscina,فروسينا,draft,,1,manual,,low: Euphrosyne; reading uncertain; engines: no engine proposes this (input tools فرسكنا / فرسكنى / فرسكنة; translate com.froscina)
+geagea,جعجع,draft,,1,manual,,high
+gebrayel,جبرايل,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools جبريل; translate جبرائيل)
+gedoun,جدعون,draft,,1,manual,,low: male name (Gideon); engines: engines split and neither top choice matches (input tools غضون; translate جدون)
+geitany,جعيتاني,draft,,1,manual,,low: family name; engines: no engine proposes this (input tools جيتني / جتني / جئتني; translate فرحة)
+gemma,جيما,draft,,1,manual,,high
+genadech,جناديش,draft,,1,manual,,low: unclear name; engines: no engine proposes this (input tools جندك / جندش / جنديش; translate com.genadech)
+georgeo,جورجيو,draft,,1,manual,,low: male name; reading uncertain
+georges,جورج,draft,,1,manual,,high
+geovany,جيوفاني,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools جفاني; translate com.جيوفاني)
+geraldine,جيرالدين,draft,,1,manual,,high
+gergi,جرجي,draft,,1,manual,,medium: Lebanese pet form of Gerges
+germaine,جرمين,draft,,1,manual,,medium: engines: both engines prefer جيرمين
+germanos,جرمانوس,draft,,1,manual,,high
+germen,جرمين,draft,,1,manual,,low: male name; reading uncertain; engines: no engine proposes this (input tools جيرمن / جرم / جيرمين; translate الألمانية)
+ggerges,جرجس,draft,,1,manual,,medium: typing slip for Gerges
+ghada,غادة,draft,,1,manual,,high
+ghalioun,غليون,draft,,1,manual,,"medium: nickname ""Bou Ghalioun"" (pipe man)"
+ghamroun,غمرون,draft,,1,manual,,low: male name; reading uncertain
+ghandy,غاندي,draft,,1,manual,,high
+ghassan,غسان,draft,,1,manual,,high
+ghawi,غاوي,draft,,1,manual,,high
+ghiwa,غيوى,draft,,1,manual,,low: female name; reading uncertain; engines: no engine proposes this (input tools غوى / غوا / غو; translate غيوة)
+ghorita,غوريتا,draft,,1,manual,,low: female name; reading uncertain
+ghoritta,غوريتا,draft,,1,manual,,low: female name; reading uncertain
+ghoro,غورو,draft,,1,manual,,low: male name; reading uncertain
+gihane,جيهان,draft,,1,manual,,high
+girl,,skip,,1,manual,,skip: English word from a note
+giselle,جيزيل,draft,,1,manual,,high
+gladis,غلاديس,draft,,1,manual,,high
+graziella,غرازييلا,draft,,1,manual,,medium: engines: no engine proposes this (input tools جرزيلا / جرزيلى / جرزيلة; translate جرازيلا)
+gregory,غريغوري,draft,,1,manual,,high
+greidiny,غريديني,draft,,1,manual,,low: family name; engines: no engine proposes this (input tools غرضين / غرديني / غردين; translate جريديني)
+grges,جرجس,draft,,1,manual,,high
+group,,skip,,1,manual,,skip: English word from a note
+habkouk,حبقوق,draft,,1,manual,,medium: male name (Habakkuk)
+hafiza,حفيظة,draft,,1,manual,,high
+hajeh,حاجة,draft,,1,manual,,low: female name; reading uncertain
+halima,حليمة,draft,,1,manual,,high
+hamida,حميدة,draft,,1,manual,,high
+hamlieh,حملية,draft,,1,manual,,low: female name; reading uncertain
+hana,حنّة,draft,,1,manual,,"low: one woman of an old generation, so probably Hanneh; modern Hana would be هنا; engines: both engines prefer هناء"
+hanane,حنان,draft,,1,manual,,high
+hanania,حنانيا,draft,,1,manual,,high
+haneh,حنّة,draft,,1,manual,,high
+haney,هاني,draft,,1,manual,,low: recorded as a woman; could be حنّة
+hanneh1841,,skip,,1,manual,,skip: name and year typed together; fix the cell
+hany,هاني,draft,,1,manual,,high
+harb,حرب,draft,,1,manual,,high
+haroun,هارون,draft,,1,manual,,high
+harrak,حراك,draft,,1,manual,,low: family name; reading uncertain
+hashem,هاشم,draft,,1,manual,,high
+hassan,حسن,draft,,1,manual,,high
+he,,skip,,1,manual,,skip: English word from a note
+heleneh,هيلانة,draft,,1,manual,,medium: engines: no engine proposes this (input tools هلنه / هلنح / هيلينه; translate هيلينه)
+heni,هاني,draft,,1,manual,,"low: part of ""Patricia El Heni""; engines: no engine proposes this (input tools هني / حني / هيني; translate هيني)"
+henriette,هنرييت,draft,,1,manual,,high
+henry,هنري,draft,,1,manual,,high
+hiddiyeh,هدية,draft,,1,manual,,high
+hilaneh,هيلانة,draft,,1,manual,,high
+hiyam,هيام,draft,,1,manual,,high
+hlousakova,هلوساكوفا,draft,,1,manual,,low: foreign surname
+hnneh,حنّة,draft,,1,manual,,high
+hoelt,هولت,draft,,1,manual,,low: foreign surname
+hosn,حسن,draft,,1,manual,,medium: female name (husn)
+hosney,حسني,draft,,1,manual,,medium: female name
+hossneh,حسنة,draft,,1,manual,,high
+housn,حسن,draft,,1,manual,,medium: female name (husn)
+housny,حسني,draft,,1,manual,,medium: female name
+housseiny,الحسيني,draft,,1,manual,,low: same family as Alhoussayni; engines: both engines prefer حسيني
+houwach,حواش,draft,,1,manual,,medium: male name
+hsnna,حسنا,draft,,1,manual,,low: unclear spelling; engines: engines split and neither top choice matches (input tools حسنى; translate hsnna)
+i,,skip,,1,manual,,skip: note fragment
+ignatious,اغناطيوس,draft,,1,manual,,high
+indrawos,اندراوس,draft,,1,manual,,high
+ingrid,انغريد,draft,,1,manual,,high
+is,,skip,,1,manual,,skip: English word from a note
+isabella,ايزابيلا,draft,,1,manual,,high
+iskandara,اسكندرة,draft,,1,manual,,low: female name; engines: no engine proposes this (input tools إسكندر / اسكندر / إسكندري; translate اسكندرية)
+issam,عصام,draft,,1,manual,,high
+ivette,ايفيت,draft,,1,manual,,high
+jack,جاك,draft,,1,manual,,high
+jade,جايد,draft,,1,manual,,low: modern female name; engines: no engine proposes this (input tools جد / جاد / جدي; translate يشم)
+jaklin,جاكلين,draft,,1,manual,,high
+jalileh,جليلة,draft,,1,manual,,high
+jamal,جمال,draft,,1,manual,,high
+jamic,جاميك,draft,,1,manual,,low: unclear name
+jana,جنى,draft,,1,manual,,medium: engines: both engines prefer جانا
+janelle,جانيل,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools جانل; translate janelle)
+janine,جانين,draft,,1,manual,,high
+jaouhara,جوهرة,draft,,1,manual,,high
+jaques,جاك,draft,,1,manual,,high
+jayston,جايستون,draft,,1,manual,,low: modern name; reading uncertain
+jean-christophe,جان كريستوف,draft,,1,manual,,high
+jeandark,جاندارك,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools جندرك; translate com.jeandark)
+jennifer,جنيفر,draft,,1,manual,,high
+jeremy,جيريمي,draft,,1,manual,,high
+jessika,جيسيكا,draft,,1,manual,,high
+jihad,جهاد,draft,,1,manual,,high
+jim,جيم,draft,,1,manual,,high
+jino,جينو,draft,,1,manual,,low: male name; reading uncertain
+joan,جوان,draft,,1,manual,,high
+joane,جوان,draft,,1,manual,,high
+jocelyne,جوسلين,draft,,1,manual,,high
+johny,جوني,draft,,1,manual,,high
+jonathan,جوناثان,draft,,1,manual,,high
+jose,جوزيه,draft,,1,manual,,medium: engines: no engine proposes this (input tools جوس / جس / جوز; translate خوسيه)
+josé,جوزيه,draft,,1,manual,,medium: engines: no engine proposes this (input tools جوسé / جس / جوز; translate خوسيه)
+joseph.jabbour,جوزيف جبور,draft,,1,manual,,medium: two names joined by a dot in the cell
+josette,جوزيت,draft,,1,manual,,high
+joshua,جوشوا,draft,,1,manual,,high
+jouane,جوان,draft,,1,manual,,low: male name; reading uncertain
+joukhadar,جوخدار,draft,,1,manual,,high
+joyce,جويس,draft,,1,manual,,high
+jreidy,جريدي,draft,,1,manual,,medium: family name
+jude,جود,draft,,1,manual,,high
+judy,جودي,draft,,1,manual,,high
+julian,جوليان,draft,,1,manual,,high
+julie,جولي,draft,,1,manual,,high
+julien,جوليان,draft,,1,manual,,high
+juliette,جولييت,draft,,1,manual,,high
+julya,جوليا,draft,,1,manual,,high
+justen,جاستن,draft,,1,manual,,medium: engines: both engines prefer جوستين
+kafa,كفى,draft,,1,manual,,high
+kafarsaroun,,skip,,1,manual,,skip: place name inside a note
+kahwajee,قهوجي,draft,,1,manual,,high
+kalimeh,كليمة,draft,,1,manual,,low: female form of Kalim; engines: both engines prefer كلمة
+kamil,كميل,draft,,1,manual,,high
+kanaan,كنعان,draft,,1,manual,,high
+karam1984,,skip,,1,manual,,skip: name and year typed together; fix the cell
+karan,كرم,draft,,1,manual,,low: probably a slip for Karam; engines: no engine proposes this (input tools قران / قرن / قارن; translate كاران)
+karen,كارين,draft,,1,manual,,high
+karim,كريم,draft,,1,manual,,high
+karkar,قرقر,draft,,1,manual,,low: family name; reading uncertain; engines: engines split and neither top choice matches (input tools كركر; translate كركار)
+karl,كارل,draft,,1,manual,,high
+karlos,كارلوس,draft,,1,manual,,high
+karrouch,كروش,draft,,1,manual,,low: female name; reading uncertain; engines: engines split and neither top choice matches (input tools قروش; translate كاروش)
+kassab,قصاب,draft,,1,manual,,high
+kasseme,قاسمة,draft,,1,manual,,low: male name; reading uncertain; engines: no engine proposes this (input tools قاسم / قسم / قاسمي; translate قاسمي)
+kassemy,قاسمي,draft,,1,manual,,low: female name; reading uncertain
+kassis,قسيس,draft,,1,manual,,medium: family name
+katar,قطر,draft,,1,manual,,low: female name; reading uncertain
+kate,كايت,draft,,1,manual,,medium: engines: no engine proposes this (input tools كات / قط / كت; translate كيت)
+katerine,كاترين,draft,,1,manual,,high
+katia,كاتيا,draft,,1,manual,,high
+kattour,قطور,draft,,1,manual,,low: female name; reading uncertain
+katy,كاتي,draft,,1,manual,,high
+kawkab,كوكب,draft,,1,manual,,high
+kefraya,,skip,,1,manual,,skip: place name inside a note
+keven,كيفن,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools كفن; translate keven)
+kevin,كيفن,draft,,1,manual,,high
+khaled,خالد,draft,,1,manual,,high
+khalifa,خليفة,draft,,1,manual,,high
+khalifen,خليفة,draft,,1,manual,,low: probably a slip for Khalifeh; engines: no engine proposes this (input tools خليف / خلف / خالف; translate khalifen)
+khwan,خوان,draft,,1,manual,,medium: Spanish Juan
+khwanita,خوانيتا,draft,,1,manual,,high
+khzayeh,خزاية,draft,,1,manual,,low: female name; reading uncertain
+kids,,skip,,1,manual,,skip: English word from a note
+known,,skip,,1,manual,,skip: English word from a note
+kodsiya,قدسية,draft,,1,manual,,high
+koryakos,قرياقوس,draft,,1,manual,,high
+koubba,,skip,,1,manual,,skip: place name inside a note
+kran,كران,draft,,1,manual,,low: male name; reading uncertain
+kristjian,كريستيان,draft,,1,manual,,high
+ksas,قصاص,draft,,1,manual,,low: family name; reading uncertain; engines: engines split and neither top choice matches (input tools قصص; translate ksas)
+kwanitta,خوانيتا,draft,,1,manual,,medium: engines: no engine proposes this (input tools كونتا / كونت / كونته; translate kwanita)
+laba,لابا,draft,,1,manual,,low: male name; reading uncertain
+labiba,لبيبة,draft,,1,manual,,high
+lakhr,لخر,draft,,1,manual,,low: unclear surname
+lamia,لميا,draft,,1,manual,,high
+lamita,لاميتا,draft,,1,manual,,low: female name; reading uncertain
+lara,لارا,draft,,1,manual,,high
+laupar,لوبار,draft,,1,manual,,low: foreign surname; engines: no engine proposes this (input tools لبر / لاعبر / لعبر; translate لابار)
+laura,لورا,draft,,1,manual,,high
+lauraine,لورين,draft,,1,manual,,high
+laurice,لوريس,draft,,1,manual,,high
+laurna,لورنا,draft,,1,manual,,high
+layel,ليال,draft,,1,manual,,low: female name; engines: both engines prefer ليل
+layla,ليلى,draft,,1,manual,,high
+lebanon,,skip,,1,manual,,skip: place name inside a note
+lebbos,لبوس,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools لبس; translate com.lebbos)
+leo,ليو,draft,,1,manual,,high
+leoni,ليوني,draft,,1,manual,,high
+liaane,ليان,draft,,1,manual,,medium: female name
+licha,ليشع,draft,,1,manual,,medium: engines: no engine proposes this (input tools ليش / ليكى / ليك; translate ليتشا)
+lili,ليلي,draft,,1,manual,,high
+linda,ليندا,draft,,1,manual,,high
+lodvit,لودفيت,draft,,1,manual,,low: foreign name; engines: no engine proposes this (input tools لدفعة / لدفعه / لودفية; translate lodvit)
+lore,لور,draft,,1,manual,,high
+loubnan,لبنان,draft,,1,manual,,high
+loucia,لوسيا,draft,,1,manual,,high
+louis,لويس,draft,,1,manual,,high
+luke,لوك,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools لك; translate لوقا)
+lulu,لولو,draft,,1,manual,,high
+lwiza,لويزا,draft,,1,manual,,high
+lyza,ليزا,draft,,1,manual,,high
+mabelle,مابيل,draft,,1,manual,,high
+madelina,مادلينا,draft,,1,manual,,high
+maeta,مايتا,draft,,1,manual,,low: female name; reading uncertain
+maha,مها,draft,,1,manual,,high
+mahab,مهاب,draft,,1,manual,,low: female name; reading uncertain; engines: engines split and neither top choice matches (input tools محب; translate mahab)
+majdalina,مجدلينا,draft,,1,manual,,medium: Magdalena
+malek,مالك,draft,,1,manual,,high
+malouch,ملوش,draft,,1,manual,,low: alternate name; reading uncertain
+malvina,مالفينا,draft,,1,manual,,high
+manal,منال,draft,,1,manual,,high
+mannouch,منوش,draft,,1,manual,,medium: pet name
+manuel,مانويل,draft,,1,manual,,high
+many,,skip,,1,manual,,skip: English word from a note
+maouneh,معونة,draft,,1,manual,,medium: female name
+marcha,مارشا,draft,,1,manual,,high
+marguerite,مرغريت,draft,,1,manual,,medium: engines: no engine proposes this (input tools مارجريت / مارغريت / مارجريتى; translate مارغريت)
+margueritte,مرغريت,draft,,1,manual,,medium: engines: no engine proposes this (input tools مارجريت / مارغريت / مارجريتى; translate مارغريت)
+marian,ماريان,draft,,1,manual,,high
+marianne,ماريان,draft,,1,manual,,high
+maribelle,ماريبيل,draft,,1,manual,,high
+mariella,ماريلا,draft,,1,manual,,medium: engines: no engine proposes this (input tools مريلة / ميريلا / مارلي; translate مارييلا)
+marielle,ماريال,draft,,1,manual,,medium: engines: no engine proposes this (input tools مارلي / ميريل / ميرل; translate مارييل)
+marline,مارلين,draft,,1,manual,,high
+maskineh,مسكينة,draft,,1,manual,,low: nickname-like female name; reading uncertain
+maskinieh,مسكينة,draft,,1,manual,,low: nickname-like female name; reading uncertain
+masskineh,مسكينة,draft,,1,manual,,low: nickname-like female name; reading uncertain
+massaad,مسعد,draft,,1,manual,,high
+massabny,مسابني,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools مصابني / مزبن / مصابن; translate com.masabny)
+mathew,ماثيو,draft,,1,manual,,high
+matilda,ماتيلدا,draft,,1,manual,,high
+matta,متى,draft,,1,manual,,high
+maurice,موريس,draft,,1,manual,,high
+mayez,مايز,draft,,1,manual,,low: male name; reading uncertain
+mazen,مازن,draft,,1,manual,,high
+mazraat,,skip,,1,manual,,skip: place name inside a note
+medled,مدلج,draft,,1,manual,,low: probably a slip for Medlej; engines: no engine proposes this (input tools مدلد / معدلد / مدلض; translate تدخلت)
+mehebi,محبي,draft,,1,manual,,low: family name; reading uncertain
+melih,مليح,draft,,1,manual,,medium: Turkish name Melih
+mentioning,,skip,,1,manual,,skip: English word from a note
+mersalleh,مرسالة,draft,,1,manual,,low: female name; reading uncertain
+mesarra,مسرة,draft,,1,manual,,low: female name; engines: no engine proposes this (input tools مصرى / مصر / مسارا; translate مسارّا)
+messahiyeh,مسحية,draft,,1,manual,,low: same as Messahieh; reading uncertain; engines: no engine proposes this (input tools مسيحيه / مساحيه / مساهيه; translate المسيحيّة)
+messarrah,مسرة,draft,,1,manual,,medium: female name
+messehieh,مسحية,draft,,1,manual,,low: same as Messahieh; reading uncertain; engines: no engine proposes this (input tools مسيحيه / مسحه / مصحح; translate meseheheh)
+metanious,مطانيوس,draft,,1,manual,,high
+mhibbeh,محبة,draft,,1,manual,,high
+michayel,مخايل,draft,,1,manual,,medium: engines: no engine proposes this (input tools ميشيل / ميكايل / ميكيل; translate مايكل)
+michline,ميشلين,draft,,1,manual,,high
+mickhael,مخايل,draft,,1,manual,,medium: engines: no engine proposes this (input tools مكحل / مكهل / مسخل; translate مايكل)
+miekel,ميكيل,draft,,1,manual,,medium: spelled as pronounced
+mikael,مخايل,draft,,1,manual,,low: same name as Mikhael; engines: no engine proposes this (input tools ميكال / مقال / ميكل; translate ميكائيل)
+mildeh,ميلادة,draft,,1,manual,,low: female form of Milad; engines: no engine proposes this (input tools ملده / ملدح / ملديه; translate ميلده)
+miledeh,ميلادة,draft,,1,manual,,medium: engines: no engine proposes this (input tools ملده / ملدح / ملديه; translate ميلدة)
+minerva,مينرفا,draft,,1,manual,,medium: engines: no engine proposes this (input tools منيرفا / منعرف / منعرفه; translate مينيرفا)
+mirale,ميرال,draft,,1,manual,,low: female name; reading uncertain
+mirkos,ميركوس,draft,,1,manual,,low: male name; reading uncertain
+miryana,مريانا,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools مرينا; translate ميريانا)
+mitry,متري,draft,,1,manual,,high
+mkhayber,مخيبر,draft,,1,manual,,high
+mkhayel,مخايل,draft,,1,manual,,high
+molly,مولي,draft,,1,manual,,high
+mona,منى,draft,,1,manual,,high
+monsour,منصور,draft,,1,manual,,high
+mosestrad,موسى طراد,draft,,1,manual,,low: two names typed without a space; engines: no engine proposes this (input tools مسسترد / مسسترض / مؤسسترد; translate com.mosestrad)
+mother,,skip,,1,manual,,skip: English word from a note
+mouhssen,محسن,draft,,1,manual,,high
+mounzer,منذر,draft,,1,manual,,high
+mourani,موراني,draft,,1,manual,,medium: family name
+mousalli,مصلي,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools موصللي / موصلي / موسلي; translate موصلي)
+moussalem,مسلم,draft,,1,manual,,medium: family name (Moussallem)
+mrina,مارينا,draft,,1,manual,,low: probably a slip for Marina; engines: both engines prefer مرينا
+msarra,مسرة,draft,,1,manual,,medium: female name
+nabiha,نبيهة,draft,,1,manual,,high
+nabila,نبيلة,draft,,1,manual,,high
+nabrich,نبريش,draft,,1,manual,,low: family name; reading uncertain; engines: engines split and neither top choice matches (input tools نبرش; translate nabrich)
+nada,ندى,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools نادى; translate لا شيء)
+nadimeh,نديمة,draft,,1,manual,,high
+naffaa,نفاع,draft,,1,manual,,medium: engines: no engine proposes this (input tools نافا / نفى / نافعة; translate نافع)
+nagham,نغم,draft,,1,manual,,high
+nahideh,ناهدة,draft,,1,manual,,high
+naja,نجا,draft,,1,manual,,medium: male name
+najiba,نجيبة,draft,,1,manual,,high
+najibeh,نجيبة,draft,,1,manual,,high
+najla,نجلا,draft,,1,manual,,high
+najm,نجم,draft,,1,manual,,high
+najwa,نجوى,draft,,1,manual,,high
+nakhel,نخل,draft,,1,manual,,medium: same name as Nakhl
+nakhil,نخل,draft,,1,manual,,medium: same name as Nakhl
+nakhoul,نخول,draft,,1,manual,,high
+name,,skip,,1,manual,,skip: English word from a note
+nancy,نانسي,draft,,1,manual,,high
+nassar,نصار,draft,,1,manual,,high
+natelle,ناتيل,draft,,1,manual,,low: female name; reading uncertain
+nayef,نايف,draft,,1,manual,,high
+nayten,نايتن,draft,,1,manual,,low: modern name; reading uncertain
+naziha,نزيهة,draft,,1,manual,,high
+nazirz,نظيرة,draft,,1,manual,,low: typing slip for Nazira; engines: no engine proposes this (input tools نظيرز / نذيرز / نظيرذ; translate نزيرز)
+nehemallah,نعمة الله,draft,,1,manual,,high
+nehemtalla,نعمة الله,draft,,1,manual,,medium: engines: no engine proposes this (input tools نحمتلا / نحمطلا / نحمتلى; translate nehemtalla)
+nehman,نعمان,draft,,1,manual,,low: male name; could be نهمان; engines: no engine proposes this (input tools نهما / نحما / نحمن; translate نيمان)
+nehmetallah,نعمة الله,draft,,1,manual,,high
+nehmtallah,نعمة الله,draft,,1,manual,,high
+nejmeh,نجمة,draft,,1,manual,,high
+neman,نعمان,draft,,1,manual,,medium: male name
+neome,نعومي,draft,,1,manual,,low: Naomi; engines: no engine proposes this (input tools نوم / نعم / نم; translate نيوم)
+neomi,نعومي,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools نومي; translate neomi)
+nicol,نيكول,draft,,1,manual,,high
+nimr,نمر,draft,,1,manual,,high
+nissima,نسيمة,draft,,1,manual,,high
+nitza,نيتزا,draft,,1,manual,,low: female name; reading uncertain
+nivistannous,,skip,,1,manual,,skip: unclear run of letters; fix the cell
+no,,skip,,1,manual,,skip: English word from a note
+noeh,نوح,draft,,1,manual,,high
+noelle,نويل,draft,,1,manual,,high
+not,,skip,,1,manual,,skip: English word from a note
+noussair,نصير,draft,,1,manual,,high
+nseir,نصير,draft,,1,manual,,high
+nssib,نسيب,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools نصيب; translate nssib)
+nssrallah,نصرالله,draft,,1,manual,,high
+nsw,,skip,,1,manual,,skip: place name inside a note
+nurse,,skip,,1,manual,,skip: English word from a note
+oliver,اوليفر,draft,,1,manual,,high
+oncle,,skip,,1,manual,,skip: English word from a note
+or,,skip,,1,manual,,skip: English word from a note
+oula,علا,draft,,1,manual,,medium: engines: no engine proposes this (input tools أولى / أولا / أعلى; translate أولا)
+oumaya,امية,draft,,1,manual,,medium: female name
+ounslia,اونسلية,draft,,1,manual,,low: same as Ounslieh; reading uncertain; engines: no engine proposes this (input tools ونصلي / أنزل / أنزلي; translate com.unslia)
+p.ibrahim,الخوري ابراهيم,draft,,1,manual,,medium: P is Priest
+pasquale,باسكال,draft,,1,manual,,medium: engines: no engine proposes this (input tools بصقل / بثقل / بعسقل; translate باسكوال)
+patrick,باتريك,draft,,1,manual,,high
+pekedis,بيكيديس,draft,,1,manual,,low: foreign surname; engines: no engine proposes this (input tools بقدس / بقضيص / بقضيس; translate pekedis)
+perla,بيرلا,draft,,1,manual,,high
+piere,بيار,draft,,1,manual,,medium: engines: no engine proposes this (input tools بير / بيير / بيري; translate بيير)
+pilot,,skip,,1,manual,,skip: English word from a note
+pipe,,skip,,1,manual,,skip: English word from a note
+poland,,skip,,1,manual,,skip: place name inside a note
+probably,,skip,,1,manual,,skip: English word from a note
+ptiest,الخوري,draft,,1,manual,,low: typing slip for Priest; engines: no engine proposes this (input tools بتيست / بتيسة / بتست; translate ptiest)
+quel,كيل,draft,,1,manual,,low: foreign surname; reading uncertain; engines: no engine proposes this (input tools قول / قل / قيل; translate كويل)
+r,,skip,,1,manual,,skip: abbreviation from a note
+r6,,skip,,1,manual,,skip: register code from a note
+r87,,skip,,1,manual,,skip: register code from a note
+rabab,رباب,draft,,1,manual,,high
+rabiaa,ربيعة,draft,,1,manual,,high
+rachida,رشيدة,draft,,1,manual,,high
+radwan,رضوان,draft,,1,manual,,high
+raffic,رفيق,draft,,1,manual,,medium: engines: no engine proposes this (input tools رفعك / رفس / رافس; translate raffic)
+rafic,رفيق,draft,,1,manual,,high
+rafqua,رفقا,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools رافقوا; translate rafqua)
+rahal,رحال,draft,,1,manual,,high
+raja,رجا,draft,,1,manual,,high
+ramez,رامز,draft,,1,manual,,high
+randa,رندة,draft,,1,manual,,high
+raphael,رافاييل,draft,,1,manual,,high
+rassel,راسل,draft,,1,manual,,low: modern name; reading uncertain
+rassy,راسي,draft,,1,manual,,low: family name; reading uncertain
+ratchel,راشيل,draft,,1,manual,,high
+rawane,روان,draft,,1,manual,,high
+rechdebbine,رشدبين,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools رشدبن / رشديبن / رشدبنى; translate rechdebbine)
+recorded,,skip,,1,manual,,skip: English word from a note
+reina,رينا,draft,,1,manual,,high
+rhody,رودي,draft,,1,manual,,low: male name; reading uncertain
+rim,ريم,draft,,1,manual,,high
+risk,رزق,draft,,1,manual,,low: probably a slip for Rizk; engines: engines split and neither top choice matches (input tools ريسك; translate مخاطرة)
+rivo,ريفو,draft,,1,manual,,low: male name; reading uncertain
+rizkallah,رزق الله,draft,,1,manual,,high
+robin,روبن,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools روبين; translate robin)
+rodolph,رودولف,draft,,1,manual,,high
+roger,روجيه,draft,,1,manual,,medium: engines: both engines prefer روجر
+roland,رولان,draft,,1,manual,,medium: engines: both engines prefer رولاند
+ronald,رونالد,draft,,1,manual,,high
+rosina,روزينا,draft,,1,manual,,high
+rossita,روزيتا,draft,,1,manual,,high
+roukos,روكز,draft,,1,manual,,low: Lebanese name Roukoz; engines: engines split and neither top choice matches (input tools رقص; translate روكوس)
+roula,رولا,draft,,1,manual,,high
+roumy,رومي,draft,,1,manual,,high
+rouwayda,رويدا,draft,,1,manual,,high
+roy,روي,draft,,1,manual,,high
+ruby,روبي,draft,,1,manual,,high
+s1,,skip,,1,manual,,skip: note code
+saadalla,سعدالله,draft,,1,manual,,high
+saaid,سعيد,draft,,1,manual,,high
+sabella,صابيلا,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools سبلة / سبيلا / سبلا; translate سابيلا)
+sabrina,سابرينا,draft,,1,manual,,high
+sadaka,صدقة,draft,,1,manual,,high
+sadalla,سعدالله,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools سدل; translate سادالا)
+sadek,صادق,draft,,1,manual,,high
+sader,صادر,draft,,1,manual,,high
+saidy,سعيدي,draft,,1,manual,,low: female name; reading uncertain
+saiideh,سعيدة,draft,,1,manual,,high
+salah,صلاح,draft,,1,manual,,high
+salam,سلام,draft,,1,manual,,high
+salinas,ساليناس,draft,,1,manual,,high
+saline,سالين,draft,,1,manual,,high
+salloum,سلوم,draft,,1,manual,,high
+sally,سالي,draft,,1,manual,,high
+samanta,سامانتا,draft,,1,manual,,high
+samar,سمر,draft,,1,manual,,high
+samawieh,سماوية,draft,,1,manual,,high
+samawiyeh,سماوية,draft,,1,manual,,high
+samih,سميح,draft,,1,manual,,high
+sandroussi,سندروسي,draft,,1,manual,,high
+sandy,ساندي,draft,,1,manual,,high
+sarah,سارة,draft,,1,manual,,high
+saydee,سيدة,draft,,1,manual,,low: probably a slip for Saydeh; engines: no engine proposes this (input tools سيدي / صعيدي / صيدي; translate saydee)
+sayida,سيدة,draft,,1,manual,,high
+scolo,سكولو,draft,,1,manual,,low: foreign surname
+seera,سيرا,draft,,1,manual,,medium: alternate of Sara
+selany,سيلاني,draft,,1,manual,,low: female name; reading uncertain
+semaha,سماحة,draft,,1,manual,,high
+senderosi,سندروسي,draft,,1,manual,,medium: engines: no engine proposes this (input tools سندرس / سندرسى / سندرسي; translate senderosi)
+serge,سيرج,draft,,1,manual,,high
+shaashouaa,شعشوعة,draft,,1,manual,,low: old female name; engines: no engine proposes this (input tools شاشة / شاشا / شاشو; translate شاشوعاء)
+shahhoud,شحود,draft,,1,manual,,low: family name; reading uncertain; engines: engines split and neither top choice matches (input tools شهود; translate شاهد)
+shamel,شامل,draft,,1,manual,,high
+shamma,شما,draft,,1,manual,,low: male name; reading uncertain
+sharleen,شارلين,draft,,1,manual,,high
+shashouaa,شعشوعة,draft,,1,manual,,low: old female name; engines: no engine proposes this (input tools شاشة / شاشا / صحصحوا; translate shashouaa)
+shawared,شوارد,draft,,1,manual,,low: family name; reading uncertain
+she,,skip,,1,manual,,skip: English word from a note
+shon,شون,draft,,1,manual,,"low: unclear (""Chned_shon"")"
+simone,سيمون,draft,,1,manual,,high
+sindra,سندرا,draft,,1,manual,,high
+sira,سيرا,draft,,1,manual,,high
+souhail,سهيل,draft,,1,manual,,high
+souhaila,سهيلة,draft,,1,manual,,high
+souleiman,سليمان,draft,,1,manual,,high
+soultaneh,سلطانة,draft,,1,manual,,high
+soumaia,سمية,draft,,1,manual,,high
+sousanne,سوزان,draft,,1,manual,,high
+sreige,سريج,draft,,1,manual,,medium: family name
+stan,ستان,draft,,1,manual,,high
+steeven,ستيفن,draft,,1,manual,,high
+stefany,ستيفاني,draft,,1,manual,,high
+stehan,اسطفان,draft,,1,manual,,low: probably a slip for Stephan; engines: no engine proposes this (input tools سطحا / سطحين / ستحا; translate ستيفان)
+strengh,,skip,,1,manual,,skip: English word from a note
+suasne,سوسان,draft,,1,manual,,low: probably a slip for Susane; old person; engines: no engine proposes this (input tools سوسن / سوسني / سأصنع; translate suasne)
+suat,سوات,draft,,1,manual,,low: Turkish name; engines: engines split and neither top choice matches (input tools صوت; translate suat)
+sukkar,سكر,draft,,1,manual,,high
+susanna,سوزانا,draft,,1,manual,,high
+sussane,سوزان,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools سوسن; translate سوسان)
+suzan,سوزان,draft,,1,manual,,high
+suzy,سوزي,draft,,1,manual,,high
+sylva,سيلفا,draft,,1,manual,,high
+sysylia,سيسيليا,draft,,1,manual,,high
+tahan,طحان,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools طحن; translate الطحان)
+tahhan,طحان,draft,,1,manual,,high
+takla,تقلا,draft,,1,manual,,high
+taktouk,تقتوق,draft,,1,manual,,low: male name; reading uncertain; engines: no engine proposes this (input tools طاقتك / طقطق / تكتك; translate taktouk)
+tania,تانيا,draft,,1,manual,,high
+tansa,طنسا,draft,,1,manual,,low: same person as Tansi elsewhere; reading uncertain
+taouk,طوق,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools توك; translate طاووق)
+tatiana,تاتيانا,draft,,1,manual,,high
+tawk,طوق,draft,,1,manual,,high
+tehhan,طحان,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools طحن; translate تههان)
+terese,تريز,draft,,1,manual,,medium: engines: no engine proposes this (input tools ترص / ترس / ترسي; translate تيريز)
+théa,تيا,draft,,1,manual,,medium: engines: no engine proposes this (input tools ثéأ; translate ثيا)
+theo,تيو,draft,,1,manual,,medium: engines: no engine proposes this (input tools ذو / ث / ظ; translate ثيو)
+thereisa,تريزا,draft,,1,manual,,medium: engines: no engine proposes this (input tools تحرص / تهرس / تحرس; translate تيريزا)
+they,,skip,,1,manual,,skip: English word from a note
+thomas,توماس,draft,,1,manual,,high
+thuraya,ثريا,draft,,1,manual,,high
+tiana,تيانا,draft,,1,manual,,high
+toufaha,تفاحة,draft,,1,manual,,high
+tracy,تريسي,draft,,1,manual,,high
+trads,,skip,,1,manual,,skip: English word from a note
+turkish,,skip,,1,manual,,skip: English word from a note
+twins,,skip,,1,manual,,skip: English word from a note
+usa,,skip,,1,manual,,skip: place name inside a note
+valentina,فالنتينا,draft,,1,manual,,high
+vania,فانيا,draft,,1,manual,,high
+venezuella,,skip,,1,manual,,skip: place name inside a note
+venise,فينيز,draft,,1,manual,,low: female name; engines: no engine proposes this (input tools فنيس / فينيس / فنس; translate فينيس)
+vera,فيرا,draft,,1,manual,,high
+veronica,فيرونيكا,draft,,1,manual,,high
+vicky,فيكي,draft,,1,manual,,high
+victor,فيكتور,draft,,1,manual,,high
+violrtteyoussef,,skip,,1,manual,,skip: two names typed without a space; fix the cell
+wadiaah,وديعة,draft,,1,manual,,medium: engines: no engine proposes this (input tools ودعاه / وضاح / وداه; translate wadiaah)
+wafaa,وفاء,draft,,1,manual,,high
+wahib,وهيب,draft,,1,manual,,high
+walha,ولها,draft,,1,manual,,low: female name; reading uncertain
+walid,وليد,draft,,1,manual,,high
+wehbwh,وهبه,draft,,1,manual,,low: typing slip for Wehbeh; engines: no engine proposes this (input tools وهبوه / وحبوه / وهبوح; translate com.wehbwh)
+wendy,ويندي,draft,,1,manual,,high
+william-kozhayia,وليم قزحيا,draft,,1,manual,,medium: two names joined by a hyphen
+windy,ويندي,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools وعندي; translate عاصف)
+wissam,وسام,draft,,1,manual,,high
+woman,,skip,,1,manual,,skip: English word from a note
+women,,skip,,1,manual,,skip: English word from a note
+ww1,,skip,,1,manual,,skip: note fragment
+yahodit,يهوديت,draft,,1,manual,,high
+yamameh,يمامة,draft,,1,manual,,high
+yashoua,يشوع,draft,,1,manual,,medium: engines: engines split and neither top choice matches (input tools يشوى; translate يشوا)
+yassmine,ياسمين,draft,,1,manual,,high
+yolla,يولا,draft,,1,manual,,high
+yorgo,يورغو,draft,,1,manual,,high
+younen,يونان,draft,,1,manual,,low: probably a slip for Younan; engines: no engine proposes this (input tools يون / يونين / يعون; translate يونين)
+ytanious,طانيوس,draft,,1,manual,,low: probably a slip for Tanious or Mtanious; engines: no engine proposes this (input tools يتنص / يتنس / يتنز; translate ytanious)
+yvone,ايفون,draft,,1,manual,,medium: engines: no engine proposes this (input tools يفني / يفنى / يفن; translate yvone)
+zablit,زبليط,draft,,1,manual,,low: family name; engines: no engine proposes this (input tools ذبلت / ذابلة / ذابله; translate zablit)
+zaeter,زعيتر,draft,,1,manual,,high
+zahi,زاهي,draft,,1,manual,,high
+zahya,زاهية,draft,,1,manual,,high
+zaidan,زيدان,draft,,1,manual,,high
+zakhia,زخيا,draft,,1,manual,,high
+zakhimeh,زخيمة,draft,,1,manual,,low: female name; reading uncertain
+zakko,زكو,draft,,1,manual,,low: family name; reading uncertain; engines: no engine proposes this (input tools ذاك / ذاقه / زق; translate زاكو)
+zayter,زعيتر,draft,,1,manual,,high
+zayzoun,زيزون,draft,,1,manual,,low: male name; reading uncertain
+zeino,زينو,draft,,1,manual,,low: family name; reading uncertain
+zena,زينة,draft,,1,manual,,high
+zeynab,زينب,draft,,1,manual,,high
+zidane,زيدان,draft,,1,manual,,high
+zomrod,زمرد,draft,,1,manual,,high
+zozanna,زوزانا,draft,,1,manual,,low: foreign name
+al alam,العلم,draft,,0,manual,,high
+al khoury,الخوري,draft,,0,manual,,high
+el heni,الهاني,draft,,0,manual,,low: surname El Heni; reading uncertain
+the priest,الخوري,draft,,0,manual,,"medium: ""Hanna the Priest"" read as حنا الخوري"
+antonious,انطونيوس,draft,,35,manual,,high
+dawood,داود,draft,,3,manual,,high
+ikette,ايكيت,draft,,1,manual,,low: female name; reading uncertain
+means,,skip,,1,manual,,skip: English word from a note

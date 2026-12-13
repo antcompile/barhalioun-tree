@@ -1,0 +1,18 @@
+{
+ "words": 1265,
+ "inputtools": {
+  "n": 1265,
+  "top1": 592,
+  "top5": 852,
+  "top5loose": 918
+ },
+ "translate": {
+  "n": 1265,
+  "eq": 789,
+  "eqLoose": 806
+ },
+ "enginesAgreeEachOther": 555,
+ "noSupport": 218,
+ "lowered": 203,
+ "keptFamily": 13
+}
