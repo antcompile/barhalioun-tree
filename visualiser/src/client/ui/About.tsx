@@ -30,18 +30,11 @@ export function AboutPage({ store, state }: { store: Store; state: State }) {
           <p>{t.aboutSupportText}</p>
           <img class="about-qr" src={qr.src} alt={t.aboutQrAlt} width={240} height={240} />
           {qr.link && (
-            <>
-              <p class="about-url" dir="ltr" lang="en">
-                <a href={qr.link} target="_blank" rel="noopener noreferrer">
-                  {qr.link.replace(/^https:\/\//, '')}
-                </a>
-              </p>
-              <p>
-                <a class="text-button" href={qr.link} target="_blank" rel="noopener noreferrer">
-                  {t.aboutSupportLink}
-                </a>
-              </p>
-            </>
+            <p>
+              <a class="text-button" href={qr.link} target="_blank" rel="noopener noreferrer">
+                {t.aboutSupportLink}
+              </a>
+            </p>
           )}
         </section>
       ) : null}

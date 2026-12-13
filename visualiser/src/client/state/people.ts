@@ -71,7 +71,12 @@ function collator(lang: 'en' | 'ar') {
 export function alphabetical(index: ModelIndex, familyId: string, mode: NameMode, lang: 'en' | 'ar'): { letter: string; people: Person[] }[] {
   const c = collator(lang);
   const people = index.model.people.filter((p) => p.familyId === familyId);
-  people.sort((a, b) => c.compare(shownName(a, mode), shownName(b, mode)));
+  const rank = (p: Person) => {
+    const name = shownName(p, mode);
+    if (p.unnamed || !name) return 2;
+    return /^\p{L}/u.test(name) ? 0 : 1;
+  };
+  people.sort((a, b) => rank(a) - rank(b) || c.compare(shownName(a, mode), shownName(b, mode)));
   const groups: { letter: string; people: Person[] }[] = [];
   for (const p of people) {
     const name = shownName(p, mode);

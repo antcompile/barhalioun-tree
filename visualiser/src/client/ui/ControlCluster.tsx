@@ -27,7 +27,7 @@ export function ControlCluster({ store, state, tree }: { store: Store; state: St
   return (
     <div class="cluster" role="toolbar" aria-label={t.tree}>
       {buttons.map((b) => (
-        <button type="button" class="icon-button" aria-label={b.label} title={b.label} onClick={b.run} disabled={b.disabled}>
+        <button type="button" class="icon-button" aria-label={b.label} data-tip={b.label} onClick={b.run} disabled={b.disabled}>
           <Icon name={b.icon} />
         </button>
       ))}

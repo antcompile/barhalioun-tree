@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../i18n';
-import type { NameMode } from '../tree/metrics';
 import { actions, type State, type Store } from '../state/store';
 import type { TreeHandle } from './TreeView';
 import { exportViewPng, exportViewSvg, printBranch } from './exporter';
 
-export function DisplayMenu({ store, state, inTree, tree, onReload }: { store: Store; state: State; inTree: boolean; tree: TreeHandle; onReload: () => void }) {
+export function DisplayMenu({ store, state, inTree, tree }: { store: Store; state: State; inTree: boolean; tree: TreeHandle }) {
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const run = async (fn: () => boolean | Promise<boolean>) => {
@@ -32,11 +31,6 @@ export function DisplayMenu({ store, state, inTree, tree, onReload }: { store: S
       document.removeEventListener('keydown', onKey);
     };
   }, [open]);
-  const modes: [NameMode, string][] = [
-    ['latin', t.nameLatin],
-    ['arabic', t.nameArabic],
-    ['both', t.nameBoth],
-  ];
   return (
     <div class="display" ref={ref}>
       <button type="button" class="icon-button" aria-label={t.display} title={t.display} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -49,16 +43,6 @@ export function DisplayMenu({ store, state, inTree, tree, onReload }: { store: S
       </button>
       {open && (
         <div class="display-panel" role="group" aria-label={t.display}>
-          <fieldset class="segmented">
-            <legend>{t.nameDisplay}</legend>
-            <div class="segments">
-              {modes.map(([m, label]) => (
-                <button type="button" aria-pressed={state.nameMode === m} onClick={() => store.set({ nameMode: m })}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
           <fieldset class="segmented">
             <legend>{t.textSize}</legend>
             <div class="segments">
@@ -88,16 +72,6 @@ export function DisplayMenu({ store, state, inTree, tree, onReload }: { store: S
             </fieldset>
           )}
           <div class="display-toggles">
-            <button
-              type="button"
-              class="text-button"
-              onClick={() => {
-                setOpen(false);
-                onReload();
-              }}
-            >
-              {t.reloadData}
-            </button>
             {state.model?.about && (
               <button
                 type="button"

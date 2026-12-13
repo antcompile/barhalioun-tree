@@ -170,7 +170,7 @@ export function App({ store, adapter }: { store: Store; adapter: DataAdapter }) 
       >
         {t.otherLanguage}
       </button>
-      <DisplayMenu store={store} state={state} inTree={inTree} tree={tree} onReload={() => loadInto(store, adapter)} />
+      <DisplayMenu store={store} state={state} inTree={inTree} tree={tree} />
       {state.status === 'error' && state.model && (
         <div class="stale" role="alert">
           <span>{errorText(state.error)}</span>

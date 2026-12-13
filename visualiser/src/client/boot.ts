@@ -67,8 +67,7 @@ export async function startApp(opts: { adapter?: DataAdapter; mount?: HTMLElemen
   setLang(lang);
 
   const init: State = initialState(lang);
-  const nameMode = saved('names');
-  if (nameMode === 'latin' || nameMode === 'arabic' || nameMode === 'both') init.nameMode = nameMode;
+  init.nameMode = lang === 'ar' ? 'arabic' : 'latin';
   const size = Number(saved('size'));
   if (size === 1 || size === 2) init.textSize = size;
   if ((frag.o ?? saved('o')) === 'v') init.orientation = 'v';
@@ -87,7 +86,6 @@ export async function startApp(opts: { adapter?: DataAdapter; mount?: HTMLElemen
   let pendingMatch = frag.q && frag.qi !== undefined ? frag.qi : undefined;
   store.subscribe((s, prev) => {
     if (s.lang !== prev.lang) save('lang', s.lang);
-    if (s.nameMode !== prev.nameMode) save('names', s.nameMode);
     if (s.textSize !== prev.textSize) save('size', String(s.textSize));
     if (s.orientation !== prev.orientation) save('o', s.orientation);
     if (s.familyId && s.familyId !== prev.familyId) save('family', s.familyId);

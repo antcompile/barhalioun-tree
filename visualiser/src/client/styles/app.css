@@ -166,6 +166,39 @@ button {
   overflow: hidden;
 }
 
+.cluster .icon-button {
+  position: relative;
+}
+
+.cluster .icon-button::after {
+  content: attr(data-tip);
+  position: absolute;
+  inset-inline-end: calc(100% + 8px);
+  top: 50%;
+  z-index: 5;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--surface);
+  font: 500 0.75rem/1.3 "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease 0.15s;
+}
+
+.cluster .icon-button:hover::after,
+.cluster .icon-button:focus-visible::after {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .cluster .icon-button:hover::after {
+    opacity: 0;
+  }
+}
+
 .app[data-timeline] {
   grid-template-rows: auto auto auto 1fr;
 }
@@ -1541,24 +1574,6 @@ a.text-button {
   margin: 8px 0 12px;
   background: var(--raised);
   border-radius: 8px;
-}
-
-.about-url {
-  margin: 0 0 4px;
-  font-size: 0.875rem;
-  text-align: start;
-  overflow-wrap: anywhere;
-}
-
-[dir="rtl"] .about-url {
-  text-align: right;
-}
-
-.about-url a {
-  display: inline-block;
-  min-height: 44px;
-  line-height: 44px;
-  color: var(--ink);
 }
 
 .about-support a.text-button {
