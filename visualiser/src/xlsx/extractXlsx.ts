@@ -236,9 +236,29 @@ function readComments(files: Files, path: string, parseXml: (s: string) => Docum
     const ref = c.getAttribute('ref');
     const textEl = firstChild(c, 'text');
     if (!ref || !textEl) continue;
-    out.set(ref.replace(/\$/g, ''), normaliseNewlines(textOf(textEl)));
+    const note = withoutCommentNoise(normaliseNewlines(textOf(textEl)));
+    if (note) out.set(ref.replace(/\$/g, ''), note);
   }
   return out;
+}
+
+const EMAIL_OR_MENTION = /@?[^\s@<>()[\]]+@[^\s@<>()[\]]+\.[^\s@<>()[\],;]+/g;
+const THREADED_COMMENT_BOILERPLATE = [
+  /^\[Threaded comment\]$/i,
+  /^Your version of Excel allows you to read this threaded comment/i,
+  /^(Comment|Reply|Replies):$/i,
+  /^Assigned to\b/i,
+];
+
+export function withoutCommentNoise(note: string): string {
+  const lines: string[] = [];
+  for (const line of note.split('\n')) {
+    if (THREADED_COMMENT_BOILERPLATE.some((re) => re.test(line.trim()))) continue;
+    const kept = line.replace(EMAIL_OR_MENTION, '').replace(/[ \t]+$/, '');
+    if (kept.trim() || !line.trim()) lines.push(kept.trim() ? kept : '');
+  }
+  const kept = lines.join('\n');
+  return kept.trim() ? kept : '';
 }
 
 function sheetTitleKey(title: string): string {

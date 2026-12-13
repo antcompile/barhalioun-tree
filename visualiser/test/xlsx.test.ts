@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { strToU8, zipSync } from 'fflate';
 import { DOMParser } from '@xmldom/xmldom';
-import { extractXlsx } from '../src/xlsx/extractXlsx';
+import { extractXlsx, withoutCommentNoise } from '../src/xlsx/extractXlsx';
 import type { GridSnapshot, SheetGrid } from '../src/shared/grid';
 import { realVocabularyOf } from '../scripts/pseudonymise';
 
@@ -222,5 +222,27 @@ describe.skipIf(!existsSync(REAL))('real snapshot (local only)', () => {
       const leaked = top.filter((w) => pseudoVocab.has(w));
       expect(leaked.length).toBe(0);
     });
+  });
+});
+
+describe('notes exported from Google Sheets comment threads', () => {
+  const boilerplate =
+    '[Threaded comment]\nYour version of Excel allows you to read this threaded comment; however, any edits to it will get removed if the file is opened in a newer version of Excel. Learn more: https://go.microsoft.com/fwlink/?linkid=870924\nComment:\n';
+
+  it('drops the Excel boilerplate, mentions and assignee emails', () => {
+    expect(withoutCommentNoise(`${boilerplate}\t@elian.q@example.com \nPlease check the date\nAssigned to elian.q@example.com\n`)).toBe('Please check the date\n');
+  });
+
+  it('keeps comment text written on the same line as a mention', () => {
+    expect(withoutCommentNoise(`${boilerplate}\t@mara@example.org is she the daughter of Elian?`)).toBe('\t is she the daughter of Elian?');
+    expect(withoutCommentNoise('see her cousin @mara@example.org')).toBe('see her cousin');
+  });
+
+  it('leaves an ordinary note unchanged, blank lines included', () => {
+    expect(withoutCommentNoise('B 1920\n\nS Mara\nN lives in Beirut')).toBe('B 1920\n\nS Mara\nN lives in Beirut');
+  });
+
+  it('empties a note that was only a mention', () => {
+    expect(withoutCommentNoise(`${boilerplate}\t@elian.q@example.com\nAssigned to elian.q@example.com`)).toBe('');
   });
 });
