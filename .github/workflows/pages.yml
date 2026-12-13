@@ -42,12 +42,34 @@ jobs:
         id: workbook
         env:
           FAMILY_SHEET_ID: ${{ secrets.FAMILY_SHEET_ID }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
         run: |
           mkdir -p test/fixtures/real
           xlsx=test/fixtures/real/Barhalioun_Families.xlsx
+          is_xlsx() { [ -s "$xlsx" ] && [ "$(head -c 2 "$xlsx")" = "PK" ]; }
+          if [ -n "$FAMILY_SHEET_ID" ] && [ -n "$GOOGLE_REFRESH_TOKEN" ]; then
+            access=$(curl -fsS --max-time 30 https://oauth2.googleapis.com/token \
+              --data-urlencode "client_id=${GOOGLE_CLIENT_ID}" \
+              --data-urlencode "client_secret=${GOOGLE_CLIENT_SECRET}" \
+              --data-urlencode "refresh_token=${GOOGLE_REFRESH_TOKEN}" \
+              --data-urlencode "grant_type=refresh_token" | jq -r '.access_token // empty') || access=""
+            if [ -n "$access" ]; then
+              echo "::add-mask::$access"
+              curl -fsSL --max-time 120 -o "$xlsx" -H "Authorization: Bearer ${access}" \
+                "https://www.googleapis.com/drive/v3/files/${FAMILY_SHEET_ID}/export?mimeType=application%2Fvnd.openxmlformats-officedocument.spreadsheetml.sheet" || true
+              if is_xlsx; then echo "Workbook downloaded with the Google login."; echo "fresh=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+              echo "::warning title=Google login::The login works but the workbook could not be exported. Is it still shared with this account?"
+            else
+              echo "::warning title=Google login::Google refused the saved login. Run visualiser/scripts/google-login.mjs again."
+            fi
+          fi
+          rm -f "$xlsx"
           if [ -n "$FAMILY_SHEET_ID" ] \
             && curl -fsSL --max-time 120 -o "$xlsx" "https://docs.google.com/spreadsheets/d/${FAMILY_SHEET_ID}/export?format=xlsx" \
-            && [ "$(head -c 2 "$xlsx")" = "PK" ]; then
+            && is_xlsx; then
+            echo "Workbook downloaded from the public link."
             echo "fresh=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi

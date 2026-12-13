@@ -27,6 +27,13 @@
 - Not done yet: phone checks on real devices.
 - Not done: the Apps Script version inside Google Sheets (section 3).
 
+## Reading the private workbook (Google login)
+
+The workflow downloads the workbook with your Gmail login when these repository secrets exist: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` (plus the existing `FAMILY_SHEET_ID`). Without them, or if Google refuses, it tries the public link, then republishes the data already on the site.
+
+- Set up or renew the login: `node visualiser/scripts/google-login.mjs` (opens Google in your browser, then saves the three secrets; nothing is printed).
+- The login can read your whole Google Drive (read only). Revoke it at https://myaccount.google.com/permissions.
+
 ## Custom domain (barhalioun.com)
 
 1. Namecheap, Domain List, Manage, Advanced DNS: delete the parking records, then add four `A` records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), four `AAAA` records for `@` (2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153) and a `CNAME` for `www` to `antcompile.github.io.`
