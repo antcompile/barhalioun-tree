@@ -819,12 +819,17 @@ export class TreeRenderer {
     const x0 = ix(M.textX - 6);
     const x1 = ix(M.textX + M.spouseIndent);
     const bx = rtl ? x1 - sw : x1;
-    let d = `M${x0},${midY - 2}H${x1}M${x0},${midY + 2}H${x1}M${bx},${top}h${sw}v${M.spouseBoxH}h${-sw}Z`;
+    const lines = `M${x0},${midY - 2}H${x1}M${x0},${midY + 2}H${x1}`;
+    const rect = (ox: number, oy: number) => `M${bx + ox},${top + oy}h${sw}v${M.spouseBoxH}h${-sw}Z`;
     if (s.targetId) {
       const gx = rtl ? bx + 8 : bx + sw - 8;
-      d += rtl ? `M${gx + 3},${top + 6}h-4v4M${gx - 1},${top + 6}l5,5` : `M${gx - 3},${top + 6}h4v4M${gx + 1},${top + 6}l-5,5`;
+      el('path', { class: 'slines', d: lines }, sg);
+      el('path', { class: 'sshadow', d: rect(2, 2) }, sg);
+      el('path', { class: 'sbox', d: rect(0, 0) }, sg);
+      el('path', { class: 'sarrow', d: rtl ? `M${gx + 3},${top + 6}h-4v4M${gx - 1},${top + 6}l5,5` : `M${gx - 3},${top + 6}h4v4M${gx + 1},${top + 6}l-5,5` }, sg);
+    } else {
+      el('path', { class: 'sbox', d: lines + rect(0, 0) }, sg);
     }
-    el('path', { class: 'sbox', d }, sg);
     el('text', { class: 'sname', x: rtl ? x1 - M.spousePad : x1 + M.spousePad, y: top + 14, 'text-anchor': anchor(rtl) }, sg).textContent =
       box.spouses.length > 1 ? `${s.order}. ${s.name}` : s.name;
   }

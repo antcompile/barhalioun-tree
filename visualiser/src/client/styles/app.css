@@ -463,6 +463,33 @@ button {
   cursor: pointer;
 }
 
+.spouse.jump .slines {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.spouse.jump .sshadow {
+  fill: var(--rule);
+}
+
+.spouse.jump .sbox {
+  fill: var(--surface-high);
+  stroke: var(--line);
+  stroke-width: 1.25;
+}
+
+.spouse.jump .sarrow {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.spouse.jump .sname {
+  font-weight: 500;
+}
+
 .spouse.jump:hover .sbox {
   fill: var(--raised);
 }
